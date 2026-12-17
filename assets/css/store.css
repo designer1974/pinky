@@ -331,7 +331,7 @@ footer .logo{color:#fff;margin-bottom:10px;display:block}
 [data-tpl="nature"] .eyebrow{color:#b5532f}
 
 /* =================== PAGES : checkout, compte, connexion =================== */
-.page{padding:36px 0 80px;min-height:60vh}
+.page{padding-top:36px;padding-bottom:80px;min-height:60vh}
 .page h1.title{font-family:var(--serif);font-weight:var(--display-weight);font-size:clamp(32px,4vw,48px);letter-spacing:-.02em;margin-bottom:6px}
 .muted{color:var(--ink-3)}
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
