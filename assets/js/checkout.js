@@ -3,6 +3,7 @@ const PAY_INFO = {
   card: { icon: "💳", sub: m => (m.brands || []).join(" · ") + " — cartes du monde entier, 3D Secure" },
   paypal: { icon: "🅿️", sub: () => "Compte PayPal ou carte via PayPal" },
   wallets: { icon: "📱", sub: () => "Paiement express depuis votre téléphone" },
+  cmi: { icon: "🇲🇦", sub: () => "Visa, Mastercard, CMI — cartes marocaines et internationales, 3D Secure" },
   transfer: { icon: "🏦", sub: () => "Expédition dès réception du virement" },
   cod: { icon: "💶", sub: m => `Espèces ou carte au livreur · supplément ${eur(m.fee || 0)}` },
 };
@@ -41,6 +42,7 @@ async function refresh() {
   const qm = n => fmtCur(n, quote.currency);
   $("#lines").innerHTML = quote.items.map(i => `<div class="mini"><div class="ph loaded"><img src="${esc(i.image)}" alt=""><em>${i.qty}</em></div>
     <div><b>${esc(i.name)}</b><br><span class="muted">${esc(i.color)} · ${esc(i.size)}</span></div><b>${qm(i.price * i.qty)}</b></div>`).join("");
+  if (quote.carrier === "none") $("#carriers").innerHTML = `<div class="opt on"><span style="font-size:22px">📩</span><span class="t"><b>Aucune livraison</b><small>Article virtuel : rien n'est expédié</small></span><span class="p">Gratuit</span></div>`;
   const free = carrier === "colissimo" && quote.shipping === 0;
   $$("[data-cp]").forEach(el => { if (el.dataset.cp === "colissimo") el.textContent = free ? "Offert" : eur(S.settings.carriers.find(c => c.id === "colissimo").price); });
   $("#totals").innerHTML = `
@@ -84,12 +86,19 @@ $("#placeOrder").addEventListener("click", async () => {
   btn.disabled = false; btn.textContent = label;
   if (r.error) return showErr(r.error);
   if (r.redirect) { cart = []; save(); location.href = r.redirect; return; }
+  if (r.post) { // passerelle CMI : envoi du formulaire signé
+    cart = []; save();
+    const f = document.createElement("form"); f.method = "POST"; f.action = r.post.url;
+    Object.entries(r.post.fields).forEach(([k, v]) => { const i = document.createElement("input"); i.type = "hidden"; i.name = k; i.value = v; f.appendChild(i); });
+    document.body.appendChild(f); f.submit(); return;
+  }
   if (r.demo) {
-    const names = { card: "Carte bancaire (Stripe)", paypal: "PayPal", wallets: "Apple Pay / Google Pay" };
+    const names = { card: "Carte bancaire (Stripe)", paypal: "PayPal", wallets: "Apple Pay / Google Pay", cmi: "Carte bancaire marocaine (CMI)" };
     $("#pbTitle").textContent = names[r.method] || "Paiement";
     $("#pbOrder").textContent = r.order; $("#pbAmt").textContent = fmtCur(r.total, r.currency);
     $("#pbText").innerHTML = r.method === "paypal"
       ? "Ici, la cliente serait redirigée vers <b>PayPal</b> pour se connecter et payer. Aucun compte n'est encore relié : le paiement est simulé."
+      : r.method === "cmi" ? "Ici s'ouvrirait la page sécurisée du <b>CMI</b> (Centre Monétique Interbancaire) : la cliente saisit sa carte, le code 3D Secure de sa banque, puis l'argent arrive sur le compte du commerçant. Les identifiants CMI ne sont pas encore configurés : paiement simulé."
       : "Ici s'ouvrirait la page sécurisée <b>Stripe</b> (cartes Visa, Mastercard, Amex du monde entier, 3D Secure" + (r.method === "wallets" ? ", Apple Pay et Google Pay" : "") + "). Aucune clé n'est encore configurée : le paiement est simulé, rien n'est débité.";
     $("#pbOk").className = "b ok" + (r.method === "paypal" ? " pp" : "");
     $("#paybox").classList.add("show");

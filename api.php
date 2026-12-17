@@ -70,8 +70,9 @@ case 'checkout':
     });
     $_SESSION['last_order'] = $order['id'];
     $done = base_url() . '/merci.php?o=' . rawurlencode($order['id']) . '&k=' . $order['key'];
-    if (in_array($pay, ['card', 'wallets', 'paypal'], true)) {
+    if (in_array($pay, ['card', 'wallets', 'paypal', 'cmi'], true)) {
         if (payment_is_live($pay)) {
+            if ($pay === 'cmi') { $r = cmi_start($order); set_order_status($order['id'], 'pending', '', ['pay_ref' => $order['id']]); json_out(['post' => $r['post']]); }
             $r = $pay === 'paypal' ? paypal_start($order) : stripe_start($order);
             if (!empty($r['error'])) json_out(['error' => $r['error']], 502);
             set_order_status($order['id'], 'pending', '', ['pay_ref' => $r['ref']]);
@@ -202,7 +203,7 @@ case 'admin_data':
     need_admin();
     $s = settings();
     $pay = $s['payments'];
-    foreach (['secret_key' => 'card', 'secret' => 'paypal'] as $k => $m) { $pay[$m][$k . '_set'] = ($pay[$m][$k] ?? '') !== ''; $pay[$m][$k] = ''; }
+    foreach (['secret_key' => 'card', 'secret' => 'paypal', 'store_key' => 'cmi'] as $k => $m) { $pay[$m][$k . '_set'] = ($pay[$m][$k] ?? '') !== ''; $pay[$m][$k] = ''; }
     json_out([
         'orders' => db_read('orders'), 'products' => db_read('products'), 'categories' => db_read('categories', default_categories()),
         'customers' => array_map('customer_public', db_read('customers')), 'newsletter' => db_read('newsletter'),
@@ -265,12 +266,17 @@ case 'cod_collect': // paiement à la livraison encaissé
     if (!$o) json_out(['error' => 'Commande introuvable.'], 404);
     json_out(['ok' => true, 'order' => $o]);
 
+case 'test_product':
+    need_admin();
+    $p = ensure_test_product();
+    json_out(['ok' => true, 'product' => $p, 'url' => base_url() . '/?p=' . $p['id']]);
+
 case 'product_save':
     need_admin(); $b = (array)(body()['product'] ?? []);
     $clean = [
         'brand' => str($b['brand'] ?? '', 60), 'name' => str($b['name'] ?? '', 120), 'cat' => str($b['cat'] ?? '', 40),
         'price' => round((float)($b['price'] ?? 0), 2), 'old' => ($b['old'] ?? '') === '' || $b['old'] === null ? null : round((float)$b['old'], 2),
-        'isNew' => !empty($b['isNew']), 'on' => !empty($b['on']), 'stock' => max(0, (int)($b['stock'] ?? 0)), 'sku' => str($b['sku'] ?? '', 30),
+        'isNew' => !empty($b['isNew']), 'on' => !empty($b['on']), 'virtual' => !empty($b['virtual']), 'hidden' => !empty($b['hidden']), 'stock' => max(0, (int)($b['stock'] ?? 0)), 'sku' => str($b['sku'] ?? '', 30),
         'desc' => str($b['desc'] ?? '', 2000), 'comp' => array_values(array_filter(array_map(fn($x) => str($x, 200), (array)($b['comp'] ?? [])))),
         'sizes' => array_values(array_filter(array_map(fn($x) => str($x, 12), (array)($b['sizes'] ?? [])))),
         'out' => array_values(array_map(fn($x) => str($x, 12), (array)($b['out'] ?? []))),
@@ -371,7 +377,7 @@ case 'settings_save':
     if ($section === 'currency_default') { $v = strtoupper(substr((string)$v, 0, 3)); if (!in_array($v, array_column(settings()['currencies'], 'code'), true)) json_out(['error' => 'Devise inconnue.'], 422); }
     if ($section === 'payments') { // ne pas effacer les clés secrètes laissées vides
         $old = settings()['payments'];
-        foreach (['card' => 'secret_key', 'paypal' => 'secret'] as $m => $k) if (($v[$m][$k] ?? '') === '') $v[$m][$k] = $old[$m][$k] ?? '';
+        foreach (['card' => 'secret_key', 'paypal' => 'secret', 'cmi' => 'store_key'] as $m => $k) if (($v[$m][$k] ?? '') === '') $v[$m][$k] = $old[$m][$k] ?? '';
         foreach ($v as &$m) foreach ($m as $k => $_) if (str_ends_with($k, '_set')) unset($m[$k]);
         unset($m);
     }

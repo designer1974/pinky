@@ -20,6 +20,7 @@ function http_call(string $method, string $url, array $headers = [], $body = nul
 
 function payment_is_live(string $method): bool {
     $p = settings()['payments'];
+    if ($method === 'cmi') return ($p['cmi']['client_id'] ?? '') !== '' && ($p['cmi']['store_key'] ?? '') !== '';
     if ($method === 'card' || $method === 'wallets') return ($p['card']['secret_key'] ?? '') !== '';
     if ($method === 'paypal') return ($p['paypal']['client_id'] ?? '') !== '' && ($p['paypal']['secret'] ?? '') !== '';
     return false;
@@ -128,4 +129,29 @@ function stock_take(array $items): void {
     db_update('products', function (&$ps) use ($items) {
         foreach ($ps as &$p) foreach ($items as $it) if ($p['id'] === $it['id']) $p['stock'] = max(0, (int)$p['stock'] - (int)$it['qty']);
     });
+}
+
+/* ---------- CMI (Maroc) : page de paiement hébergée 3D Secure ---------- */
+function cmi_gateway(): string {
+    return (settings()['payments']['cmi']['mode'] ?? 'test') === 'live' ? 'https://payment.cmi.co.ma/fim/est3Dgate' : 'https://testpayment.cmi.co.ma/fim/est3Dgate';
+}
+function cmi_hash(array $fields, string $storeKey): string {
+    $fields = array_filter($fields, fn($k) => !in_array(strtolower((string)$k), ['hash', 'encoding'], true), ARRAY_FILTER_USE_KEY);
+    uksort($fields, 'strcasecmp');
+    $esc = fn($v) => str_replace(['\\', '|'], ['\\\\', '\\|'], trim((string)$v));
+    $plain = implode('|', array_map($esc, array_values($fields))) . '|' . $esc($storeKey);
+    return base64_encode(pack('H*', hash('sha512', $plain)));
+}
+function cmi_start(array $o): array {
+    $m = settings()['payments']['cmi'];
+    $amountMad = ($o['currency'] ?? 'EUR') === 'MAD' ? $o['total'] : round($o['total'] / max(0.0001, (float)($o['rate'] ?? 1)) * (float)currency('MAD')['rate'], 2);
+    $f = [
+        'clientid' => $m['client_id'], 'amount' => number_format($amountMad, 2, '.', ''), 'currency' => '504', 'oid' => $o['id'],
+        'okUrl' => base_url() . '/paiement.php?m=cmi&o=' . rawurlencode($o['id']), 'failUrl' => base_url() . '/paiement.php?m=cmi&echec=1&o=' . rawurlencode($o['id']),
+        'callbackUrl' => base_url() . '/cmi-callback.php', 'shopurl' => base_url() . '/', 'TranType' => 'PreAuth', 'storetype' => '3D_PAY_HOSTING',
+        'hashAlgorithm' => 'ver3', 'lang' => 'fr', 'rnd' => (string)microtime(true), 'refreshtime' => '5', 'AutoRedirect' => 'true', 'encoding' => 'UTF-8',
+        'BillToName' => $o['name'], 'email' => $o['email'], 'tel' => $o['phone'] ?? '',
+    ];
+    $f['hash'] = cmi_hash($f, $m['store_key']);
+    return ['post' => ['url' => cmi_gateway(), 'fields' => $f], 'ref' => $o['id']];
 }

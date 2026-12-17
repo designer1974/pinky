@@ -90,6 +90,7 @@ function default_settings(): array {
             'paypal'  => ['on' => true,  'name' => 'PayPal', 'provider' => 'PayPal', 'mode' => 'sandbox', 'client_id' => '', 'secret' => ''],
             'wallets' => ['on' => true,  'name' => 'Apple Pay / Google Pay', 'provider' => 'Stripe'],
             'transfer'=> ['on' => false, 'name' => 'Virement bancaire', 'iban' => 'FR76 3000 6000 0112 3456 7890 189', 'bic' => 'AGRIFRPP', 'holder' => 'Pinky store SAS'],
+            'cmi'     => ['on' => true, 'name' => 'Carte bancaire marocaine (CMI)', 'mode' => 'test', 'client_id' => '', 'store_key' => ''],
             'cod'     => ['on' => true, 'name' => 'Paiement à la livraison', 'fee' => 2.00, 'max' => 500, 'countries' => ['France', 'Italie', 'Maroc', 'Belgique']],
         ],
         'currency_default' => 'MAD',
@@ -323,7 +324,8 @@ function public_payments(): array {
     foreach (settings()['payments'] as $id => $m) {
         if (empty($m['on'])) continue;
         $live = ($id === 'card' || $id === 'wallets') ? (settings()['payments']['card']['secret_key'] ?? '') !== ''
-              : ($id === 'paypal' ? ($m['client_id'] ?? '') !== '' && ($m['secret'] ?? '') !== '' : true);
+              : ($id === 'paypal' ? ($m['client_id'] ?? '') !== '' && ($m['secret'] ?? '') !== ''
+              : ($id === 'cmi' ? ($m['client_id'] ?? '') !== '' && ($m['store_key'] ?? '') !== '' : true));
         $row = ['id' => $id, 'name' => $m['name'], 'demo' => !$live];
         if ($id === 'card') $row['brands'] = $m['brands'];
         if ($id === 'cod') { $row['fee'] = (float)$m['fee']; $row['max'] = (float)($m['max'] ?? 0); $row['countries'] = array_values($m['countries'] ?? []); }
@@ -358,7 +360,7 @@ function price_cart(array $lines, string $carrier = '', string $coupon = '', str
         if (!in_array($size, $p['sizes'], true) || in_array($size, $p['out'], true)) { $errors[] = "Taille indisponible : {$p['name']}"; continue; }
         $colors = array_column($p['colors'], 0);
         $color = in_array($l['color'] ?? '', $colors, true) ? $l['color'] : $colors[0];
-        $items[] = ['id' => $p['id'], 'name' => $p['name'], 'brand' => $p['brand'], 'image' => $p['photos'][0], 'size' => $size, 'color' => $color, 'qty' => $qty, 'price' => (float)$p['price'], 'old' => $p['old']];
+        $items[] = ['id' => $p['id'], 'name' => $p['name'], 'brand' => $p['brand'], 'image' => $p['photos'][0], 'size' => $size, 'color' => $color, 'qty' => $qty, 'price' => (float)$p['price'], 'old' => $p['old'], 'virtual' => !empty($p['virtual'])];
         $sub += $p['price'] * $qty;
     }
     $discount = 0; $couponOk = '';
@@ -371,11 +373,14 @@ function price_cart(array $lines, string $carrier = '', string $coupon = '', str
         }
         if (!$couponOk) $errors[] = 'Code promo invalide.';
     }
+    $allVirtual = $items && !array_filter($items, fn($it) => empty($it['virtual']));
     $carriers = array_values(array_filter($s['shipping']['carriers'], fn($c) => !empty($c['on'])));
+    if ($allVirtual) $carriers = [['id' => 'none', 'name' => 'Aucune livraison (article virtuel)', 'price' => 0]];
     $car = null; foreach ($carriers as $c) if ($c['id'] === $carrier) $car = $c;
     if (!$car) $car = $carriers[0] ?? ['id' => '', 'price' => 0, 'name' => ''];
     $ship = (float)$car['price'];
     if ($car['id'] === 'colissimo' && $sub - $discount >= (float)$s['shipping']['free_from']) $ship = 0;
+    if ($allVirtual) $ship = 0;
     $fee = ($payment === 'cod') ? (float)$s['payments']['cod']['fee'] : 0;
     $base = max(0, $sub - $discount) + $ship + $fee;
     $tx = tax_for($country); $incl = !empty($s['tax']['included']);
@@ -455,4 +460,18 @@ function wa_link(string $phone, string $text = ''): string {
     if (str_starts_with($n, '00')) $n = substr($n, 2);
     if (strlen($n) === 10 && $n[0] === '0') $n = '33' . substr($n, 1); // numéro français sans indicatif
     return 'https://wa.me/' . $n . ($text !== '' ? '?text=' . rawurlencode($text) : '');
+}
+
+/* Article virtuel pour tester un vrai paiement (sans livraison, absent du catalogue) */
+function ensure_test_product(): array {
+    return db_update('products', function (&$ps) {
+        foreach ($ps as &$p) if (($p['sku'] ?? '') === 'TEST-PAY') { $p['on'] = true; return $p; }
+        $max = 0; foreach ($ps as $p) $max = max($max, $p['id']);
+        $n = ['id' => $max + 1, 'brand' => settings()['shop']['name'], 'name' => 'Article test — vérification du paiement', 'cat' => '', 'price' => 1.00, 'old' => null,
+            'isNew' => false, 'pop' => 0, 'photos' => ['assets/img/p/test-pay.webp'], 'colors' => [['Virtuel', '#e63d8c']], 'sizes' => ['Unique'], 'out' => [],
+            'desc' => "Article virtuel pour vérifier que les paiements arrivent bien sur votre compte. Aucun envoi : il n'y a rien à livrer. Pensez à rembourser ce paiement depuis votre espace marchand.",
+            'comp' => ['Article virtuel', 'Aucune livraison'], 'stock' => 999, 'sku' => 'TEST-PAY', 'on' => true, 'virtual' => true, 'hidden' => true, 'created' => date('c')];
+        $ps[] = $n;
+        return $n;
+    });
 }

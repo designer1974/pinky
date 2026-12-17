@@ -11,7 +11,7 @@ function renderCats() {
 }
 
 function render() {
-  const list = S.products.filter(p =>
+  const list = S.products.filter(p => !p.hidden &&
       (filter === "all" || (filter === "promo" ? p.old : filter === "new" ? p.isNew : filter === "fav" ? favs.has(p.id) : p.cat === filter)) &&
       (p.name + " " + p.brand + " " + p.cat).toLowerCase().includes(query))
     .sort((a, b) => sortBy === "asc" ? a.price - b.price : sortBy === "desc" ? b.price - a.price

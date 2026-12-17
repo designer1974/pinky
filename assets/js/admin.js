@@ -135,15 +135,19 @@ const PAGES = {
         ${list.map(o => `<tr class="click" data-order="${o.id}"><td>${fdate(o.created, true)}</td><td><b>${o.id}</b><br><small class="muted">${esc(o.name)}</small></td><td>${esc(payName(o.payment))}</td><td>${pill(o.status)}</td><td class="r"><b style="${o.status === "refunded" ? "color:var(--bad)" : ""}">${o.status === "refunded" ? "−" : ""}${om(o, o.total)}</b></td></tr>`).join("")}</tbody></table></div>`;
       }
       const P = D.settings.payments;
-      const live = { card: P.card.secret_key_set, paypal: P.paypal.secret_set };
-      const L = { card: ["Stripe", "#635bff", "#fff"], paypal: ["PayPal", "#ffc439", "#003087"], wallets: [" Pay", "#111", "#fff"], transfer: ["IBAN", "#e8f3ec", "#166534"], cod: ["COD", "#fef3c7", "#92400e"] };
-      const desc = { card: "Cartes Visa, Mastercard, American Express, CB et cartes du monde entier. 3D Secure, 135 devises.", paypal: "Paiement avec un compte PayPal ou une carte via PayPal, dans plus de 200 pays.", wallets: "Paiement express depuis iPhone, Mac et Android (via Stripe).", transfer: "La commande est expédiée dès réception du virement.", cod: "La cliente paie le livreur à la réception du colis." };
+      const live = { card: P.card.secret_key_set, paypal: P.paypal.secret_set, cmi: P.cmi && P.cmi.store_key_set && P.cmi.client_id };
+      const L = { card: ["Stripe", "#635bff", "#fff"], paypal: ["PayPal", "#ffc439", "#003087"], wallets: [" Pay", "#111", "#fff"], transfer: ["IBAN", "#e8f3ec", "#166534"], cmi: ["CMI", "#c1272d", "#fff"], cod: ["COD", "#fef3c7", "#92400e"] };
+      const desc = { card: "Cartes Visa, Mastercard, American Express, CB et cartes du monde entier. 3D Secure, 135 devises.", paypal: "Paiement avec un compte PayPal ou une carte via PayPal, dans plus de 200 pays.", wallets: "Paiement express depuis iPhone, Mac et Android (via Stripe).", cmi: "La solution des commerçants au Maroc : cartes marocaines et internationales (Visa, Mastercard), 3D Secure, versement en dirhams sur le compte bancaire.", transfer: "La commande est expédiée dès réception du virement.", cod: "La cliente paie le livreur à la réception du colis." };
       const cfg = {
         card: `<div class="row"><div class="f"><label>Mode</label><select data-pk="card.mode"><option value="test" ${P.card.mode === "test" ? "selected" : ""}>Test</option><option value="live" ${P.card.mode === "live" ? "selected" : ""}>Production</option></select></div><div class="f"><label>Cartes affichées</label><input data-pk="card.brands" value="${esc(P.card.brands.join(", "))}"></div></div>
           <div class="row"><div class="f"><label>Clé publique (pk_…)</label><input data-pk="card.public_key" value="${esc(P.card.public_key)}" placeholder="pk_test_…"></div><div class="f"><label>Clé secrète (sk_…)</label><input type="password" data-pk="card.secret_key" placeholder="${P.card.secret_key_set ? "•••••••• enregistrée (laisser vide pour garder)" : "sk_test_…"}" autocomplete="off"></div></div>
           <p class="muted" style="font-size:12px">Clés disponibles sur dashboard.stripe.com → Développeurs → Clés API. Sans clé, le paiement est simulé (démo).</p>`,
         paypal: `<div class="row3"><div class="f"><label>Mode</label><select data-pk="paypal.mode"><option value="sandbox" ${P.paypal.mode === "sandbox" ? "selected" : ""}>Sandbox (test)</option><option value="live" ${P.paypal.mode === "live" ? "selected" : ""}>Production</option></select></div><div class="f"><label>Client ID</label><input data-pk="paypal.client_id" value="${esc(P.paypal.client_id)}"></div><div class="f"><label>Secret</label><input type="password" data-pk="paypal.secret" placeholder="${P.paypal.secret_set ? "•••••••• enregistré" : ""}" autocomplete="off"></div></div>
           <p class="muted" style="font-size:12px">Identifiants sur developer.paypal.com → Apps & Credentials. Sans identifiants, le paiement est simulé (démo).</p>`,
+        cmi: `<div class="row3"><div class="f"><label>Mode</label><select data-pk="cmi.mode"><option value="test" ${P.cmi.mode === "test" ? "selected" : ""}>Test (testpayment.cmi.co.ma)</option><option value="live" ${P.cmi.mode === "live" ? "selected" : ""}>Production</option></select></div>
+            <div class="f"><label>Client ID (identifiant marchand)</label><input data-pk="cmi.client_id" value="${esc(P.cmi.client_id)}" placeholder="ex. 600000000"></div>
+            <div class="f"><label>Clé de magasin (store key)</label><input type="password" data-pk="cmi.store_key" placeholder="${P.cmi.store_key_set ? "•••••••• enregistrée" : ""}" autocomplete="off"></div></div>
+          <p class="muted" style="font-size:12px">Le contrat se signe avec la banque du commerçant (Attijariwafa, BMCE, Banque Populaire, CIH…), puis le CMI envoie les identifiants de test. URL de notification à donner au CMI : <b>${esc(D.base)}/cmi-callback.php</b></p>`,
         wallets: `<p class="muted">Utilise les clés Stripe du module « Carte bancaire ». Activez Apple Pay et Google Pay dans votre tableau de bord Stripe (Paramètres → Moyens de paiement).</p>`,
         transfer: `<div class="row3"><div class="f"><label>Titulaire</label><input data-pk="transfer.holder" value="${esc(P.transfer.holder)}"></div><div class="f"><label>IBAN</label><input data-pk="transfer.iban" value="${esc(P.transfer.iban)}"></div><div class="f"><label>BIC</label><input data-pk="transfer.bic" value="${esc(P.transfer.bic)}"></div></div>`,
         cod: `<div class="row3"><div class="f"><label>Frais supplémentaires (€)</label><input type="number" step="0.01" min="0" data-pk="cod.fee" value="${P.cod.fee}"></div>
@@ -151,7 +155,11 @@ const PAGES = {
           <div class="f"><label>Pays autorisés (séparés par des virgules)</label><input data-pk="cod.countries" value="${esc((P.cod.countries || []).join(", "))}"></div></div>
           <p class="muted" style="font-size:12px">La cliente paie le livreur en espèces ou par carte. Dans Commandes, le bouton « Marquer comme encaissé » confirme le paiement.</p>`,
       };
-      return `<div class="note info" style="margin-bottom:14px">Activez ou désactivez chaque moyen de paiement avec l'interrupteur. Les modules sans clés restent en <b>mode démo</b> : la cliente voit un paiement simulé, rien n'est débité.</div>
+      return `<div class="card" style="margin-bottom:14px;border-color:#f6c6dc;background:#fff7fb"><div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">
+          <img src="assets/img/p/test-pay.webp" alt="" style="width:64px;height:84px;object-fit:cover;border-radius:10px">
+          <div style="flex:1;min-width:240px"><h3>Tester un vrai paiement</h3><p class="sub" style="margin:0">Un article virtuel à 1 € (≈ 11 DH), sans livraison et invisible dans la boutique. Le commerçant l'achète avec sa propre carte pour vérifier que l'argent arrive bien, puis le rembourse depuis son espace marchand.</p></div>
+          <button class="btn" id="mkTest">Obtenir le lien de test</button></div><div id="testOut"></div></div>
+        <div class="note info" style="margin-bottom:14px">Activez ou désactivez chaque moyen de paiement avec l'interrupteur. Les modules sans clés restent en <b>mode démo</b> : la cliente voit un paiement simulé, rien n'est débité.</div>
       <div class="mods">${Object.keys(cfg).map(id => { const m = P[id]; const isLive = id === "wallets" ? live.card : live[id];
         return `<div class="mod" data-mod="${id}"><div class="mod-h"><span class="mod-logo" style="background:${L[id][1]};color:${L[id][2]}">${L[id][0]}</span>
           <div class="t"><b>${esc(m.name)} ${id in live || id === "wallets" ? `<span class="tag ${isLive ? "live" : "test"}">${isLive ? (m.mode === "live" || (id === "wallets" && P.card.mode === "live") ? "Production" : "Test") : "Démo"}</span>` : ""}</b><small>${desc[id]}</small>
@@ -427,6 +435,7 @@ function drawProduct() {
       <div class="row3"><div class="f"><label>Prix (€) *</label><input type="number" step="0.01" min="0" data-p="price" value="${p.price}"></div><div class="f"><label>Ancien prix (barré)</label><input type="number" step="0.01" min="0" data-p="old" value="${p.old ?? ""}" placeholder="vide = pas de promo"></div><div class="f"><label>Stock</label><input type="number" min="0" data-p="stock" value="${p.stock}"></div></div>
       <div class="row3"><div class="f"><label>Catégorie</label><select data-p="cat">${D.categories.map(c => `<option value="${c.id}" ${c.id === p.cat ? "selected" : ""}>${esc(c.name)}</option>`).join("")}</select></div><div class="f"><label>Référence</label><input data-p="sku" value="${esc(p.sku)}" placeholder="auto"></div>
         <div class="f"><label>Options</label><div style="display:flex;gap:16px;align-items:center;height:40px"><span style="display:flex;gap:8px;align-items:center">${sw(p.on, 'data-pb="on"')} En ligne</span><span style="display:flex;gap:8px;align-items:center">${sw(p.isNew, 'data-pb="isNew"')} Nouveau</span></div></div></div>
+      <div style="display:flex;gap:18px;flex-wrap:wrap"><span style="display:flex;gap:8px;align-items:center">${sw(p.virtual, 'data-pb="virtual"')} Article virtuel (sans livraison)</span><span style="display:flex;gap:8px;align-items:center">${sw(p.hidden, 'data-pb="hidden"')} Masqué du catalogue (accessible par lien)</span></div>
       <div class="f"><label>Description</label><textarea data-p="desc">${esc(p.desc)}</textarea></div>
       <div class="f"><label>Composition & entretien (une ligne par info)</label><textarea data-p="comp" style="min-height:70px">${esc(p.comp.join("\n"))}</textarea></div>
     </div></div>
@@ -534,6 +543,15 @@ document.addEventListener("click", async e => {
 
   /* Paiements */
   if (d.cfg) { t.closest(".mod").classList.toggle("open"); return; }
+  if (t.id === "mkTest") {
+    const r = await api("test_product", {}); if (r.error) return toast(r.error, true);
+    await reload();
+    $("#testOut").innerHTML = `<div style="margin-top:14px;padding-top:14px;border-top:1px solid #f6c6dc;display:grid;gap:10px">
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><input class="inline-in" style="flex:1;min-width:220px;text-align:left;height:40px" readonly value="${esc(r.url)}" id="testUrl"><button class="btn sec" id="cpTest">Copier</button><a class="btn" href="${esc(r.url)}" target="_blank">Ouvrir</a></div>
+      <ol style="margin-left:18px;font-size:13px;color:var(--ink-2);display:grid;gap:4px"><li>Activez le module de paiement à tester avec de <b>vraies clés</b> (CMI, PayPal ou Stripe) en mode Production.</li><li>Ouvrez le lien, ajoutez l'article et payez avec votre carte.</li><li>La commande apparaît dans <b>Commandes</b> avec le statut « Payée », et le montant dans votre espace marchand.</li><li>Remboursez-vous depuis l'espace marchand (CMI, PayPal ou Stripe).</li></ol></div>`;
+    return;
+  }
+  if (t.id === "cpTest") { navigator.clipboard?.writeText($("#testUrl").value); return toast("Lien copié"); }
   if (d.savepay) {
     const P = JSON.parse(JSON.stringify(D.settings.payments));
     $$(`[data-mod="${d.savepay}"] [data-pk]`).forEach(el => { const [m, k] = el.dataset.pk.split("."); P[m][k] = (k === "brands" || k === "countries") ? el.value.split(",").map(s => s.trim()).filter(Boolean) : (k === "fee" || k === "max") ? +el.value : el.value.trim(); });
