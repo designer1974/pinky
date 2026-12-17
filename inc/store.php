@@ -18,6 +18,11 @@ const TEMPLATES = [
     'lavande' => ['name' => 'Lavande', 'desc' => 'Pastel violet, coins très arrondis', 'swatch' => ['#7c5cff', '#f3f0ff', '#2b2350']],
     'nuit'  => ['name' => 'Nuit dorée', 'desc' => 'Fond sombre et or, ambiance luxe', 'swatch' => ['#c9a45c', '#17140f', '#f3ede4']],
     'nature' => ['name' => 'Terre & lin', 'desc' => 'Beige, olive et typographie éditoriale', 'swatch' => ['#6b7f4e', '#f6f1e8', '#2d2a24']],
+    'riviera' => ['name' => 'Riviera', 'desc' => 'Diaporama plein écran, logo centré, bleu marine et sable', 'swatch' => ['#1f3a5f', '#f4efe6', '#c8a96a'], 'hero' => 'slider'],
+    'neon'    => ['name' => 'Néon', 'desc' => 'Fond noir, dégradés néon, diaporama spectaculaire', 'swatch' => ['#ff2e9a', '#0d0b14', '#22d3ee'], 'hero' => 'slider'],
+    'chic'    => ['name' => 'Boutique chic', 'desc' => 'Crème et noir, serif élégant, diaporama éditorial', 'swatch' => ['#111111', '#f7f3ec', '#b08d57'], 'hero' => 'slider'],
+    'pop'     => ['name' => 'Pop couleur', 'desc' => 'Jaune et corail, formes arrondies, ambiance fun', 'swatch' => ['#ff6b5b', '#fff6d6', '#2b2b2b'], 'hero' => 'slider'],
+    'studio'  => ['name' => 'Studio', 'desc' => 'Minimal galerie : diaporama pleine largeur, blanc et gris', 'swatch' => ['#222222', '#ffffff', '#9a9a9a'], 'hero' => 'slider'],
 ];
 
 function default_settings(): array {
@@ -62,6 +67,12 @@ function default_settings(): array {
             'news_title' => '−10 % sur votre première commande',
             'perks' => ['Livraison 24–48h', 'Retours gratuits', 'Paiement sécurisé'],
             'show_cats' => true, 'show_news' => true, 'list_title' => 'Sélection',
+            'slides' => [
+                ['image' => 'assets/img/slides/s1.webp', 'title' => 'Nouvelle collection', 'em' => 'Hiver 2026', 'text' => 'Manteaux enveloppants et mailles douces.', 'cta' => 'Découvrir', 'link' => 'cat:manteaux'],
+                ['image' => 'assets/img/slides/s2.webp', 'title' => 'Le cuir', 'em' => 'qui a du caractère', 'text' => 'Perfectos et blousons jusqu\'à −30 %.', 'cta' => 'Voir les vestes', 'link' => 'cat:vestes'],
+                ['image' => 'assets/img/slides/s3.webp', 'title' => 'Robes', 'em' => 'de saison', 'text' => 'Lin, jersey et coton bio.', 'cta' => 'Shopper les robes', 'link' => 'cat:robes'],
+                ['image' => 'assets/img/slides/s4.webp', 'title' => 'Sacs', 'em' => 'en cuir', 'text' => 'Le détail qui change tout.', 'cta' => 'Voir les sacs', 'link' => 'cat:sacs'],
+            ],
         ],
         'shipping' => [
             'free_from' => 59,
@@ -81,6 +92,7 @@ function default_settings(): array {
             'transfer'=> ['on' => false, 'name' => 'Virement bancaire', 'iban' => 'FR76 3000 6000 0112 3456 7890 189', 'bic' => 'AGRIFRPP', 'holder' => 'Pinky store SAS'],
             'cod'     => ['on' => true, 'name' => 'Paiement à la livraison', 'fee' => 2.00, 'max' => 500, 'countries' => ['France', 'Italie', 'Maroc', 'Belgique']],
         ],
+        'currency_default' => 'MAD',
         'currencies' => [
             ['code' => 'EUR', 'name' => 'Euro', 'symbol' => '€', 'rate' => 1, 'on' => true],
             ['code' => 'MAD', 'name' => 'Dirham marocain', 'symbol' => 'DH', 'rate' => 10.85, 'on' => true],
@@ -124,7 +136,10 @@ function settings(): array {
 
 /* ---------- Devises & taxes ---------- */
 function currencies(): array {
-    return array_values(array_filter(settings()['currencies'], fn($c) => !empty($c['on']) || $c['code'] === 'EUR'));
+    $def = settings()['currency_default'] ?? 'EUR';
+    $l = array_values(array_filter(settings()['currencies'], fn($c) => !empty($c['on']) || $c['code'] === 'EUR' || $c['code'] === $def));
+    usort($l, fn($a, $b) => ($b['code'] === $def) <=> ($a['code'] === $def)); // la devise par défaut en premier
+    return $l;
 }
 function currency(string $code): array {
     foreach (currencies() as $c) if ($c['code'] === strtoupper($code)) return $c;

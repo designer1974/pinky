@@ -212,13 +212,19 @@ const PAGES = {
           <div class="savebar" style="margin-top:14px"><button class="btn" id="saveTax">${I.save} Enregistrer les taxes</button></div>`;
       }
       const presets = [["MAD", "Dirham marocain", "DH", 10.85], ["USD", "Dollar américain", "$", 1.08], ["GBP", "Livre sterling", "£", 0.85], ["CHF", "Franc suisse", "CHF", 0.94], ["CAD", "Dollar canadien", "$CA", 1.5], ["TND", "Dinar tunisien", "DT", 3.38], ["DZD", "Dinar algérien", "DA", 145], ["XOF", "Franc CFA", "FCFA", 655.96]].filter(p => !S.currencies.some(c => c.code === p[0]));
-      return `<div class="note info" style="margin-bottom:14px">Les prix sont saisis en <b>euros</b>. Chaque devise active apparaît dans le sélecteur en haut de la boutique, et la cliente paie dans cette devise (Stripe accepte le dirham ; PayPal facture en euros les devises qu'il ne gère pas).</div>
-        <div class="tbl-wrap"><table><thead><tr><th>Code</th><th>Nom</th><th>Symbole</th><th class="r">Taux (1 € =)</th><th class="hide-m">Exemple : 100 €</th><th>Active</th><th></th></tr></thead><tbody>
-        ${S.currencies.map((c, i) => { const eurRow = c.code === "EUR"; return `<tr><td><input class="inline-in" style="width:70px;text-align:left;font-weight:700;text-transform:uppercase" maxlength="3" data-cur="${i}.code" value="${esc(c.code)}" ${eurRow ? "disabled" : ""}></td>
-          <td><input class="inline-in" style="width:170px;text-align:left" data-cur="${i}.name" value="${esc(c.name)}"></td><td><input class="inline-in" style="width:70px;text-align:left" data-cur="${i}.symbol" value="${esc(c.symbol)}"></td>
+      return `<div class="card" style="margin-bottom:14px;display:flex;gap:16px;align-items:center;flex-wrap:wrap"><div style="flex:1;min-width:220px"><h3>Devise par défaut de la boutique</h3><p class="sub" style="margin:0">Celle que voient les visiteurs en arrivant. Ils peuvent en changer en haut du site.</p></div>
+          <div class="f" style="min-width:220px"><select id="curDefSel">${S.currencies.filter(c => c.code && (c.on || c.code === "EUR")).map(c => `<option value="${c.code}" ${(S.currency_default || "EUR") === c.code ? "selected" : ""}>${c.code} — ${esc(c.name)} (${esc(c.symbol)})</option>`).join("")}</select></div>
+          <button class="btn" id="curDefSave">Appliquer</button></div>
+        <div class="note info" style="margin-bottom:14px">Les prix sont saisis en <b>euros</b>. Chaque devise active apparaît dans le sélecteur en haut de la boutique, et la cliente paie dans cette devise (Stripe accepte le dirham ; PayPal facture en euros les devises qu'il ne gère pas).</div>
+        <div class="tbl-wrap"><table><thead><tr><th>Devise</th><th>Nom</th><th>Symbole</th><th class="r">Taux (1 € =)</th><th class="hide-m">100 € =</th><th>Active</th><th>Par défaut</th><th></th></tr></thead><tbody>
+        ${S.currencies.map((c, i) => { const eurRow = c.code === "EUR", isDef = (S.currency_default || "EUR") === c.code; return `<tr>
+          <td>${c.code ? `<span class="tag" style="font-size:13px;padding:5px 10px;background:${isDef ? "var(--accent-soft)" : ""};color:${isDef ? "var(--accent)" : ""}">${esc(c.code)}</span>` : `<input class="inline-in" style="width:70px;text-align:left;font-weight:700;text-transform:uppercase" maxlength="3" data-cur="${i}.code" placeholder="ex. GBP">`}</td>
+          <td><input class="inline-in" style="width:160px;text-align:left" data-cur="${i}.name" value="${esc(c.name)}"></td><td><input class="inline-in" style="width:64px;text-align:left" data-cur="${i}.symbol" value="${esc(c.symbol)}"></td>
           <td class="r"><input class="inline-in" type="number" min="0.0001" step="0.0001" data-cur="${i}.rate" value="${c.rate}" ${eurRow ? "disabled" : ""}></td>
-          <td class="hide-m muted">${fmtCur(100 * c.rate, c.code)}</td><td>${eurRow ? '<span class="tag">Principale</span>' : sw(c.on, `data-cur="${i}.on"`)}</td>
-          <td class="r">${eurRow ? "" : `<button class="btn danger sm" data-curdel="${i}">${I.trash}</button>`}</td></tr>`; }).join("")}
+          <td class="hide-m muted">${c.code ? fmtCur(100 * c.rate, c.code) : ""}</td>
+          <td>${eurRow ? '<span class="muted" style="font-size:12px">toujours</span>' : sw(c.on, `data-cur="${i}.on"`)}</td>
+          <td>${c.code ? (isDef ? '<span class="tag live">✓ Par défaut</span>' : `<button class="btn sec sm" data-curdef="${esc(c.code)}">Choisir</button>`) : ""}</td>
+          <td class="r">${eurRow || isDef ? "" : `<button class="btn danger sm" data-curdel="${i}">${I.trash}</button>`}</td></tr>`; }).join("")}
         </tbody></table></div>
         ${presets.length ? `<div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;align-items:center"><span class="muted" style="font-size:13px">Ajout rapide :</span>${presets.map(p => `<button class="btn sec sm" data-preset="${p.join("|")}">${p[0]} · ${esc(p[1])}</button>`).join("")}</div>` : ""}
         <div class="savebar" style="margin-top:14px"><button class="btn" id="saveCur">${I.save} Enregistrer les devises</button></div>`;
@@ -267,6 +273,13 @@ const PAGES = {
           <div class="row"><div class="f"><label>Grande photo 1</label><select data-h="hero1">${opts(h.hero1)}</select></div><div class="f"><label>Grande photo 2</label><select data-h="hero2">${opts(h.hero2)}</select></div></div>
           <div class="row"><div class="f"><label>Diaporama des photos</label><select data-h="slide_ms">${[[0, "Désactivé"], [1500, "Toutes les 1,5 s"], [2000, "Toutes les 2 s"], [3000, "Toutes les 3 s"], [5000, "Toutes les 5 s"]].map(([v, l]) => `<option value="${v}" ${+h.slide_ms === v ? "selected" : ""}>${l}</option>`).join("")}</select></div>
           <div class="f"><label>Titre newsletter</label><input data-h="news_title" value="${esc(h.news_title)}"></div></div>
+          <div class="card" style="background:#fcfbfd"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div><h3>Diaporama du bandeau</h3><p class="sub" style="margin:0">Pour les templates avec diaporama (Riviera, Néon, Boutique chic, Pop, Studio) — 5 diapos max.</p></div>${(h.slides || []).length < 5 ? `<button class="btn sec sm" id="slAdd">${I.plus} Diapo</button>` : ""}</div>
+            ${(h.slides || []).map((sl, i) => `<div style="display:grid;grid-template-columns:96px 1fr;gap:14px;padding:14px 0;border-top:1px solid var(--line);margin-top:12px">
+              <div><img src="${esc(sl.image)}" style="width:96px;height:120px;object-fit:cover;border-radius:8px;background:var(--soft)" alt=""><div style="display:flex;gap:4px;margin-top:6px"><button class="btn sec sm" data-slimg="${i}" style="flex:1;padding:0 6px">Photo</button><button class="btn danger sm" data-sldel="${i}" style="padding:0 8px">✕</button></div></div>
+              <div class="form" style="gap:8px"><div class="row"><div class="f"><label>Titre</label><input data-sl="${i}.title" value="${esc(sl.title)}"></div><div class="f"><label>Titre en couleur</label><input data-sl="${i}.em" value="${esc(sl.em)}"></div></div>
+              <div class="f"><label>Texte</label><input data-sl="${i}.text" value="${esc(sl.text)}"></div>
+              <div class="row"><div class="f"><label>Bouton</label><input data-sl="${i}.cta" value="${esc(sl.cta)}"></div><div class="f"><label>Le bouton ouvre</label><select data-sl="${i}.link">${[["new", "Nouveautés"], ["promo", "Soldes"], ...D.categories.map(c => ["cat:" + c.id, "Catégorie : " + c.name]), ...D.products.map(p => ["p:" + p.id, "Produit : " + p.name])].map(([v, l]) => `<option value="${esc(v)}" ${v === sl.link ? "selected" : ""}>${esc(l)}</option>`).join("")}</select></div></div></div></div>`).join("")}
+            <div id="slLib" style="display:none;margin-top:10px"><p class="muted" style="font-size:12px;margin-bottom:6px">Touchez une photo ou <button class="btn sec sm" id="slUp">envoyez la vôtre</button></p><div class="lib">${["assets/img/slides/s1.webp", "assets/img/slides/s2.webp", "assets/img/slides/s3.webp", "assets/img/slides/s4.webp", ...new Set(D.products.flatMap(p => p.photos))].map(src => `<img src="${esc(src)}" data-slpick="${esc(src)}" alt="">`).join("")}</div></div></div>
           <div class="row"><div class="f"><label>Titre de la liste de produits</label><input data-h="list_title" value="${esc(h.list_title || "Sélection")}"></div>
           <div class="f"><label>Sections</label><div style="display:flex;gap:18px;align-items:center;height:40px"><span style="display:flex;gap:8px;align-items:center">${sw(h.show_cats, 'id="hCats"')} Catégories rondes</span><span style="display:flex;gap:8px;align-items:center">${sw(h.show_news, 'id="hNews"')} Newsletter</span></div></div></div>
           <div class="savebar"><button class="btn" id="saveHome">${I.save} Enregistrer</button></div></div></div>`;
@@ -279,7 +292,7 @@ const PAGES = {
       return `<p class="muted" style="margin-bottom:14px">Choisissez le style de la boutique. Le changement est immédiat pour tous les visiteurs.</p>
       <div class="tpls">${Object.entries(D.templates).map(([id, tp]) => `<div class="tpl ${S.template === id ? "on" : ""}">
         <div class="pv"><iframe src="./?apercu=${id}" loading="lazy" tabindex="-1" title="Aperçu ${esc(tp.name)}"></iframe></div>
-        <div class="bd"><div class="ln"><b style="font-size:15px">${esc(tp.name)}</b><span class="sw-c">${tp.swatch.map(c => `<i style="background:${c}"></i>`).join("")}</span></div>
+        <div class="bd"><div class="ln"><b style="font-size:15px">${esc(tp.name)} ${tp.hero === "slider" ? '<span class="tag" style="margin-left:4px">Diaporama</span>' : ""}</b><span class="sw-c">${tp.swatch.map(c => `<i style="background:${c}"></i>`).join("")}</span></div>
         <small class="muted">${esc(tp.desc)}</small>
         <div class="ln"><a class="btn sec sm" href="./?apercu=${id}" target="_blank">${I.eye} Aperçu</a>${S.template === id ? '<span class="tag live">✓ Actif</span>' : `<button class="btn sm" data-tpl="${id}">Activer</button>`}</div></div></div>`).join("")}</div>`;
     },
@@ -440,6 +453,7 @@ async function uploadFiles(files) {
     const r = await fetch("api.php?a=upload", { method: "POST", body: fd, credentials: "same-origin", headers: { "X-CSRF": ADMIN.csrf } }).then(r => r.json()).catch(() => ({ error: "Envoi impossible" }));
     if (r.error) { toast(r.error, true); continue; }
     if (uploadKind === "logo") { await saveSetting("logo", r.path); D.settings.logo = r.path; draw(); toast("Logo mis à jour"); return; }
+    if (uploadKind.startsWith("slide:")) { readSlides(); D.settings.home.slides[+uploadKind.slice(6)].image = r.path; draw(); toast("Photo ajoutée — pensez à enregistrer"); return; }
     if (uploadKind.startsWith("cat:")) { D.categories[+uploadKind.slice(4)].image = r.path; draw(); toast("Image mise à jour — pensez à enregistrer"); return; }
     readProduct(); EP.photos.push(r.path); drawProduct();
   }
@@ -551,6 +565,12 @@ document.addEventListener("click", async e => {
   if (t.id === "addCur") { readCur(); D.settings.currencies.push({ code: "", name: "", symbol: "", rate: 1, on: true }); return draw(); }
   if (d.preset) { readCur(); const [code, name, symbol, rate] = d.preset.split("|"); D.settings.currencies.push({ code, name, symbol, rate: +rate, on: true }); return draw(); }
   if (d.curdel) { readCur(); D.settings.currencies.splice(+d.curdel, 1); return draw(); }
+  if (d.curdef || t.id === "curDefSave") {
+    const code = d.curdef || $("#curDefSel").value;
+    readCur(); const c = D.settings.currencies.find(x => x.code === code); if (c) c.on = true;
+    if (await saveSetting("currencies", D.settings.currencies) && await saveSetting("currency_default", code)) { await reload(); draw(); toast(`Devise par défaut : ${code}`); }
+    return;
+  }
   if (t.id === "saveCur") { readCur(); if (await saveSetting("currencies", D.settings.currencies)) { await reload(); draw(); toast("Devises enregistrées"); } return; }
   if (t.id === "addTax") { readTax(); D.settings.tax.rates.push({ country: "", rate: 20, currency: "EUR", on: true }); draw(); const ins = $$("[data-tx$='.country']"); ins[ins.length - 1]?.focus(); return; }
   if (d.txdel) { readTax(); D.settings.tax.rates.splice(+d.txdel, 1); return draw(); }
@@ -562,9 +582,15 @@ document.addEventListener("click", async e => {
     const h = { ...D.settings.home };
     $$("[data-h]").forEach(el => { const k = el.dataset.h; h[k] = ["hero1", "hero2", "slide_ms"].includes(k) ? +el.value : el.value; });
     h.perks = $$("[data-perk]").map(el => el.value); h.show_cats = $("#hCats").checked; h.show_news = $("#hNews").checked;
+    readSlides(); h.slides = D.settings.home.slides;
     if (await saveSetting("home", h)) { D.settings.home = h; toast("Page d'accueil enregistrée"); }
     return;
   }
+  if (t.id === "slAdd") { readSlides(); D.settings.home.slides.push({ image: D.products[0]?.photos[0] || "", title: "Nouveau", em: "titre", text: "", cta: "Découvrir", link: "new" }); return draw(); }
+  if (d.sldel) { readSlides(); D.settings.home.slides.splice(+d.sldel, 1); return draw(); }
+  if (d.slimg) { readSlides(); window._slIdx = +d.slimg; $("#slLib").style.display = ""; $("#slLib").scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+  if (d.slpick) { readSlides(); D.settings.home.slides[window._slIdx || 0].image = d.slpick; draw(); return toast("Photo choisie — pensez à enregistrer"); }
+  if (t.id === "slUp") { uploadKind = "slide:" + (window._slIdx || 0); return $("#fileIn").click(); }
   if (t.id === "mAddItem") { readMenu(); D.settings.header.menu.push({ label: "Nouveau lien", type: "url", value: "" }); return draw(); }
   if (d.midel) { readMenu(); D.settings.header.menu.splice(+d.midel, 1); return draw(); }
   if (d.miup || d.midown) { readMenu(); const m = D.settings.header.menu, i = +(d.miup || d.midown), j = d.miup ? i - 1 : i + 1; [m[i], m[j]] = [m[j], m[i]]; return draw(); }
@@ -637,6 +663,7 @@ function waMsg(o) {
   const first = o.name.split(" ")[0];
   return `Bonjour ${first}, ici ${D.settings.shop.name} 👋 Votre commande ${o.id} : ${(D.statuses[o.status] || [o.status])[0]}.` + (o.tracking ? ` N° de suivi ${o.tracking}.` : "") + (o.payment === "cod" && !o.cod_paid ? ` Montant à régler au livreur : ${om(o, o.total)}.` : "") + ` Suivez votre colis ici : ${link}`;
 }
+function readSlides() { D.settings.home.slides = D.settings.home.slides || []; $$("[data-sl]").forEach(el => { const [i, k] = el.dataset.sl.split("."); const sl = D.settings.home.slides[+i]; if (sl) sl[k] = el.value; }); }
 function readMenu() { $$("[data-mi]").forEach(el => { const [i, k] = el.dataset.mi.split("."); const m = D.settings.header.menu[+i]; if (m) m[k] = el.value; }); }
 function readCur() { $$("[data-cur]").forEach(el => { const [i, k] = el.dataset.cur.split("."); const c = D.settings.currencies[+i]; if (!c) return; c[k] = k === "on" ? el.checked : k === "rate" ? +el.value : k === "code" ? el.value.trim().toUpperCase() : el.value; }); }
 function readTax() {

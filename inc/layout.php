@@ -7,6 +7,11 @@ const TEMPLATE_FONTS = [
     'lavande' => ['@fontsource-variable/dm-sans@5/index.css'],
     'nuit'    => ['@fontsource-variable/inter@5/index.css', '@fontsource/cormorant-garamond@5/500.css', '@fontsource/cormorant-garamond@5/500-italic.css'],
     'nature'  => ['@fontsource-variable/inter@5/index.css', '@fontsource/playfair-display@5/500.css', '@fontsource/playfair-display@5/500-italic.css'],
+    'riviera' => ['@fontsource-variable/inter@5/index.css', '@fontsource/playfair-display@5/500.css', '@fontsource/playfair-display@5/500-italic.css'],
+    'neon'    => ['@fontsource-variable/space-grotesk@5/index.css'],
+    'chic'    => ['@fontsource-variable/inter@5/index.css', '@fontsource/cormorant-garamond@5/500.css', '@fontsource/cormorant-garamond@5/500-italic.css'],
+    'pop'     => ['@fontsource/poppins@5/400.css', '@fontsource/poppins@5/600.css', '@fontsource/poppins@5/800.css'],
+    'studio'  => ['@fontsource-variable/inter@5/index.css'],
 ];
 
 function asset(string $p): string { $f = ROOT . '/' . $p; return $p . (is_file($f) ? '?v=' . filemtime($f) : ''); }

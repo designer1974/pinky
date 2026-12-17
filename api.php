@@ -314,7 +314,7 @@ case 'upload': // photo produit / logo → WebP redimensionné
     if (!$f || $f['error'] !== UPLOAD_ERR_OK || $f['size'] > 12 * 1024 * 1024) json_out(['error' => 'Fichier trop lourd ou invalide (max 12 Mo).'], 422);
     $info = @getimagesize($f['tmp_name']);
     if (!$info || !in_array($info[2], [IMAGETYPE_JPEG, IMAGETYPE_PNG, IMAGETYPE_WEBP], true)) json_out(['error' => 'Formats acceptés : JPG, PNG, WebP.'], 422);
-    $kind = ($_POST['kind'] ?? '') === 'logo' ? 'logo' : 'product';
+    $kind = ($_POST['kind'] ?? '') === 'logo' ? 'logo' : (str_starts_with((string)($_POST['kind'] ?? ''), 'slide') ? 'slide' : 'product');
     $dir = ROOT . '/uploads';
     if (!is_dir($dir)) mkdir($dir, 0755, true);
     $name = ($kind === 'logo' ? 'logo-' : 'p-') . bin2hex(random_bytes(6));
@@ -326,6 +326,11 @@ case 'upload': // photo produit / logo → WebP redimensionné
         $cw = (int)round($tw / $r); $ch = (int)round($th / $r);
         $dst = imagecreatetruecolor($tw, $th);
         imagecopyresampled($dst, $src, 0, 0, (int)(($w - $cw) / 2), (int)(($h - $ch) / 2), $tw, $th, $cw, $ch);
+    } elseif ($kind === 'slide') { // bandeau 16:9, 1800 × 1000
+        $tw = 1800; $th = 1000; $r = max($tw / $w, $th / $h);
+        $cw = (int)round($tw / $r); $ch = (int)round($th / $r);
+        $dst = imagecreatetruecolor($tw, $th);
+        imagecopyresampled($dst, $src, 0, 0, (int)(($w - $cw) / 2), (int)(($h - $ch) / 3), $tw, $th, $cw, $ch);
     } else {
         $r = min(1, 700 / $w, 240 / $h); $tw = max(1, (int)round($w * $r)); $th = max(1, (int)round($h * $r));
         $dst = imagecreatetruecolor($tw, $th);
@@ -347,7 +352,7 @@ case 'categories_save':
 case 'settings_save':
     $me = need_admin(); $b = body();
     $section = str($b['section'] ?? '', 20); $v = $b['value'] ?? null;
-    $allowed = ['shop', 'template', 'logo', 'logo_tint', 'home', 'shipping', 'payments', 'coupons', 'currencies', 'tax', 'header', 'footer'];
+    $allowed = ['shop', 'template', 'logo', 'logo_tint', 'home', 'shipping', 'payments', 'coupons', 'currencies', 'tax', 'header', 'footer', 'currency_default'];
     if ($section === 'payments' && !empty($me['demo'])) { // en démo : interrupteurs oui, clés non
         $old = settings()['payments'];
         foreach ($v as $id => &$m) if (isset($old[$id])) { $on = !empty($m['on']); $m = $old[$id]; $m['on'] = $on; }
@@ -363,6 +368,7 @@ case 'settings_save':
         'rates' => array_values(array_map(fn($r) => ['country' => str($r['country'] ?? '', 60), 'rate' => max(0, min(50, round((float)($r['rate'] ?? 0), 2))), 'currency' => strtoupper(str($r['currency'] ?? 'EUR', 3)), 'on' => !empty($r['on'])], array_filter((array)($v['rates'] ?? []), fn($r) => trim($r['country'] ?? '') !== '')))];
     if (!in_array($section, $allowed, true)) json_out(['error' => 'Section inconnue.'], 422);
     if ($section === 'template' && !isset(TEMPLATES[$v])) json_out(['error' => 'Template inconnu.'], 422);
+    if ($section === 'currency_default') { $v = strtoupper(substr((string)$v, 0, 3)); if (!in_array($v, array_column(settings()['currencies'], 'code'), true)) json_out(['error' => 'Devise inconnue.'], 422); }
     if ($section === 'payments') { // ne pas effacer les clés secrètes laissées vides
         $old = settings()['payments'];
         foreach (['card' => 'secret_key', 'paypal' => 'secret'] as $m => $k) if (($v[$m][$k] ?? '') === '') $v[$m][$k] = $old[$m][$k] ?? '';

@@ -187,3 +187,16 @@ if (fq) filter = fq;
 const qp = new URLSearchParams(location.search).get("p");
 render();
 if (qp) openProduct(+qp);
+
+/* ---------- Diaporama du bandeau (templates avec slider) ---------- */
+(() => {
+  const tr = $("#sTrack"); if (!tr || tr.children.length < 2) return;
+  const n = tr.children.length, dots = $$("[data-sd]");
+  let i = 0, holdUntil = 0;
+  const show = k => { i = (k + n) % n; tr.scrollTo({ left: i * tr.clientWidth, behavior: "smooth" }); };
+  tr.addEventListener("scroll", () => { const k = Math.round(tr.scrollLeft / tr.clientWidth); if (k !== i) i = k; dots.forEach((d, j) => d.classList.toggle("on", j === i)); }, { passive: true });
+  $$("[data-s]").forEach(b => b.addEventListener("click", () => { holdUntil = Date.now() + 8000; show(i + +b.dataset.s); }));
+  dots.forEach(d => d.addEventListener("click", () => { holdUntil = Date.now() + 8000; show(+d.dataset.sd); }));
+  ["touchstart", "pointerdown"].forEach(ev => tr.addEventListener(ev, () => holdUntil = Date.now() + 8000, { passive: true }));
+  setInterval(() => { if (!document.hidden && Date.now() > holdUntil) show(i + 1); }, 4500);
+})();
