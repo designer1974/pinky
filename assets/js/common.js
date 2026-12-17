@@ -2,7 +2,13 @@
 const S = window.STORE;
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
-const eur = n => new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR" }).format(n);
+/* Devises : les prix du catalogue sont en euros, affichés dans la devise choisie */
+const CURS = (window.STORE.settings.currencies || [{ code: "EUR", rate: 1, symbol: "€" }]);
+let CUR = CURS[0];
+try { const saved = localStorage.getItem("pinky_cur"); CUR = CURS.find(c => c.code === saved) || CURS[0]; } catch (e) {}
+const fmtCur = (n, code) => { try { return new Intl.NumberFormat("fr-FR", { style: "currency", currency: code || "EUR" }).format(+n || 0); } catch (e) { return (+n || 0).toFixed(2) + " " + code; } };
+const eur = n => fmtCur((+n || 0) * CUR.rate, CUR.code);
+function setCurrency(code) { const c = CURS.find(x => x.code === code); if (!c) return; CUR = c; try { localStorage.setItem("pinky_cur", code); } catch (e) {} }
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const byId = id => S.products.find(p => p.id === id);
 const FREE_SHIP = S.settings.free_from;
@@ -90,7 +96,7 @@ function updateCart() {
     <div class="sum"><span>Sous-total</span><span>${eur(sub)}</span></div>
     ${saved ? `<div class="sum" style="color:var(--sale)"><span>Vos économies</span><span>−${eur(saved)}</span></div>` : ""}
     <div class="sum"><span>Livraison estimée</span><span>${ship ? eur(ship) : "Gratuite"}</span></div>
-    <div class="sum total"><span>Total<small>TVA incluse</small></span><span>${eur(sub + ship)}</span></div>
+    <div class="sum total"><span>Total<small>${S.settings.tax.included ? "TVA incluse" : "hors taxes"}</small></span><span>${eur(sub + ship)}</span></div>
     <a class="btn full" href="checkout.php">${IC.lock.replace("<svg", '<svg width="16"')} Commander en toute sécurité</a>
     <div class="pay">${brands.map(b => `<span>${b}</span>`).join("")}</div>`;
 }
@@ -127,4 +133,6 @@ document.addEventListener("click", e => {
 });
 $("#overlay").addEventListener("click", closeAll);
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !($("#lightbox") && $("#lightbox").classList.contains("show"))) closeAll(); });
+const curSel = document.getElementById("curSel");
+if (curSel) { curSel.value = CUR.code; curSel.addEventListener("change", () => { setCurrency(curSel.value); location.reload(); }); }
 updateCart(); watchImages();

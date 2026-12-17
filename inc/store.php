@@ -56,6 +56,25 @@ function default_settings(): array {
             'transfer'=> ['on' => false, 'name' => 'Virement bancaire', 'iban' => 'FR76 3000 6000 0112 3456 7890 189', 'bic' => 'AGRIFRPP', 'holder' => 'Pinky store SAS'],
             'cod'     => ['on' => false, 'name' => 'Paiement à la livraison', 'fee' => 3.00],
         ],
+        'currencies' => [
+            ['code' => 'EUR', 'name' => 'Euro', 'symbol' => '€', 'rate' => 1, 'on' => true],
+            ['code' => 'MAD', 'name' => 'Dirham marocain', 'symbol' => 'DH', 'rate' => 10.85, 'on' => true],
+            ['code' => 'USD', 'name' => 'Dollar américain', 'symbol' => '$', 'rate' => 1.08, 'on' => false],
+            ['code' => 'CHF', 'name' => 'Franc suisse', 'symbol' => 'CHF', 'rate' => 0.94, 'on' => false],
+        ],
+        'tax' => [
+            'included' => true, // prix saisis TTC
+            'default_rate' => 20,
+            'rates' => [
+                ['country' => 'France', 'rate' => 20, 'currency' => 'EUR', 'on' => true],
+                ['country' => 'Italie', 'rate' => 22, 'currency' => 'EUR', 'on' => true],
+                ['country' => 'Maroc', 'rate' => 20, 'currency' => 'MAD', 'on' => true],
+                ['country' => 'Belgique', 'rate' => 21, 'currency' => 'EUR', 'on' => true],
+                ['country' => 'Espagne', 'rate' => 21, 'currency' => 'EUR', 'on' => true],
+                ['country' => 'Allemagne', 'rate' => 19, 'currency' => 'EUR', 'on' => true],
+                ['country' => 'Suisse', 'rate' => 8.1, 'currency' => 'CHF', 'on' => true],
+            ],
+        ],
         'coupons' => [
             ['code' => 'BIENVENUE10', 'type' => 'percent', 'value' => 10, 'on' => true, 'uses' => 4],
             ['code' => 'NOEL15', 'type' => 'percent', 'value' => 15, 'on' => false, 'uses' => 0],
@@ -64,10 +83,36 @@ function default_settings(): array {
     ];
 }
 
+function merge_settings(array $d, array $s): array {
+    foreach ($s as $k => $v) {
+        if (is_array($v) && isset($d[$k]) && is_array($d[$k]) && !array_is_list($v) && !array_is_list($d[$k])) $d[$k] = merge_settings($d[$k], $v);
+        else $d[$k] = $v; // les listes (devises, taxes, transporteurs, codes) sont remplacées en entier
+    }
+    return $d;
+}
+
 function settings(): array {
     static $s = null;
-    if ($s === null) $s = array_replace_recursive(default_settings(), db_read('settings'));
+    if ($s === null) $s = merge_settings(default_settings(), db_read('settings'));
     return $s;
+}
+
+/* ---------- Devises & taxes ---------- */
+function currencies(): array {
+    return array_values(array_filter(settings()['currencies'], fn($c) => !empty($c['on']) || $c['code'] === 'EUR'));
+}
+function currency(string $code): array {
+    foreach (currencies() as $c) if ($c['code'] === strtoupper($code)) return $c;
+    return ['code' => 'EUR', 'name' => 'Euro', 'symbol' => '€', 'rate' => 1, 'on' => true];
+}
+function tax_for(string $country): array {
+    $t = settings()['tax'];
+    foreach ($t['rates'] as $r) if (!empty($r['on']) && strcasecmp($r['country'], $country) === 0) return ['rate' => (float)$r['rate'], 'country' => $r['country']];
+    return ['rate' => (float)$t['default_rate'], 'country' => $country];
+}
+function fmt_money(float $n, string $cur = 'EUR'): string {
+    $c = currency($cur);
+    return number_format($n, 2, ',', ' ') . ' ' . $c['symbol'];
 }
 
 function default_categories(): array {
@@ -119,13 +164,15 @@ function seed_demo(): void {
         ['Manon', 'Laurent', 'manon.laurent@exemple.fr', 'Lille', '59000', '12 rue Esquermoise'],
         ['Sarah', 'Lefebvre', 'sarah.lefebvre@exemple.be', 'Bruxelles', '1000', '3 rue Neuve'],
         ['Julie', 'Roux', 'julie.roux@exemple.ch', 'Genève', '1204', '9 rue du Rhône'],
+        ['Yasmine', 'Benali', 'yasmine.benali@exemple.ma', 'Casablanca', '20250', '45 boulevard d\'Anfa'],
+        ['Giulia', 'Romano', 'giulia.romano@esempio.it', 'Milano', '20121', 'Via Montenapoleone 8'],
     ];
     $list = [];
     foreach ($customers as $i => [$fn, $ln, $mail, $city, $zip, $street]) {
         $list[] = ['id' => 'c' . ($i + 1), 'first' => $fn, 'last' => $ln, 'email' => $mail,
             'pass' => password_hash($i === 0 ? 'Demo2026!' : bin2hex(random_bytes(8)), PASSWORD_DEFAULT),
-            'phone' => '+33 6 ' . rand(10, 99) . ' ' . rand(10, 99) . ' ' . rand(10, 99) . ' ' . rand(10, 99),
-            'address' => ['street' => $street, 'zip' => $zip, 'city' => $city, 'country' => $i === 5 ? 'Belgique' : ($i === 6 ? 'Suisse' : 'France')],
+            'phone' => ($i === 7 ? '+212 6 ' : ($i === 8 ? '+39 3' : '+33 6 ')) . rand(10, 99) . ' ' . rand(10, 99) . ' ' . rand(10, 99) . ' ' . rand(10, 99),
+            'address' => ['street' => $street, 'zip' => $zip, 'city' => $city, 'country' => [5 => 'Belgique', 6 => 'Suisse', 7 => 'Maroc', 8 => 'Italie'][$i] ?? 'France'],
             'created' => date('c', strtotime('-' . (60 - $i * 6) . ' days')), 'newsletter' => $i % 2 === 0];
     }
     db_write('customers', $list);
@@ -146,6 +193,9 @@ function seed_demo(): void {
         [4, 18, 'delivered', 'card', 'colissimo', [[1, 'S', 1, 1]]],
         [0, 22, 'delivered', 'card', 'chronopost', [[13, 'Unique', 1, 1]]],
         [5, 26, 'delivered', 'paypal', 'dhl', [[11, '29', 1, 1], [9, 'L', 0, 1]]],
+        [7, 2, 'shipped', 'card', 'dhl', [[6, '38', 0, 1], [14, 'Unique', 0, 1]]],
+        [8, 5, 'delivered', 'paypal', 'dhl', [[2, 'M', 0, 1]]],
+        [7, 12, 'delivered', 'card', 'dhl', [[9, 'S', 2, 1]]],
     ];
     $orders = []; $n = 10230;
     $byId = []; foreach ($prods as $p) $byId[$p['id']] = $p;
@@ -179,7 +229,13 @@ function seed_demo(): void {
             }
             if ($flow[$status] >= 3) $tracking = strtoupper(($carrier === 'dhl' ? 'JD' : ($carrier === 'chronopost' ? 'XY' : '6A'))) . rand(100000000, 999999999) . 'FR';
         }
-        $orders[] = ['id' => 'PK-' . $n, 'customer' => $c['id'], 'email' => $c['email'], 'name' => $c['first'] . ' ' . $c['last'],
+        $cur = currency($c['address']['country'] === 'Maroc' ? 'MAD' : 'EUR'); $r = (float)$cur['rate'];
+        foreach ($lines as &$ln) $ln['price'] = round($ln['price'] * $r, 2);
+        unset($ln);
+        $sub = round($sub * $r, 2); $ship = round($ship * $r, 2);
+        $tx = tax_for($c['address']['country']);
+        $orders[] = ['currency' => $cur['code'], 'rate' => $r, 'tax_rate' => $tx['rate'], 'tax' => round(($sub + $ship) - ($sub + $ship) / (1 + $tx['rate'] / 100), 2),
+            'id' => 'PK-' . $n, 'customer' => $c['id'], 'email' => $c['email'], 'name' => $c['first'] . ' ' . $c['last'],
             'phone' => $c['phone'], 'address' => $c['address'], 'items' => $lines, 'subtotal' => round($sub, 2), 'discount' => 0, 'coupon' => '',
             'shipping' => $ship, 'carrier' => $carrier, 'total' => round($sub + $ship, 2), 'payment' => $pay, 'status' => $status,
             'tracking' => $tracking, 'history' => $hist, 'created' => date('c', $t0), 'note' => ''];
@@ -192,7 +248,15 @@ function seed_demo(): void {
     ]);
 }
 
+function ensure_demo_admin(): void {
+    $l = db_read('admins');
+    foreach ($l as $a) if (!empty($a['demo'])) return;
+    $l[] = ['id' => 'a_demo', 'name' => 'Admin démo', 'email' => 'demo@pinky-store.fr', 'pass' => password_hash(bin2hex(random_bytes(16)), PASSWORD_DEFAULT), 'created' => date('c'), 'demo' => true];
+    db_write('admins', $l);
+}
+
 function ensure_seed(bool $force = false): void {
+    if (!is_file(db_path('admins')) || !str_contains((string)file_get_contents(db_path('admins')), '"demo"')) ensure_demo_admin();
     if (!$force && is_file(db_path('products'))) return;
     db_write('products', seed_products());
     db_write('categories', default_categories());
@@ -229,12 +293,14 @@ function public_settings(): array {
         'free_from' => (float)$s['shipping']['free_from'],
         'carriers' => array_values(array_map(fn($c) => ['id' => $c['id'], 'name' => $c['name'], 'delay' => $c['delay'], 'price' => (float)$c['price']], array_filter($s['shipping']['carriers'], fn($c) => !empty($c['on'])))),
         'payments' => public_payments(),
+        'currencies' => array_map(fn($c) => ['code' => $c['code'], 'name' => $c['name'], 'symbol' => $c['symbol'], 'rate' => (float)$c['rate']], currencies()),
+        'tax' => ['included' => !empty($s['tax']['included']), 'default' => (float)$s['tax']['default_rate'], 'rates' => array_values(array_filter($s['tax']['rates'], fn($r) => !empty($r['on'])))],
         'categories' => array_values(array_filter(db_read('categories', default_categories()), fn($c) => !empty($c['on']))),
     ];
 }
 
 /* ---------- Calcul du panier (toujours côté serveur) ---------- */
-function price_cart(array $lines, string $carrier = '', string $coupon = '', string $payment = ''): array {
+function price_cart(array $lines, string $carrier = '', string $coupon = '', string $payment = '', string $country = 'France', string $cur = 'EUR'): array {
     $s = settings();
     $byId = []; foreach (public_products() as $p) $byId[$p['id']] = $p;
     $items = []; $sub = 0; $errors = [];
@@ -265,9 +331,18 @@ function price_cart(array $lines, string $carrier = '', string $coupon = '', str
     $ship = (float)$car['price'];
     if ($car['id'] === 'colissimo' && $sub - $discount >= (float)$s['shipping']['free_from']) $ship = 0;
     $fee = ($payment === 'cod') ? (float)$s['payments']['cod']['fee'] : 0;
-    $total = round(max(0, $sub - $discount) + $ship + $fee, 2);
-    return ['items' => $items, 'subtotal' => round($sub, 2), 'discount' => $discount, 'coupon' => $couponOk, 'carrier' => $car['id'],
-        'carrier_name' => $car['name'] ?? '', 'shipping' => $ship, 'fee' => $fee, 'total' => $total, 'errors' => $errors];
+    $base = max(0, $sub - $discount) + $ship + $fee;
+    $tx = tax_for($country); $incl = !empty($s['tax']['included']);
+    $tax = $incl ? $base - $base / (1 + $tx['rate'] / 100) : $base * $tx['rate'] / 100;
+    $total = $incl ? $base : $base + $tax;
+    // Conversion dans la devise choisie
+    $c = currency($cur); $r = (float)$c['rate'];
+    $cv = fn($n) => round($n * $r, 2);
+    foreach ($items as &$it) { $it['price'] = $cv($it['price']); if ($it['old']) $it['old'] = $cv($it['old']); }
+    unset($it);
+    return ['items' => $items, 'subtotal' => $cv($sub), 'discount' => $cv($discount), 'coupon' => $couponOk, 'carrier' => $car['id'],
+        'carrier_name' => $car['name'] ?? '', 'shipping' => $cv($ship), 'fee' => $cv($fee), 'tax' => $cv($tax), 'tax_rate' => $tx['rate'], 'tax_included' => $incl,
+        'total' => $cv($total), 'currency' => $c['code'], 'rate' => $r, 'errors' => $errors];
 }
 
 function status_label(string $s): string { return ORDER_STATUSES[$s][0] ?? $s; }
@@ -286,7 +361,7 @@ function carrier_name(string $id): string {
 /* Vue publique d'une commande (pour le client) */
 function order_public(array $o): array {
     return [
-        'id' => $o['id'], 'created' => $o['created'], 'status' => $o['status'], 'status_label' => status_label($o['status']),
+        'id' => $o['id'], 'created' => $o['created'], 'currency' => $o['currency'] ?? 'EUR', 'tax' => $o['tax'] ?? 0, 'tax_rate' => $o['tax_rate'] ?? 0, 'tax_included' => $o['tax_included'] ?? true, 'status' => $o['status'], 'status_label' => status_label($o['status']),
         'items' => $o['items'], 'subtotal' => $o['subtotal'], 'discount' => $o['discount'], 'shipping' => $o['shipping'], 'fee' => $o['fee'] ?? 0, 'total' => $o['total'],
         'carrier' => carrier_name($o['carrier']), 'tracking' => $o['tracking'], 'tracking_url' => tracking_url($o),
         'payment' => settings()['payments'][$o['payment']]['name'] ?? $o['payment'],

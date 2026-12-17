@@ -2,7 +2,10 @@
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const eur = n => new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR" }).format(+n || 0);
+const fmtCur = (n, c) => { try { return new Intl.NumberFormat("fr-FR", { style: "currency", currency: c || "EUR" }).format(+n || 0); } catch (e) { return (+n || 0).toFixed(2) + " " + c; } };
+const eur = n => fmtCur(n, "EUR");
+const om = (o, n) => fmtCur(n, o.currency || "EUR");          // montant dans la devise de la commande
+const toEur = (o, n) => (+n || 0) / (+o.rate || 1);            // conversion pour les statistiques
 const fdate = (s, t) => new Date(s).toLocaleDateString("fr-FR", t ? { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" } : { day: "2-digit", month: "short", year: "numeric" });
 const ico = d => `<svg fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">${d}</svg>`;
 const I = {
@@ -38,17 +41,17 @@ const PAGES = {
     actions: () => `<a class="btn sec" href="./" target="_blank">${I.eye} Voir la boutique</a>`,
     render(t) {
       const paid = D.orders.filter(isRevenue);
-      const rev = paid.reduce((s, o) => s + o.total, 0);
+      const rev = paid.reduce((s, o) => s + toEur(o, o.total), 0);
       const todo = D.orders.filter(o => ["paid", "preparing"].includes(o.status)).length;
       const avg = paid.length ? rev / paid.length : 0;
       const days = [...Array(14)].map((_, i) => { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - 13 + i); return d; });
-      const per = days.map(d => paid.filter(o => { const x = new Date(o.created); return x >= d && x < new Date(+d + 864e5); }).reduce((s, o) => s + o.total, 0));
+      const per = days.map(d => paid.filter(o => { const x = new Date(o.created); return x >= d && x < new Date(+d + 864e5); }).reduce((s, o) => s + toEur(o, o.total), 0));
       const max = Math.max(...per, 1);
       if (t === "sales") {
-        const byProd = {}; paid.forEach(o => o.items.forEach(i => { byProd[i.name] = (byProd[i.name] || 0) + i.price * i.qty; }));
+        const byProd = {}; paid.forEach(o => o.items.forEach(i => { byProd[i.name] = (byProd[i.name] || 0) + toEur(o, i.price * i.qty); }));
         const top = Object.entries(byProd).sort((a, b) => b[1] - a[1]).slice(0, 8); const tmax = top[0]?.[1] || 1;
-        const byPay = {}; paid.forEach(o => { byPay[o.payment] = (byPay[o.payment] || 0) + o.total; });
-        const byCat = {}; paid.forEach(o => o.items.forEach(i => { const p = D.products.find(x => x.id === i.id); const c = p ? catName(p.cat) : "—"; byCat[c] = (byCat[c] || 0) + i.price * i.qty; }));
+        const byPay = {}; paid.forEach(o => { byPay[o.payment] = (byPay[o.payment] || 0) + toEur(o, o.total); });
+        const byCat = {}; paid.forEach(o => o.items.forEach(i => { const p = D.products.find(x => x.id === i.id); const c = p ? catName(p.cat) : "—"; byCat[c] = (byCat[c] || 0) + toEur(o, i.price * i.qty); }));
         const bars = (obj, lab = k => k) => { const e = Object.entries(obj).sort((a, b) => b[1] - a[1]); const m = e[0]?.[1] || 1; return `<div class="bars">${e.map(([k, v]) => `<div><b style="font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(lab(k))}</b><span><i style="width:${v / m * 100}%"></i></span><span style="background:none;height:auto;text-align:right">${eur(v)}</span></div>`).join("")}</div>`; };
         return `<div class="grid g2">
           <div class="card"><h3>Meilleures ventes</h3><p class="sub">Chiffre d'affaires par article</p>${bars(Object.fromEntries(top))}</div>
@@ -63,7 +66,7 @@ const PAGES = {
         <div class="card"><h3>Ventes des 14 derniers jours</h3><p class="sub">${eur(per.reduce((a, b) => a + b, 0))} encaissés</p>
           <div class="chart">${per.map((v, i) => `<div class="c" title="${eur(v)}"><i style="height:${v / max * 100}%"></i><small>${days[i].getDate()}/${days[i].getMonth() + 1}</small></div>`).join("")}</div></div>
         <div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><div><h3>Dernières commandes</h3><p class="sub">Cliquez pour ouvrir</p></div><button class="btn sec sm" data-go="orders">Tout voir</button></div>
-          <table><tbody>${D.orders.slice(0, 6).map(o => `<tr class="click" data-order="${o.id}"><td><b>${o.id}</b><br><small class="muted">${esc(o.name)}</small></td><td>${pill(o.status)}</td><td class="r"><b>${eur(o.total)}</b></td></tr>`).join("")}</tbody></table></div>
+          <table><tbody>${D.orders.slice(0, 6).map(o => `<tr class="click" data-order="${o.id}"><td><b>${o.id}</b><br><small class="muted">${esc(o.name)}</small></td><td>${pill(o.status)}</td><td class="r"><b>${om(o, o.total)}</b></td></tr>`).join("")}</tbody></table></div>
       </div>
       ${lowStock().length ? `<div class="note" style="margin-top:16px">⚠️ Stock faible : ${lowStock().map(p => `<b>${esc(p.name)}</b> (${p.stock})`).join(", ")} — <button data-go="catalog/stock" style="text-decoration:underline;font-weight:700">gérer le stock</button></div>` : ""}`;
     },
@@ -79,7 +82,7 @@ const PAGES = {
       return `<div class="toolbar">${searchBox("N°, client, e-mail, ville…")}</div>
       <div class="tbl-wrap"><table><thead><tr><th>Commande</th><th>Date</th><th>Client</th><th class="hide-m">Articles</th><th class="hide-m">Paiement</th><th>Statut</th><th class="r">Total</th></tr></thead><tbody>
       ${list.map(o => `<tr class="click" data-order="${o.id}"><td><b>${o.id}</b></td><td>${fdate(o.created)}</td><td>${esc(o.name)}<br><small class="muted">${esc(o.address.city)}, ${esc(o.address.country)}</small></td>
-        <td class="hide-m">${o.items.reduce((s, i) => s + i.qty, 0)}</td><td class="hide-m">${esc(payName(o.payment))}</td><td>${pill(o.status)}</td><td class="r"><b>${eur(o.total)}</b></td></tr>`).join("")}
+        <td class="hide-m">${o.items.reduce((s, i) => s + i.qty, 0)}</td><td class="hide-m">${esc(payName(o.payment))}</td><td>${pill(o.status)}</td><td class="r"><b>${om(o, o.total)}</b>${o.currency && o.currency !== "EUR" ? `<br><small class="muted">≈ ${eur(toEur(o, o.total))}</small>` : ""}</td></tr>`).join("")}
       </tbody></table>${list.length ? "" : '<div class="empty">Aucune commande.</div>'}</div>`;
     },
   },
@@ -118,7 +121,7 @@ const PAGES = {
       if (t === "news") return `<div class="tbl-wrap"><table><thead><tr><th>E-mail</th><th>Inscription</th></tr></thead><tbody>${D.newsletter.map(n => `<tr><td>${esc(n.email)}</td><td>${fdate(n.at)}</td></tr>`).join("")}</tbody></table>${D.newsletter.length ? "" : '<div class="empty">Aucun inscrit.</div>'}</div>`;
       const list = D.customers.filter(c => !q || (c.first + c.last + c.email + c.address.city).toLowerCase().includes(q));
       return `<div class="toolbar">${searchBox("Nom, e-mail, ville…")}</div><div class="tbl-wrap"><table><thead><tr><th>Client</th><th class="hide-m">Ville</th><th>Commandes</th><th class="r">Total dépensé</th><th class="hide-m">Depuis</th></tr></thead><tbody>
-      ${list.map(c => { const os = custOrders(c); return `<tr class="click" data-cust="${c.id}"><td><b>${esc(c.first)} ${esc(c.last)}</b><br><small class="muted">${esc(c.email)}</small></td><td class="hide-m">${esc(c.address.city)}, ${esc(c.address.country)}</td><td>${os.length}</td><td class="r"><b>${eur(os.filter(isRevenue).reduce((s, o) => s + o.total, 0))}</b></td><td class="hide-m">${fdate(c.created)}</td></tr>`; }).join("")}
+      ${list.map(c => { const os = custOrders(c); return `<tr class="click" data-cust="${c.id}"><td><b>${esc(c.first)} ${esc(c.last)}</b><br><small class="muted">${esc(c.email)}</small></td><td class="hide-m">${esc(c.address.city)}, ${esc(c.address.country)}</td><td>${os.length}</td><td class="r"><b>${eur(os.filter(isRevenue).reduce((s, o) => s + toEur(o, o.total), 0))}</b></td><td class="hide-m">${fdate(c.created)}</td></tr>`; }).join("")}
       </tbody></table></div>`;
     },
   },
@@ -129,7 +132,7 @@ const PAGES = {
       if (t === "tx") {
         const list = D.orders.filter(o => o.status !== "pending" || o.payment === "transfer");
         return `<div class="tbl-wrap"><table><thead><tr><th>Date</th><th>Commande</th><th>Moyen</th><th>Statut</th><th class="r">Montant</th></tr></thead><tbody>
-        ${list.map(o => `<tr class="click" data-order="${o.id}"><td>${fdate(o.created, true)}</td><td><b>${o.id}</b><br><small class="muted">${esc(o.name)}</small></td><td>${esc(payName(o.payment))}</td><td>${pill(o.status)}</td><td class="r"><b style="${o.status === "refunded" ? "color:var(--bad)" : ""}">${o.status === "refunded" ? "−" : ""}${eur(o.total)}</b></td></tr>`).join("")}</tbody></table></div>`;
+        ${list.map(o => `<tr class="click" data-order="${o.id}"><td>${fdate(o.created, true)}</td><td><b>${o.id}</b><br><small class="muted">${esc(o.name)}</small></td><td>${esc(payName(o.payment))}</td><td>${pill(o.status)}</td><td class="r"><b style="${o.status === "refunded" ? "color:var(--bad)" : ""}">${o.status === "refunded" ? "−" : ""}${om(o, o.total)}</b></td></tr>`).join("")}</tbody></table></div>`;
       }
       const P = D.settings.payments;
       const live = { card: P.card.secret_key_set, paypal: P.paypal.secret_set };
@@ -180,6 +183,42 @@ const PAGES = {
         <td class="r"><input class="inline-in" type="number" min="0" step="0.01" data-cp="${i}.value" value="${c.value}"> ${c.type === "percent" ? "%" : "€"}</td><td class="r">${c.uses || 0}</td>
         <td>${sw(c.on, `data-cp="${i}.on"`)}</td><td class="r"><button class="btn danger sm" data-cpdel="${i}">${I.trash}</button></td></tr>`).join("")}
       </tbody></table></div><div class="savebar" style="margin-top:14px"><button class="btn" id="saveCoupons">${I.save} Enregistrer</button></div>`;
+    },
+  },
+
+  intl: {
+    title: "Devises & taxes", tabs: [["currencies", "Devises"], ["taxes", "Taxes (TVA)"]],
+    actions: t => t === "currencies" ? `<button class="btn" id="addCur">${I.plus} Devise</button>` : `<button class="btn" id="addTax">${I.plus} Pays</button>`,
+    render(t) {
+      const S = D.settings;
+      if (t === "taxes") {
+        const T = S.tax;
+        return `<div class="grid g2" style="margin-bottom:16px;max-width:980px">
+          <div class="card"><h3>Mode de prix</h3><p class="sub">Comme sur PrestaShop : prix saisis TTC ou HT</p>
+            <div style="display:flex;gap:12px;align-items:center">${sw(T.included, 'id="taxIncl"')}<b>Les prix du catalogue incluent la TVA (TTC)</b></div>
+            <p class="muted" style="font-size:12px;margin-top:8px">Activé : le client paie le prix affiché, la TVA est indiquée « dont TVA ». Désactivé : la TVA du pays de livraison s'ajoute au panier.</p></div>
+          <div class="card"><h3>Taux par défaut</h3><p class="sub">Pour les pays qui ne sont pas dans la liste</p>
+            <div class="f" style="max-width:180px"><label>Taux (%)</label><input type="number" min="0" max="50" step="0.1" id="taxDef" value="${T.default_rate}"></div></div></div>
+          <div class="tbl-wrap"><table><thead><tr><th>Pays de livraison</th><th class="r">Taux TVA (%)</th><th>Devise proposée</th><th>Actif</th><th></th></tr></thead><tbody>
+          ${T.rates.map((r, i) => `<tr><td><input class="inline-in" style="width:200px;text-align:left" data-tx="${i}.country" value="${esc(r.country)}"></td>
+            <td class="r"><input class="inline-in" type="number" min="0" max="50" step="0.1" data-tx="${i}.rate" value="${r.rate}"></td>
+            <td><select class="inline-in" style="width:130px;text-align:left" data-tx="${i}.currency">${S.currencies.map(c => `<option value="${c.code}" ${c.code === r.currency ? "selected" : ""}>${c.code} — ${esc(c.symbol)}</option>`).join("")}</select></td>
+            <td>${sw(r.on, `data-tx="${i}.on"`)}</td><td class="r"><button class="btn danger sm" data-txdel="${i}">${I.trash}</button></td></tr>`).join("")}
+          </tbody></table></div>
+          <p class="muted" style="font-size:12px;margin-top:10px">Quand la cliente choisit ce pays au moment de payer, la TVA du pays est appliquée et la devise proposée s'affiche automatiquement (ex. Maroc → MAD).</p>
+          <div class="savebar" style="margin-top:14px"><button class="btn" id="saveTax">${I.save} Enregistrer les taxes</button></div>`;
+      }
+      const presets = [["MAD", "Dirham marocain", "DH", 10.85], ["USD", "Dollar américain", "$", 1.08], ["GBP", "Livre sterling", "£", 0.85], ["CHF", "Franc suisse", "CHF", 0.94], ["CAD", "Dollar canadien", "$CA", 1.5], ["TND", "Dinar tunisien", "DT", 3.38], ["DZD", "Dinar algérien", "DA", 145], ["XOF", "Franc CFA", "FCFA", 655.96]].filter(p => !S.currencies.some(c => c.code === p[0]));
+      return `<div class="note info" style="margin-bottom:14px">Les prix sont saisis en <b>euros</b>. Chaque devise active apparaît dans le sélecteur en haut de la boutique, et la cliente paie dans cette devise (Stripe accepte le dirham ; PayPal facture en euros les devises qu'il ne gère pas).</div>
+        <div class="tbl-wrap"><table><thead><tr><th>Code</th><th>Nom</th><th>Symbole</th><th class="r">Taux (1 € =)</th><th class="hide-m">Exemple : 100 €</th><th>Active</th><th></th></tr></thead><tbody>
+        ${S.currencies.map((c, i) => { const eurRow = c.code === "EUR"; return `<tr><td><input class="inline-in" style="width:70px;text-align:left;font-weight:700;text-transform:uppercase" maxlength="3" data-cur="${i}.code" value="${esc(c.code)}" ${eurRow ? "disabled" : ""}></td>
+          <td><input class="inline-in" style="width:170px;text-align:left" data-cur="${i}.name" value="${esc(c.name)}"></td><td><input class="inline-in" style="width:70px;text-align:left" data-cur="${i}.symbol" value="${esc(c.symbol)}"></td>
+          <td class="r"><input class="inline-in" type="number" min="0.0001" step="0.0001" data-cur="${i}.rate" value="${c.rate}" ${eurRow ? "disabled" : ""}></td>
+          <td class="hide-m muted">${fmtCur(100 * c.rate, c.code)}</td><td>${eurRow ? '<span class="tag">Principale</span>' : sw(c.on, `data-cur="${i}.on"`)}</td>
+          <td class="r">${eurRow ? "" : `<button class="btn danger sm" data-curdel="${i}">${I.trash}</button>`}</td></tr>`; }).join("")}
+        </tbody></table></div>
+        ${presets.length ? `<div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;align-items:center"><span class="muted" style="font-size:13px">Ajout rapide :</span>${presets.map(p => `<button class="btn sec sm" data-preset="${p.join("|")}">${p[0]} · ${esc(p[1])}</button>`).join("")}</div>` : ""}
+        <div class="savebar" style="margin-top:14px"><button class="btn" id="saveCur">${I.save} Enregistrer les devises</button></div>`;
     },
   },
 
@@ -256,7 +295,7 @@ function draw() {
   $("#pageTitle").textContent = P.title;
   $("#tabs").innerHTML = P.tabs.length > 1 ? P.tabs.map(([id, l, n]) => `<button data-tab="${id}" class="${id === tab ? "on" : ""}">${l}${n ? `<em>${n()}</em>` : ""}</button>`).join("") : "";
   $("#actions").innerHTML = P.actions ? P.actions(tab) : "";
-  $("#content").innerHTML = P.render(tab);
+  $("#content").innerHTML = (D.is_demo ? `<div class="note" style="margin-bottom:14px">👋 <b>Compte de démonstration</b> — testez librement. Les clés de paiement, les mots de passe et les comptes administrateur sont protégés. Paramètres → Démo pour tout remettre à zéro.</div>` : "") + P.render(tab);
   $("#content").scrollTop = 0;
   const todo = D.orders.filter(o => ["paid", "preparing"].includes(o.status)).length;
   $("#navOrders").textContent = todo || "";
@@ -294,9 +333,9 @@ function openOrder(id) {
       <div class="f"><label>Message visible par la cliente</label><input id="oMsg" placeholder="ex. Votre colis est parti !"></div></div>
       <div class="f"><label>Note interne</label><textarea id="oNote" style="min-height:60px">${esc(o.note || "")}</textarea></div>
       <p class="muted" style="font-size:12px">La cliente voit le statut, le transporteur et le n° de suivi dans son compte et sur la page « Suivre ma commande ».</p></div></div>
-    <div class="card"><h3>Articles</h3>${o.items.map(i => `<div class="line-it"><img class="thumb" src="${esc(i.image)}" alt=""><div><b>${esc(i.name)}</b><br><small class="muted">${esc(i.color)} · Taille ${esc(i.size)} · × ${i.qty}</small></div><b>${eur(i.price * i.qty)}</b></div>`).join("")}
-      <div style="margin-top:10px"><div class="sum"><span>Sous-total</span><span>${eur(o.subtotal)}</span></div>${o.discount ? `<div class="sum"><span>Code ${esc(o.coupon)}</span><span>−${eur(o.discount)}</span></div>` : ""}
-      <div class="sum"><span>Livraison (${esc(carrierName(o.carrier))})</span><span>${eur(o.shipping)}</span></div>${o.fee ? `<div class="sum"><span>Frais</span><span>${eur(o.fee)}</span></div>` : ""}<div class="sum t"><span>Total · ${esc(payName(o.payment))}</span><span>${eur(o.total)}</span></div></div></div>
+    <div class="card"><h3>Articles</h3>${o.items.map(i => `<div class="line-it"><img class="thumb" src="${esc(i.image)}" alt=""><div><b>${esc(i.name)}</b><br><small class="muted">${esc(i.color)} · Taille ${esc(i.size)} · × ${i.qty}</small></div><b>${om(o, i.price * i.qty)}</b></div>`).join("")}
+      <div style="margin-top:10px"><div class="sum"><span>Sous-total</span><span>${om(o, o.subtotal)}</span></div>${o.discount ? `<div class="sum"><span>Code ${esc(o.coupon)}</span><span>−${om(o, o.discount)}</span></div>` : ""}
+      <div class="sum"><span>Livraison (${esc(carrierName(o.carrier))})</span><span>${om(o, o.shipping)}</span></div>${o.fee ? `<div class="sum"><span>Frais</span><span>${om(o, o.fee)}</span></div>` : ""}${o.tax ? `<div class="sum"><span>${o.tax_included === false ? "TVA" : "Dont TVA"} (${o.tax_rate} % · ${esc(o.address.country)})</span><span>${om(o, o.tax)}</span></div>` : ""}<div class="sum t"><span>Total · ${esc(payName(o.payment))}</span><span>${om(o, o.total)}</span></div>${o.currency && o.currency !== "EUR" ? `<p class="muted" style="text-align:right;font-size:12px">Payé en ${o.currency} · ≈ ${eur(toEur(o, o.total))} (taux ${o.rate})</p>` : ""}</div></div>
     <div class="card"><h3>Historique</h3><ul class="tl" style="margin-top:12px">${[...o.history].reverse().map(h => `<li><b>${esc((D.statuses[h.status] || [h.status])[0])}</b><small>${fdate(h.at, true)} — ${esc(h.note)}</small></li>`).join("")}</ul></div>`,
     `<button class="btn sec" data-drclose>Fermer</button><button class="btn" id="saveOrder" data-id="${o.id}">${I.save} Enregistrer</button>`);
 }
@@ -305,7 +344,7 @@ function openCustomer(id) {
   const c = D.customers.find(x => x.id === id); const os = custOrders(c);
   drawer(`${esc(c.first)} ${esc(c.last)}`, `<div class="grid g2"><div class="card"><h3>Contact</h3><p style="margin-top:8px">${esc(c.email)}<br>${esc(c.phone || "—")}<br><span class="muted">Newsletter : ${c.newsletter ? "oui" : "non"}</span></p></div>
     <div class="card"><h3>Adresse</h3><p style="margin-top:8px">${esc(c.address.street)}<br>${esc(c.address.zip)} ${esc(c.address.city)}<br>${esc(c.address.country)}</p></div></div>
-    <div class="card"><h3>Commandes (${os.length})</h3><table style="margin-top:8px"><tbody>${os.map(o => `<tr class="click" data-order="${o.id}"><td><b>${o.id}</b><br><small class="muted">${fdate(o.created)}</small></td><td>${pill(o.status)}</td><td class="r"><b>${eur(o.total)}</b></td></tr>`).join("") || '<tr><td class="muted">Aucune commande</td></tr>'}</tbody></table></div>`);
+    <div class="card"><h3>Commandes (${os.length})</h3><table style="margin-top:8px"><tbody>${os.map(o => `<tr class="click" data-order="${o.id}"><td><b>${o.id}</b><br><small class="muted">${fdate(o.created)}</small></td><td>${pill(o.status)}</td><td class="r"><b>${om(o, o.total)}</b></td></tr>`).join("") || '<tr><td class="muted">Aucune commande</td></tr>'}</tbody></table></div>`);
 }
 
 /* ---------- Éditeur de produit ---------- */
@@ -454,6 +493,15 @@ document.addEventListener("click", async e => {
     return;
   }
 
+  /* Devises & taxes */
+  if (t.id === "addCur") { readCur(); D.settings.currencies.push({ code: "", name: "", symbol: "", rate: 1, on: true }); return draw(); }
+  if (d.preset) { readCur(); const [code, name, symbol, rate] = d.preset.split("|"); D.settings.currencies.push({ code, name, symbol, rate: +rate, on: true }); return draw(); }
+  if (d.curdel) { readCur(); D.settings.currencies.splice(+d.curdel, 1); return draw(); }
+  if (t.id === "saveCur") { readCur(); if (await saveSetting("currencies", D.settings.currencies)) { await reload(); draw(); toast("Devises enregistrées"); } return; }
+  if (t.id === "addTax") { readTax(); D.settings.tax.rates.push({ country: "", rate: 20, currency: "EUR", on: true }); draw(); const ins = $$("[data-tx$='.country']"); ins[ins.length - 1]?.focus(); return; }
+  if (d.txdel) { readTax(); D.settings.tax.rates.splice(+d.txdel, 1); return draw(); }
+  if (t.id === "saveTax") { readTax(); if (await saveSetting("tax", D.settings.tax)) { await reload(); draw(); toast("Taxes enregistrées"); } return; }
+
   /* Apparence */
   if (d.tpl) { if (await saveSetting("template", d.tpl)) { D.settings.template = d.tpl; draw(); toast("Template « " + D.templates[d.tpl].name + " » activé"); } return; }
   if (t.id === "saveHome") {
@@ -504,6 +552,14 @@ document.addEventListener("focusout", async e => {
 $("#drawer").addEventListener("click", e => { if (e.target.id === "drawer") closeDrawer(); });
 $("#scrim").addEventListener("click", () => { $("#side").classList.remove("show"); $("#scrim").classList.remove("show"); });
 window.addEventListener("hashchange", () => go(location.hash));
+
+function readCur() { $$("[data-cur]").forEach(el => { const [i, k] = el.dataset.cur.split("."); const c = D.settings.currencies[+i]; if (!c) return; c[k] = k === "on" ? el.checked : k === "rate" ? +el.value : k === "code" ? el.value.trim().toUpperCase() : el.value; }); }
+function readTax() {
+  const T = D.settings.tax;
+  if ($("#taxIncl")) T.included = $("#taxIncl").checked;
+  if ($("#taxDef")) T.default_rate = +$("#taxDef").value;
+  $$("[data-tx]").forEach(el => { const [i, k] = el.dataset.tx.split("."); const r = T.rates[+i]; if (!r) return; r[k] = k === "on" ? el.checked : k === "rate" ? +el.value : el.value; });
+}
 
 function csv(name, rows) {
   const s = "\ufeff" + rows.map(r => r.map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(";")).join("\n");

@@ -40,20 +40,20 @@ function stripe_start(array $o): array {
     $i = 0;
     foreach ($o['items'] as $it) {
         $f["line_items[$i][quantity]"] = $it['qty'];
-        $f["line_items[$i][price_data][currency]"] = 'eur';
+        $f["line_items[$i][price_data][currency]"] = strtolower($o['currency'] ?? 'eur');
         $f["line_items[$i][price_data][unit_amount]"] = (int)round($it['price'] * 100);
         $f["line_items[$i][price_data][product_data][name]"] = $it['name'] . ' — ' . $it['color'] . ' / ' . $it['size'];
         $i++;
     }
-    $extra = $o['shipping'] + ($o['fee'] ?? 0);
+    $extra = $o['shipping'] + ($o['fee'] ?? 0) + (empty($o['tax_included']) ? ($o['tax'] ?? 0) : 0);
     if ($extra > 0) {
         $f["line_items[$i][quantity]"] = 1;
-        $f["line_items[$i][price_data][currency]"] = 'eur';
+        $f["line_items[$i][price_data][currency]"] = strtolower($o['currency'] ?? 'eur');
         $f["line_items[$i][price_data][unit_amount]"] = (int)round($extra * 100);
-        $f["line_items[$i][price_data][product_data][name]"] = 'Livraison';
+        $f["line_items[$i][price_data][product_data][name]"] = empty($o['tax_included']) ? 'Livraison et taxes' : 'Livraison';
     }
     if ($o['discount'] > 0) {
-        $c = http_call('POST', 'https://api.stripe.com/v1/coupons', [], http_build_query(['amount_off' => (int)round($o['discount'] * 100), 'currency' => 'eur', 'duration' => 'once', 'name' => $o['coupon'] ?: 'Remise']), $sk . ':');
+        $c = http_call('POST', 'https://api.stripe.com/v1/coupons', [], http_build_query(['amount_off' => (int)round($o['discount'] * 100), 'currency' => strtolower($o['currency'] ?? 'eur'), 'duration' => 'once', 'name' => $o['coupon'] ?: 'Remise']), $sk . ':');
         if (!empty($c['id'])) $f['discounts[0][coupon]'] = $c['id'];
     }
     $r = http_call('POST', 'https://api.stripe.com/v1/checkout/sessions', [], http_build_query($f), $sk . ':');
@@ -81,7 +81,7 @@ function paypal_start(array $o): array {
     if (!$t) return ['error' => 'PayPal est momentanément indisponible.'];
     $body = json_encode([
         'intent' => 'CAPTURE',
-        'purchase_units' => [['reference_id' => $o['id'], 'invoice_id' => $o['id'], 'amount' => ['currency_code' => 'EUR', 'value' => number_format($o['total'], 2, '.', '')]]],
+        'purchase_units' => [['reference_id' => $o['id'], 'invoice_id' => $o['id'], 'amount' => paypal_amount($o)]],
         'payment_source' => ['paypal' => ['experience_context' => [
             'brand_name' => settings()['shop']['name'], 'locale' => 'fr-FR', 'user_action' => 'PAY_NOW', 'shipping_preference' => 'NO_SHIPPING',
             'return_url' => base_url() . '/paiement.php?m=paypal&o=' . rawurlencode($o['id']),
@@ -91,6 +91,13 @@ function paypal_start(array $o): array {
     $r = http_call('POST', paypal_base() . '/v2/checkout/orders', ['Content-Type: application/json', 'Authorization: Bearer ' . $t], $body);
     foreach ($r['links'] ?? [] as $l) if (in_array($l['rel'], ['payer-action', 'approve'], true)) return ['redirect' => $l['href'], 'ref' => $r['id']];
     return ['error' => 'PayPal est momentanément indisponible.'];
+}
+/* PayPal n'accepte pas toutes les devises (ex. MAD) : on facture alors l'équivalent en euros */
+function paypal_amount(array $o): array {
+    $ok = ['EUR', 'USD', 'GBP', 'CHF', 'CAD', 'AUD', 'JPY', 'SEK', 'NOK', 'DKK', 'PLN', 'CZK', 'HUF'];
+    $cur = $o['currency'] ?? 'EUR';
+    if (in_array($cur, $ok, true)) return ['currency_code' => $cur, 'value' => number_format($o['total'], 2, '.', '')];
+    return ['currency_code' => 'EUR', 'value' => number_format($o['total'] / max(0.0001, (float)($o['rate'] ?? 1)), 2, '.', '')];
 }
 function paypal_capture(string $ppId): bool {
     $t = paypal_token();

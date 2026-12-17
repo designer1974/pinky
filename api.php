@@ -10,6 +10,7 @@ $method = $_SERVER['REQUEST_METHOD'];
 if ($method === 'POST') check_csrf();
 
 function need_admin(): array { $u = current_admin(); if (!$u) json_out(['error' => 'Connexion administrateur requise.'], 401); return $u; }
+function no_demo(array $a): void { if (!empty($a['demo'])) json_out(['error' => 'Action désactivée dans le compte de démonstration.'], 403); }
 function need_customer(): array { $u = current_customer(); if (!$u) json_out(['error' => 'Veuillez vous connecter.'], 401); return $u; }
 function str($v, int $max = 500): string { return mb_substr(trim((string)$v), 0, $max); }
 function customer_public(array $c): array { unset($c['pass']); return $c; }
@@ -19,11 +20,11 @@ switch ($a) {
 /* =================== BOUTIQUE =================== */
 case 'quote':
     $b = body();
-    json_out(price_cart((array)($b['items'] ?? []), str($b['carrier'] ?? ''), str($b['coupon'] ?? '', 40), str($b['payment'] ?? '')));
+    json_out(price_cart((array)($b['items'] ?? []), str($b['carrier'] ?? ''), str($b['coupon'] ?? '', 40), str($b['payment'] ?? ''), str($b['country'] ?? 'France', 60), str($b['currency'] ?? 'EUR', 3)));
 
 case 'checkout':
     $b = body();
-    $q = price_cart((array)($b['items'] ?? []), str($b['carrier'] ?? ''), str($b['coupon'] ?? '', 40), str($b['payment'] ?? ''));
+    $q = price_cart((array)($b['items'] ?? []), str($b['carrier'] ?? ''), str($b['coupon'] ?? '', 40), str($b['payment'] ?? ''), str($b['address']['country'] ?? 'France', 60), str($b['currency'] ?? 'EUR', 3));
     if (!$q['items']) json_out(['error' => 'Votre panier est vide.'], 422);
     if ($q['errors']) json_out(['error' => implode(' ', $q['errors'])], 422);
     $pay = str($b['payment'] ?? '');
@@ -50,6 +51,7 @@ case 'checkout':
         $o = ['id' => 'PK-' . ($max + 1), 'customer' => $cust['id'] ?? null, 'email' => $email, 'name' => "$first $last", 'phone' => str($b['phone'] ?? '', 30),
             'address' => $addr, 'items' => $q['items'], 'subtotal' => $q['subtotal'], 'discount' => $q['discount'], 'coupon' => $q['coupon'],
             'shipping' => $q['shipping'], 'fee' => $q['fee'], 'carrier' => $q['carrier'], 'total' => $q['total'], 'payment' => $pay, 'status' => 'pending',
+            'currency' => $q['currency'], 'rate' => $q['rate'], 'tax' => $q['tax'], 'tax_rate' => $q['tax_rate'], 'tax_included' => $q['tax_included'],
             'tracking' => '', 'history' => [['status' => 'pending', 'at' => now(), 'note' => 'Commande passée sur le site']], 'created' => now(), 'note' => '',
             'key' => bin2hex(random_bytes(10))];
         array_unshift($orders, $o);
@@ -68,7 +70,7 @@ case 'checkout':
             set_order_status($order['id'], 'pending', '', ['pay_ref' => $r['ref']]);
             json_out(['redirect' => $r['redirect']]);
         }
-        json_out(['demo' => true, 'order' => $order['id'], 'total' => $order['total'], 'method' => $pay, 'done' => $done]);
+        json_out(['demo' => true, 'order' => $order['id'], 'total' => $order['total'], 'currency' => $order['currency'], 'method' => $pay, 'done' => $done]);
     }
     if ($pay === 'cod') set_order_status($order['id'], 'preparing', 'Paiement à la livraison : commande validée');
     json_out(['redirect' => $done]);
@@ -116,6 +118,16 @@ case 'login':
     }
     hit('login');
     json_out(['error' => 'E-mail ou mot de passe incorrect.'], 401);
+
+case 'demo_login': // accès démo en un clic, sans afficher d'identifiants
+    $role = (body()['role'] ?? '') === 'admin' ? 'admin' : 'customer';
+    $list = db_read($role === 'admin' ? 'admins' : 'customers');
+    $u = null;
+    foreach ($list as $x) if ($role === 'admin' ? !empty($x['demo']) : strcasecmp($x['email'], 'client@demo.fr') === 0) $u = $x;
+    if (!$u) json_out(['error' => "L'accès démo n'est pas disponible."], 404);
+    session_regenerate_id(true);
+    if ($role === 'admin') $_SESSION['admin'] = $u['id']; else $_SESSION['customer'] = $u['id'];
+    json_out(['ok' => true, 'redirect' => $role === 'admin' ? 'admin.php' : 'compte.php']);
 
 case 'register':
     $b = body();
@@ -188,8 +200,8 @@ case 'admin_data':
         'orders' => db_read('orders'), 'products' => db_read('products'), 'categories' => db_read('categories', default_categories()),
         'customers' => array_map('customer_public', db_read('customers')), 'newsletter' => db_read('newsletter'),
         'settings' => array_merge($s, ['payments' => $pay]), 'templates' => TEMPLATES, 'statuses' => ORDER_STATUSES,
-        'admins' => array_map(fn($x) => ['id' => $x['id'], 'name' => $x['name'], 'email' => $x['email'], 'created' => $x['created']], db_read('admins')),
-        'me' => current_admin()['id'],
+        'admins' => array_map(fn($x) => ['id' => $x['id'], 'name' => $x['name'], 'email' => $x['email'], 'created' => $x['created'], 'demo' => !empty($x['demo'])], db_read('admins')),
+        'me' => current_admin()['id'], 'is_demo' => !empty(current_admin()['demo']),
     ]);
 
 case 'order_update':
@@ -285,9 +297,22 @@ case 'categories_save':
     json_out(['ok' => true, 'categories' => $cats]);
 
 case 'settings_save':
-    need_admin(); $b = body();
+    $me = need_admin(); $b = body();
     $section = str($b['section'] ?? '', 20); $v = $b['value'] ?? null;
-    $allowed = ['shop', 'template', 'logo', 'logo_tint', 'home', 'shipping', 'payments', 'coupons'];
+    $allowed = ['shop', 'template', 'logo', 'logo_tint', 'home', 'shipping', 'payments', 'coupons', 'currencies', 'tax'];
+    if ($section === 'payments' && !empty($me['demo'])) { // en démo : interrupteurs oui, clés non
+        $old = settings()['payments'];
+        foreach ($v as $id => &$m) if (isset($old[$id])) { $on = !empty($m['on']); $m = $old[$id]; $m['on'] = $on; }
+        unset($m);
+    }
+    if ($section === 'currencies') {
+        $v = array_values(array_map(fn($c) => ['code' => strtoupper(substr(preg_replace('/[^A-Za-z]/', '', (string)($c['code'] ?? '')), 0, 3)), 'name' => str($c['name'] ?? '', 40), 'symbol' => str($c['symbol'] ?? '', 6), 'rate' => max(0.0001, round((float)($c['rate'] ?? 1), 4)), 'on' => !empty($c['on'])], (array)$v));
+        $v = array_values(array_filter($v, fn($c) => strlen($c['code']) === 3));
+        foreach ($v as &$c) if ($c['code'] === 'EUR') { $c['rate'] = 1; $c['on'] = true; }
+        unset($c);
+    }
+    if ($section === 'tax') $v = ['included' => !empty($v['included']), 'default_rate' => max(0, min(50, (float)($v['default_rate'] ?? 20))),
+        'rates' => array_values(array_map(fn($r) => ['country' => str($r['country'] ?? '', 60), 'rate' => max(0, min(50, round((float)($r['rate'] ?? 0), 2))), 'currency' => strtoupper(str($r['currency'] ?? 'EUR', 3)), 'on' => !empty($r['on'])], array_filter((array)($v['rates'] ?? []), fn($r) => trim($r['country'] ?? '') !== '')))];
     if (!in_array($section, $allowed, true)) json_out(['error' => 'Section inconnue.'], 422);
     if ($section === 'template' && !isset(TEMPLATES[$v])) json_out(['error' => 'Template inconnu.'], 422);
     if ($section === 'payments') { // ne pas effacer les clés secrètes laissées vides
@@ -300,14 +325,14 @@ case 'settings_save':
     json_out(['ok' => true]);
 
 case 'admin_password':
-    $me = need_admin(); $b = body();
+    $me = need_admin(); no_demo($me); $b = body();
     if (!password_verify((string)($b['old'] ?? ''), $me['pass'])) json_out(['error' => 'Mot de passe actuel incorrect.'], 422);
     if (strlen((string)($b['new'] ?? '')) < 10) json_out(['error' => '10 caractères minimum.'], 422);
     db_update('admins', function (&$l) use ($me, $b) { foreach ($l as &$x) if ($x['id'] === $me['id']) $x['pass'] = password_hash($b['new'], PASSWORD_DEFAULT); });
     json_out(['ok' => true]);
 
 case 'admin_add':
-    need_admin(); $b = body();
+    no_demo(need_admin()); $b = body();
     $mail = filter_var(str($b['email'] ?? '', 120), FILTER_VALIDATE_EMAIL);
     if (!$mail || strlen((string)($b['password'] ?? '')) < 10) json_out(['error' => 'E-mail valide et mot de passe de 10 caractères minimum.'], 422);
     $ok = db_update('admins', function (&$l) use ($mail, $b) {
@@ -319,7 +344,7 @@ case 'admin_add':
     json_out(['ok' => true]);
 
 case 'admin_remove':
-    $me = need_admin(); $id = str(body()['id'] ?? '', 30);
+    $me = need_admin(); no_demo($me); $id = str(body()['id'] ?? '', 30);
     if ($id === $me['id']) json_out(['error' => 'Vous ne pouvez pas supprimer votre propre compte.'], 422);
     db_update('admins', function (&$l) use ($id) { $l = array_values(array_filter($l, fn($x) => $x['id'] !== $id)); });
     json_out(['ok' => true]);
