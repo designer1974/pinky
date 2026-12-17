@@ -28,6 +28,8 @@ let tt;
 function toast(m, bad) { const t = $("#toast"); t.textContent = m; t.className = "toast show" + (bad ? " err" : ""); clearTimeout(tt); tt = setTimeout(() => t.className = "toast", 2600); }
 const sw = (on, attrs = "") => `<label class="sw"><input type="checkbox" ${on ? "checked" : ""} ${attrs}><i></i></label>`;
 const pill = s => { const [l, c] = D.statuses[s] || [s, "#666"]; return `<span class="pill" style="color:${c};background:${c}1a">${esc(l)}</span>`; };
+const needsLabel = o => !o.label_printed && ["pending", "paid", "preparing"].includes(o.status) && (o.status !== "pending" || ["cod", "transfer"].includes(o.payment));
+const labelUrl = (ids, print = true) => `etiquette.php?o=${encodeURIComponent(ids)}${print ? "&print=1" : ""}`;
 const payName = id => (D.settings.payments[id] || {}).name || id;
 const carrierName = id => (D.settings.shipping.carriers.find(c => c.id === id) || {}).name || id;
 const catName = id => (D.categories.find(c => c.id === id) || {}).name || id;
@@ -75,14 +77,15 @@ const PAGES = {
   orders: {
     title: "Commandes",
     tabs: [["all", "Toutes", () => D.orders.length], ["todo", "À traiter", () => D.orders.filter(o => ["pending", "paid", "preparing"].includes(o.status)).length], ["shipped", "Expédiées", () => D.orders.filter(o => o.status === "shipped").length], ["done", "Livrées", () => D.orders.filter(o => o.status === "delivered").length], ["closed", "Annulées / remboursées", () => D.orders.filter(o => ["cancelled", "refunded"].includes(o.status)).length]],
-    actions: () => `<button class="btn sec" id="exportOrders">${I.dl} Exporter CSV</button>`,
+    actions: () => { const n = D.orders.filter(needsLabel).length; return `${n ? `<a class="btn" href="${labelUrl("todo")}" target="_blank" data-labels="todo">🖨 Étiquettes à imprimer (${n})</a>` : ""}<button class="btn sec" id="exportOrders">${I.dl} Exporter CSV</button>`; },
     render(t) {
       const f = { all: () => true, todo: o => ["pending", "paid", "preparing"].includes(o.status), shipped: o => o.status === "shipped", done: o => o.status === "delivered", closed: o => ["cancelled", "refunded"].includes(o.status) }[t];
       const list = D.orders.filter(f).filter(o => !q || (o.id + o.name + o.email + o.address.city).toLowerCase().includes(q));
       return `<div class="toolbar">${searchBox("N°, client, e-mail, ville…")}</div>
-      <div class="tbl-wrap"><table><thead><tr><th>Commande</th><th>Date</th><th>Client</th><th class="hide-m">Articles</th><th class="hide-m">Paiement</th><th>Statut</th><th class="r">Total</th></tr></thead><tbody>
+      <div class="tbl-wrap"><table><thead><tr><th>Commande</th><th>Date</th><th>Client</th><th class="hide-m">Articles</th><th class="hide-m">Paiement</th><th>Statut</th><th class="r">Total</th><th class="r">Étiquette</th></tr></thead><tbody>
       ${list.map(o => `<tr class="click" data-order="${o.id}"><td><b>${o.id}</b></td><td>${fdate(o.created)}</td><td>${esc(o.name)}<br><small class="muted">${esc(o.address.city)}, ${esc(o.address.country)} · ${esc(o.phone || "")}</small></td>
-        <td class="hide-m">${o.items.reduce((s, i) => s + i.qty, 0)}</td><td class="hide-m">${esc(payName(o.payment))}${o.payment === "cod" ? (o.cod_paid ? ' <span class="tag live">encaissé</span>' : ' <span class="tag test">à encaisser</span>') : ""}</td><td>${pill(o.status)}</td><td class="r"><b>${om(o, o.total)}</b>${o.currency && o.currency !== "EUR" ? `<br><small class="muted">≈ ${eur(toEur(o, o.total))}</small>` : ""}</td></tr>`).join("")}
+        <td class="hide-m">${o.items.reduce((s, i) => s + i.qty, 0)}</td><td class="hide-m">${esc(payName(o.payment))}${o.payment === "cod" ? (o.cod_paid ? ' <span class="tag live">encaissé</span>' : ' <span class="tag test">à encaisser</span>') : ""}</td><td>${pill(o.status)}</td><td class="r"><b>${om(o, o.total)}</b>${o.currency && o.currency !== "EUR" ? `<br><small class="muted">≈ ${eur(toEur(o, o.total))}</small>` : ""}</td>
+        <td class="r"><a class="btn ${needsLabel(o) ? "" : "sec"} sm" href="${labelUrl(o.id)}" target="_blank" data-labels="${o.id}" title="Étiquette A4 — 2 exemplaires">🖨${needsLabel(o) ? " À imprimer" : ""}</a></td></tr>`).join("")}
       </tbody></table>${list.length ? "" : '<div class="empty">Aucune commande.</div>'}</div>`;
     },
   },
@@ -384,6 +387,7 @@ function openOrder(id) {
         <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px">${o.phone ? `<a class="btn sm" href="tel:${esc(o.phone.replace(/\s/g, ""))}">📞 Appeler</a><a class="btn sm" style="background:#25d366" target="_blank" rel="noopener" href="${waLink(o.phone, waMsg(o))}">WhatsApp</a>` : ""}<a class="btn sec sm" href="mailto:${esc(o.email)}?subject=${encodeURIComponent("Votre commande " + o.id)}">E-mail</a></div></div>
       <div class="card"><h3>Livraison</h3><p style="margin-top:8px">${esc(o.address.street)}<br>${esc(o.address.zip)} ${esc(o.address.city)}<br>${esc(o.address.country)}</p></div>
     </div>
+    <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;${needsLabel(o) ? "border-color:#f6c6dc;background:#fff7fb" : ""}"><div><h3>🖨 Étiquette d'expédition</h3><p class="sub" style="margin:0">Feuille A4 : un exemplaire à coller sur le colis, un à garder au magasin${o.label_printed ? ` · imprimée le ${fdate(o.label_printed)}` : ""}.</p></div><a class="btn" href="${labelUrl(o.id)}" target="_blank" data-labels="${o.id}">Imprimer l'étiquette A4</a></div>
     <div class="card"><h3>Traitement</h3><div class="form" style="margin-top:12px">
       <div class="row"><div class="f"><label>Statut</label><select id="oStatus">${Object.entries(D.statuses).map(([k, [l]]) => `<option value="${k}" ${k === o.status ? "selected" : ""}>${l}</option>`).join("")}</select></div>
       <div class="f"><label>Transporteur</label><select id="oCarrier">${C.map(c => `<option value="${c.id}" ${c.id === o.carrier ? "selected" : ""}>${esc(c.name)}</option>`).join("")}</select></div></div>
@@ -776,3 +780,35 @@ document.addEventListener("click", async e => {
   if (b.id === "thReset") { D.settings.theme = { ...D.settings.theme, ...(D.presets[D.settings.template] || {}), on: false }; draw(); toast("Couleurs du template rechargées (pensez à enregistrer)"); }
   if (b.dataset.pvm) { pvMode = b.dataset.pvm; $$("[data-pvm]").forEach(x => x.classList.toggle("on", x === b)); const box = $(".pvbox"); box.className = "pvbox " + pvMode; }
 });
+
+/* ======================= ÉTIQUETTES & NOUVELLES COMMANDES ======================= */
+document.addEventListener("click", e => {
+  const a = e.target.closest("[data-labels]"); if (!a) return;
+  e.stopPropagation();
+  const ids = a.dataset.labels;
+  setTimeout(async () => { await reload(); draw(); }, 2500); // l'étiquette est marquée « imprimée »
+}, true);
+let lastSeen = null;
+async function pollOrders() {
+  if (document.hidden) return;
+  const r = await api("orders_poll"); if (!r || r.error) return;
+  if (lastSeen === null) { lastSeen = r.latest; return; }
+  if (r.latest && r.latest !== lastSeen) {
+    const fresh = r.ids.slice(0, r.ids.indexOf(lastSeen) < 0 ? r.ids.length : r.ids.indexOf(lastSeen));
+    lastSeen = r.latest;
+    await reload(); draw();
+    newOrderAlert(fresh);
+  }
+}
+function newOrderAlert(ids) {
+  if (!ids.length) return;
+  try { const c = new (window.AudioContext || window.webkitAudioContext)(); [0, .18].forEach(t => { const o = c.createOscillator(), g = c.createGain(); o.frequency.value = 880; g.gain.value = .08; o.connect(g); g.connect(c.destination); o.start(c.currentTime + t); o.stop(c.currentTime + t + .12); }); } catch (e) {}
+  let box = $("#newOrd");
+  if (!box) { box = document.createElement("div"); box.id = "newOrd"; document.body.appendChild(box); }
+  const o = D.orders.find(x => x.id === ids[0]);
+  box.innerHTML = `<div><b>🛍 ${ids.length > 1 ? ids.length + " nouvelles commandes" : "Nouvelle commande " + esc(ids[0])}</b><small>${o ? esc(o.name) + " · " + esc(o.address.city) + " · " + om(o, o.total) : ""}</small></div>
+    <a class="btn sm" href="${labelUrl(ids.join(","))}" target="_blank" data-labels="${esc(ids.join(","))}">🖨 Imprimer l'étiquette</a><button class="btn sec sm" id="newOrdX">✕</button>`;
+  box.className = "show";
+}
+document.addEventListener("click", e => { if (e.target.id === "newOrdX" || e.target.closest("#newOrd [data-labels]")) { const b = $("#newOrd"); if (b) b.className = ""; } });
+setInterval(pollOrders, 20000); pollOrders();

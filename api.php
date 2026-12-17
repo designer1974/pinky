@@ -199,6 +199,11 @@ case 'admin_setup': // création du premier administrateur avec le lien d'activa
     session_regenerate_id(true); $_SESSION['admin'] = $u['id'];
     json_out(['ok' => true, 'redirect' => 'admin.php']);
 
+case 'orders_poll':
+    need_admin();
+    $ids = array_slice(array_column(db_read('orders'), 'id'), 0, 20);
+    json_out(['latest' => $ids[0] ?? null, 'ids' => $ids]);
+
 case 'admin_data':
     need_admin();
     $s = settings();
