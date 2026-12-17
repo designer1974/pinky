@@ -53,11 +53,15 @@ try {
 const save = () => { try { localStorage.setItem("pinky_cart", JSON.stringify(cart)); localStorage.setItem("pinky_favs", JSON.stringify([...favs])); } catch (e) {} };
 
 function addToCart(id, size, color) {
-  const line = cart.find(l => l.id === id && l.size === size && l.color === color);
+  id = +id; size = String(size ?? ""); color = String(color ?? "");
+  const line = cart.find(l => +l.id === id && String(l.size) === size && String(l.color) === color);
   line ? line.qty++ : cart.push({ id, size, color, qty: 1 });
   save(); updateCart();
-  toast(`« ${byId(id).name} » ajouté au panier`, true);
+  const p = byId(id);
+  toast("Ajouté au panier", true, p ? p.photos[0] : "", p ? p.name : "");
 }
+/* fusionne les lignes identiques déjà présentes dans un ancien panier */
+cart = cart.reduce((acc, l) => { const k = acc.find(x => +x.id === +l.id && String(x.size) === String(l.size) && String(x.color) === String(l.color)); k ? k.qty += l.qty : acc.push({ ...l, id: +l.id }); return acc; }, []);
 
 function updateCart() {
   const count = cart.reduce((s, l) => s + l.qty, 0);
@@ -113,11 +117,13 @@ function closeAll() {
   $("#overlay").classList.remove("show"); document.body.style.overflow = "";
 }
 let tt;
-function toast(msg, withCart) {
-  $("#toastMsg").textContent = msg;
+function toast(msg, withCart, img, sub) {
+  const t = $("#toast");
+  $("#toastMsg").innerHTML = `${img ? `<img src="${esc(img)}" alt="">` : withCart ? "" : ""}<span><b>${esc(msg)}</b>${sub ? `<small>${esc(sub)}</small>` : ""}</span>`;
   $("#toastBtn").style.display = withCart ? "" : "none";
-  $("#toast").classList.add("show");
-  clearTimeout(tt); tt = setTimeout(() => $("#toast").classList.remove("show"), 3200);
+  t.classList.toggle("ok", !!withCart);
+  t.classList.add("show");
+  clearTimeout(tt); tt = setTimeout(() => t.classList.remove("show"), withCart ? 2400 : 2800);
 }
 
 document.addEventListener("click", e => {
