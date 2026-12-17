@@ -240,7 +240,7 @@ const PAGES = {
   },
 
   design: {
-    title: "Apparence", tabs: [["templates", "Templates"], ["header", "En-tête & menu"], ["home", "Page d'accueil"], ["footer", "Pied de page"], ["logo", "Logo"]],
+    title: "Apparence", tabs: [["templates", "Templates"], ["colors", "Couleurs & effets"], ["header", "En-tête & menu"], ["home", "Page d'accueil"], ["footer", "Pied de page"], ["logo", "Logo"]],
     actions: () => `<a class="btn sec" href="./" target="_blank">${I.eye} Voir la boutique</a>`,
     render(t) {
       const S = D.settings;
@@ -281,17 +281,20 @@ const PAGES = {
           <div class="row"><div class="f"><label>Grande photo 1</label><select data-h="hero1">${opts(h.hero1)}</select></div><div class="f"><label>Grande photo 2</label><select data-h="hero2">${opts(h.hero2)}</select></div></div>
           <div class="row"><div class="f"><label>Diaporama des photos</label><select data-h="slide_ms">${[[0, "Désactivé"], [1500, "Toutes les 1,5 s"], [2000, "Toutes les 2 s"], [3000, "Toutes les 3 s"], [5000, "Toutes les 5 s"]].map(([v, l]) => `<option value="${v}" ${+h.slide_ms === v ? "selected" : ""}>${l}</option>`).join("")}</select></div>
           <div class="f"><label>Titre newsletter</label><input data-h="news_title" value="${esc(h.news_title)}"></div></div>
-          <div class="card" style="background:#fcfbfd"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div><h3>Diaporama du bandeau</h3><p class="sub" style="margin:0">Pour les templates avec diaporama (Riviera, Néon, Boutique chic, Pop, Studio) — 5 diapos max.</p></div>${(h.slides || []).length < 5 ? `<button class="btn sec sm" id="slAdd">${I.plus} Diapo</button>` : ""}</div>
+          <div class="card" style="background:#fcfbfd"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div><h3>Diaporama du bandeau</h3><p class="sub" style="margin:0">Pour les templates avec diaporama (Riviera, Onyx, Boutique chic, Cristal, Studio) — 5 diapos max. Réglez le cadrage pour garder les visages visibles, et le style de la légende dans « Couleurs & effets ».</p></div>${(h.slides || []).length < 5 ? `<button class="btn sec sm" id="slAdd">${I.plus} Diapo</button>` : ""}</div>
             ${(h.slides || []).map((sl, i) => `<div style="display:grid;grid-template-columns:96px 1fr;gap:14px;padding:14px 0;border-top:1px solid var(--line);margin-top:12px">
               <div><img src="${esc(sl.image)}" style="width:96px;height:120px;object-fit:cover;border-radius:8px;background:var(--soft)" alt=""><div style="display:flex;gap:4px;margin-top:6px"><button class="btn sec sm" data-slimg="${i}" style="flex:1;padding:0 6px">Photo</button><button class="btn danger sm" data-sldel="${i}" style="padding:0 8px">✕</button></div></div>
               <div class="form" style="gap:8px"><div class="row"><div class="f"><label>Titre</label><input data-sl="${i}.title" value="${esc(sl.title)}"></div><div class="f"><label>Titre en couleur</label><input data-sl="${i}.em" value="${esc(sl.em)}"></div></div>
               <div class="f"><label>Texte</label><input data-sl="${i}.text" value="${esc(sl.text)}"></div>
+              <div class="row3"><div class="f"><label>Cadrage horizontal (visage)</label><input type="range" min="0" max="100" data-sl="${i}.fx" value="${sl.fx ?? 50}"></div><div class="f"><label>Cadrage vertical</label><input type="range" min="0" max="100" data-sl="${i}.fy" value="${sl.fy ?? 30}"></div>
+              <div class="f"><label>Texte placé</label><select data-sl="${i}.side">${[["left", "À gauche"], ["right", "À droite"], ["center", "Au centre"]].map(([v, l]) => `<option value="${v}" ${(sl.side || "left") === v ? "selected" : ""}>${l}</option>`).join("")}</select></div></div>
               <div class="row"><div class="f"><label>Bouton</label><input data-sl="${i}.cta" value="${esc(sl.cta)}"></div><div class="f"><label>Le bouton ouvre</label><select data-sl="${i}.link">${[["new", "Nouveautés"], ["promo", "Soldes"], ...D.categories.map(c => ["cat:" + c.id, "Catégorie : " + c.name]), ...D.products.map(p => ["p:" + p.id, "Produit : " + p.name])].map(([v, l]) => `<option value="${esc(v)}" ${v === sl.link ? "selected" : ""}>${esc(l)}</option>`).join("")}</select></div></div></div></div>`).join("")}
             <div id="slLib" style="display:none;margin-top:10px"><p class="muted" style="font-size:12px;margin-bottom:6px">Touchez une photo ou <button class="btn sec sm" id="slUp">envoyez la vôtre</button></p><div class="lib">${["assets/img/slides/s1.webp", "assets/img/slides/s2.webp", "assets/img/slides/s3.webp", "assets/img/slides/s4.webp", ...new Set(D.products.flatMap(p => p.photos))].map(src => `<img src="${esc(src)}" data-slpick="${esc(src)}" alt="">`).join("")}</div></div></div>
           <div class="row"><div class="f"><label>Titre de la liste de produits</label><input data-h="list_title" value="${esc(h.list_title || "Sélection")}"></div>
           <div class="f"><label>Sections</label><div style="display:flex;gap:18px;align-items:center;height:40px"><span style="display:flex;gap:8px;align-items:center">${sw(h.show_cats, 'id="hCats"')} Catégories rondes</span><span style="display:flex;gap:8px;align-items:center">${sw(h.show_news, 'id="hNews"')} Newsletter</span></div></div></div>
           <div class="savebar"><button class="btn" id="saveHome">${I.save} Enregistrer</button></div></div></div>`;
       }
+      if (t === "colors") return themeEditor();
       if (t === "logo") return `<div class="grid g2" style="max-width:980px"><div class="card"><h3>Logo actuel</h3><p class="sub">PNG transparent conseillé</p>
           <div style="background:var(--soft);border-radius:10px;padding:26px;display:grid;place-items:center"><img src="${esc(S.logo)}" alt="" style="max-height:90px;max-width:100%"></div>
           <div class="savebar" style="justify-content:flex-start;margin-top:14px"><button class="btn" id="upLogo">${I.dl} Changer le logo</button>${S.logo !== "assets/img/logo.png" ? `<button class="btn sec" id="resetLogo">Logo d'origine</button>` : ""}</div></div>
@@ -595,7 +598,15 @@ document.addEventListener("click", async e => {
   if (t.id === "saveTax") { readTax(); if (await saveSetting("tax", D.settings.tax)) { await reload(); draw(); toast("Taxes enregistrées"); } return; }
 
   /* Apparence */
-  if (d.tpl) { if (await saveSetting("template", d.tpl)) { D.settings.template = d.tpl; draw(); toast("Template « " + D.templates[d.tpl].name + " » activé"); } return; }
+  if (d.tpl) {
+    if (await saveSetting("template", d.tpl)) {
+      D.settings.template = d.tpl;
+      const th = { ...D.settings.theme, ...(D.presets[d.tpl] || {}), on: false };
+      if (await saveSetting("theme", th)) D.settings.theme = th;
+      draw(); toast("Template « " + D.templates[d.tpl].name + " » activé — couleurs modifiables dans « Couleurs & effets »");
+    }
+    return;
+  }
   if (t.id === "saveHome") {
     const h = { ...D.settings.home };
     $$("[data-h]").forEach(el => { const k = el.dataset.h; h[k] = ["hero1", "hero2", "slide_ms"].includes(k) ? +el.value : el.value; });
@@ -697,3 +708,71 @@ function csv(name, rows) {
 }
 
 (async () => { await reload(); go(location.hash || "#dashboard"); })();
+
+/* ======================= COULEURS & EFFETS ======================= */
+let TH = null, thTimer = null, pvMode = "mobile";
+function themeEditor() {
+  TH = { ...(D.presets[D.settings.template] || {}), ...JSON.parse(JSON.stringify(D.settings.theme || {})) };
+  const col = (k, l) => `<div class="f"><label>${l}</label><div class="colin"><input type="color" data-th="${k}" value="${esc(TH[k])}"><input class="hex" data-thx="${k}" value="${esc(TH[k])}" maxlength="7"></div></div>`;
+  const rng = (k, l, min, max, unit = "") => `<div class="f"><label>${l} <b class="rv" data-rv="${k}">${TH[k]}${unit}</b></label><input type="range" min="${min}" max="${max}" data-th="${k}" data-unit="${unit}" value="${TH[k]}"></div>`;
+  const opt = (k, l, list) => `<div class="f"><label>${l}</label><select data-th="${k}">${list.map(([v, t]) => `<option value="${v}" ${TH[k] === v ? "selected" : ""}>${t}</option>`).join("")}</select></div>`;
+  const tog = (k, l) => `<label style="display:flex;gap:10px;align-items:center;cursor:pointer">${sw(TH[k], `data-th="${k}"`)}<b style="font-size:13px">${l}</b></label>`;
+  return `<div class="th-wrap">
+    <div class="th-form">
+      <div class="card th-top"><div><h3>Personnalisation des couleurs</h3><p class="sub" style="margin:0">Désactivée = couleurs d'origine du template « ${esc(D.templates[D.settings.template].name)} ».</p></div>${sw(TH.on, 'data-th="on"')}</div>
+      <div class="card"><h3>Couleurs principales</h3><p class="sub">Couleur de marque, fond et texte</p>
+        <div class="row3">${col("accent", "Couleur principale")}${col("accent2", "2ᵉ couleur (dégradé)")}<div class="f"><label>Dégradé</label><div style="height:40px;display:flex;align-items:center">${tog("grad", "Dégradé 2 couleurs")}</div></div></div>
+        <div class="row3">${col("bg", "Fond du site")}${col("surface", "Fond des cartes")}${col("ink", "Texte")}</div></div>
+      <div class="card"><h3>En-tête vitré & bandeaux</h3><p class="sub">Transparence et effet verre dépoli de l'en-tête</p>
+        <div class="row3">${col("head_bg", "Couleur de l'en-tête")}${rng("head_alpha", "Opacité", 0, 100, " %")}${rng("blur", "Flou (verre)", 0, 40, " px")}</div>
+        <div class="row">${col("promo_bg", "Bandeau promo — fond")}${col("promo_ink", "Bandeau promo — texte")}</div>
+        <div class="row">${col("foot_bg", "Pied de page — fond")}${col("foot_ink", "Pied de page — texte")}</div></div>
+      <div class="card"><h3>Boutons & formes</h3>
+        <div class="row3">${opt("btn", "Style des boutons", [["gloss", "Brillant (laqué)"], ["glass", "Verre transparent"], ["gradient", "Dégradé"], ["solid", "Plein"], ["outline", "Contour fin"]])}${rng("btn_radius", "Arrondi des boutons", 0, 40, " px")}${rng("radius", "Arrondi des cartes", 0, 32, " px")}</div>
+        <div class="row">${opt("font", "Typographie", Object.entries(D.fonts))}<div class="f"><label>Cartes produits</label><div style="height:40px;display:flex;align-items:center">${tog("card_glass", "Cartes en verre dépoli")}</div></div></div></div>
+      <div class="card"><h3>Diaporama</h3><p class="sub">Légende sur les photos du bandeau</p>
+        <div class="row3">${opt("cap", "Style de la légende", [["glass", "Verre dépoli"], ["solid", "Opaque"], ["gradient", "Verre coloré (dégradé)"], ["none", "Texte seul"]])}${col("cap_bg", "Couleur de la légende")}${col("cap_ink", "Texte de la légende")}</div>
+        <div class="row3">${rng("cap_alpha", "Opacité de la légende", 0, 100, " %")}${rng("cap_blur", "Flou de la légende", 0, 40, " px")}${rng("overlay", "Assombrir la photo", 0, 80, " %")}</div>
+        <div class="row3">${rng("slider_h", "Hauteur (ordinateur)", 40, 95, " %")}${opt("mobile", "Sur mobile", [["below", "Texte sous la photo (conseillé)"], ["over", "Texte sur la photo"]])}${rng("mobile_ratio", "Hauteur photo (mobile)", 70, 150, " %")}</div></div>
+      <div class="savebar" style="position:sticky;bottom:0;background:var(--bg);padding:12px 0"><button class="btn sec" id="thReset">Couleurs du template</button><button class="btn" id="thSave">${I.save} Enregistrer les couleurs</button></div>
+    </div>
+    <div class="th-pv"><div class="card" style="padding:12px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><b style="font-size:13px">Aperçu en direct</b>
+      <div class="seg"><button data-pvm="mobile" class="${pvMode === "mobile" ? "on" : ""}">Mobile</button><button data-pvm="desktop" class="${pvMode === "desktop" ? "on" : ""}">Ordinateur</button></div></div>
+      <div class="pvbox ${pvMode}"><iframe id="thFrame" src="./?pv=${Date.now()}" title="Aperçu"></iframe></div>
+      <p class="muted" style="font-size:11px;margin-top:8px">L'aperçu n'est visible que par vous tant que vous n'enregistrez pas.</p></div></div>
+  </div>`;
+}
+async function thPreview() {
+  const fr = $("#thFrame"); if (!fr) return;
+  const r = await api("theme_preview", { value: TH }); if (r.error) return;
+  const doc = fr.contentDocument; if (!doc || !doc.getElementById("themeCss")) return;
+  if (!TH.on) { // revenir au template : on recharge la feuille sans couleurs
+    doc.getElementById("themeCss").textContent = r.css;
+  } else doc.getElementById("themeCss").textContent = r.css;
+  (r.fonts || []).forEach(f => { const h = "https://cdn.jsdelivr.net/npm/" + f; if (!doc.querySelector(`link[href="${h}"]`)) { const l = doc.createElement("link"); l.rel = "stylesheet"; l.href = h; doc.head.appendChild(l); } });
+  const sl = doc.getElementById("slider"); if (sl) { sl.classList.remove("m-below", "m-over"); sl.classList.add("m-" + r.mobile); }
+}
+function thQueue() { clearTimeout(thTimer); thTimer = setTimeout(thPreview, 180); }
+function thSet(k, v) {
+  const num = ["head_alpha", "blur", "radius", "btn_radius", "cap_alpha", "cap_blur", "overlay", "slider_h", "mobile_ratio"];
+  TH[k] = num.includes(k) ? +v : v;
+  if (k !== "on" && !TH.on) { TH.on = true; const t = $('[data-th="on"]'); if (t) t.checked = true; }
+  const rv = $(`[data-rv="${k}"]`); if (rv) rv.textContent = v + ($(`[data-th="${k}"]`)?.dataset.unit || "");
+  thQueue();
+}
+document.addEventListener("input", e => {
+  const el = e.target;
+  if (el.dataset.th !== undefined && el.type !== "checkbox") { const k = el.dataset.th; thSet(k, el.value); const x = $(`[data-thx="${k}"]`); if (x) x.value = el.value; }
+  if (el.dataset.thx !== undefined && /^#[0-9a-f]{6}$/i.test(el.value)) { const k = el.dataset.thx; $(`[data-th="${k}"]`).value = el.value; thSet(k, el.value.toLowerCase()); }
+});
+document.addEventListener("change", e => {
+  const el = e.target;
+  if (el.dataset.th !== undefined && el.type === "checkbox") { TH[el.dataset.th] = el.checked; if (el.dataset.th !== "on" && !TH.on) { TH.on = true; $('[data-th="on"]').checked = true; } thQueue(); }
+});
+document.addEventListener("load", e => { if (e.target.id === "thFrame") thPreview(); }, true);
+document.addEventListener("click", async e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.id === "thSave") { if (await saveSetting("theme", TH)) { D.settings.theme = { ...TH }; toast(TH.on ? "Couleurs enregistrées — visibles par tous les visiteurs" : "Couleurs d'origine du template"); } }
+  if (b.id === "thReset") { D.settings.theme = { ...D.settings.theme, ...(D.presets[D.settings.template] || {}), on: false }; draw(); toast("Couleurs du template rechargées (pensez à enregistrer)"); }
+  if (b.dataset.pvm) { pvMode = b.dataset.pvm; $$("[data-pvm]").forEach(x => x.classList.toggle("on", x === b)); const box = $(".pvbox"); box.className = "pvbox " + pvMode; }
+});

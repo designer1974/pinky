@@ -17,12 +17,14 @@ function slide_href(string $link): string {
 }
 $pi = ['<path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/>', '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>', '<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>'];
 ?>
-<?php if ($slider): $slides = array_values(array_filter($h['slides'], fn($x) => !empty($x['image']))); ?>
-<section class="slider" id="slider" aria-roledescription="carrousel">
+<?php if ($slider):
+  $defSl = array_column(default_settings()['home']['slides'], null, 'image');
+  $slides = array_values(array_map(fn($x) => $x + ($defSl[$x['image']] ?? []), array_filter($h['slides'], fn($x) => !empty($x['image'])))); ?>
+<section class="slider m-<?= e(theme_clean($s['theme'] ?? settings()['theme'] ?? [])['mobile']) ?>" id="slider" aria-roledescription="carrousel">
   <div class="s-track" id="sTrack">
     <?php foreach ($slides as $k => $sl): ?>
-    <div class="slide">
-      <img src="<?= e($sl['image']) ?>" alt="" <?= $k ? 'loading="lazy"' : 'fetchpriority="high"' ?>>
+    <div class="slide <?= ($sl['side'] ?? 'left') === 'right' ? 'cap-r' : (($sl['side'] ?? '') === 'center' ? 'cap-c' : '') ?>">
+      <div class="s-img"><img src="<?= e($sl['image']) ?>" alt="" style="object-position:<?= (int)($sl['fx'] ?? 50) ?>% <?= (int)($sl['fy'] ?? 30) ?>%" <?= $k ? 'loading="lazy"' : 'fetchpriority="high"' ?>></div>
       <div class="cap">
         <?php if ($k === 0): ?><div class="eyebrow"><?= e($h['eyebrow']) ?></div><?php endif; ?>
         <h2><?= e($sl['title']) ?> <em><?= e($sl['em']) ?></em></h2>

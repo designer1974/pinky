@@ -19,9 +19,9 @@ const TEMPLATES = [
     'nuit'  => ['name' => 'Nuit dorée', 'desc' => 'Fond sombre et or, ambiance luxe', 'swatch' => ['#c9a45c', '#17140f', '#f3ede4']],
     'nature' => ['name' => 'Terre & lin', 'desc' => 'Beige, olive et typographie éditoriale', 'swatch' => ['#6b7f4e', '#f6f1e8', '#2d2a24']],
     'riviera' => ['name' => 'Riviera', 'desc' => 'Diaporama plein écran, logo centré, bleu marine et sable', 'swatch' => ['#1f3a5f', '#f4efe6', '#c8a96a'], 'hero' => 'slider'],
-    'neon'    => ['name' => 'Néon', 'desc' => 'Fond noir, dégradés néon, diaporama spectaculaire', 'swatch' => ['#ff2e9a', '#0d0b14', '#22d3ee'], 'hero' => 'slider'],
+    'neon'    => ['name' => 'Onyx', 'desc' => 'Noir profond et rose poudré, légendes en verre fumé', 'swatch' => ['#d9a3b0', '#121214', '#f4efe9'], 'hero' => 'slider'],
     'chic'    => ['name' => 'Boutique chic', 'desc' => 'Crème et noir, serif élégant, diaporama éditorial', 'swatch' => ['#111111', '#f7f3ec', '#b08d57'], 'hero' => 'slider'],
-    'pop'     => ['name' => 'Pop couleur', 'desc' => 'Jaune et corail, formes arrondies, ambiance fun', 'swatch' => ['#ff6b5b', '#fff6d6', '#2b2b2b'], 'hero' => 'slider'],
+    'pop'     => ['name' => 'Cristal', 'desc' => 'Effet verre dépoli, nacre et rose, boutons brillants', 'swatch' => ['#d94f8a', '#f8f3f6', '#2a2230'], 'hero' => 'slider'],
     'studio'  => ['name' => 'Studio', 'desc' => 'Minimal galerie : diaporama pleine largeur, blanc et gris', 'swatch' => ['#222222', '#ffffff', '#9a9a9a'], 'hero' => 'slider'],
 ];
 
@@ -68,12 +68,13 @@ function default_settings(): array {
             'perks' => ['Livraison 24–48h', 'Retours gratuits', 'Paiement sécurisé'],
             'show_cats' => true, 'show_news' => true, 'list_title' => 'Sélection',
             'slides' => [
-                ['image' => 'assets/img/slides/s1.webp', 'title' => 'Nouvelle collection', 'em' => 'Hiver 2026', 'text' => 'Manteaux enveloppants et mailles douces.', 'cta' => 'Découvrir', 'link' => 'cat:manteaux'],
-                ['image' => 'assets/img/slides/s2.webp', 'title' => 'Le cuir', 'em' => 'qui a du caractère', 'text' => 'Perfectos et blousons jusqu\'à −30 %.', 'cta' => 'Voir les vestes', 'link' => 'cat:vestes'],
-                ['image' => 'assets/img/slides/s3.webp', 'title' => 'Robes', 'em' => 'de saison', 'text' => 'Lin, jersey et coton bio.', 'cta' => 'Shopper les robes', 'link' => 'cat:robes'],
-                ['image' => 'assets/img/slides/s4.webp', 'title' => 'Sacs', 'em' => 'en cuir', 'text' => 'Le détail qui change tout.', 'cta' => 'Voir les sacs', 'link' => 'cat:sacs'],
+                ['image' => 'assets/img/slides/s1.webp', 'title' => 'Nouvelle collection', 'em' => 'Hiver 2026', 'text' => 'Manteaux enveloppants et mailles douces.', 'cta' => 'Découvrir', 'link' => 'cat:manteaux', 'fx' => 40, 'fy' => 15, 'side' => 'right'],
+                ['image' => 'assets/img/slides/s2.webp', 'title' => 'Le cuir', 'em' => 'qui a du caractère', 'text' => 'Perfectos et blousons jusqu\'à −30 %.', 'cta' => 'Voir les vestes', 'link' => 'cat:vestes', 'fx' => 45, 'fy' => 35, 'side' => 'right'],
+                ['image' => 'assets/img/slides/s3.webp', 'title' => 'Robes', 'em' => 'de saison', 'text' => 'Lin, jersey et coton bio.', 'cta' => 'Shopper les robes', 'link' => 'cat:robes', 'fx' => 48, 'fy' => 35, 'side' => 'right'],
+                ['image' => 'assets/img/slides/s4.webp', 'title' => 'Sacs', 'em' => 'en cuir', 'text' => 'Le détail qui change tout.', 'cta' => 'Voir les sacs', 'link' => 'cat:sacs', 'fx' => 50, 'fy' => 50, 'side' => 'left'],
             ],
         ],
+        'theme' => theme_defaults(),
         'shipping' => [
             'free_from' => 59,
             'carriers' => [
@@ -474,4 +475,107 @@ function ensure_test_product(): array {
         $ps[] = $n;
         return $n;
     });
+}
+
+/* ================= Couleurs & effets (personnalisation avancée) ================= */
+const THEME_FONTS = [
+    'auto'      => ['Selon le template', null, null, []],
+    'inter'     => ['Inter — moderne', '"Inter Variable","Inter",system-ui,sans-serif', '"Inter Variable","Inter",system-ui,sans-serif', ['@fontsource-variable/inter@5/index.css']],
+    'manrope'   => ['Manrope + Playfair — boutique', '"Manrope Variable","Manrope",system-ui,sans-serif', '"Playfair Display",Georgia,serif', ['@fontsource-variable/manrope@5/index.css', '@fontsource/playfair-display@5/500.css', '@fontsource/playfair-display@5/500-italic.css']],
+    'cormorant' => ['Inter + Cormorant — luxe', '"Inter Variable","Inter",system-ui,sans-serif', '"Cormorant Garamond",Georgia,serif', ['@fontsource-variable/inter@5/index.css', '@fontsource/cormorant-garamond@5/500.css', '@fontsource/cormorant-garamond@5/500-italic.css']],
+    'dm'        => ['DM Sans — doux et rond', '"DM Sans Variable","DM Sans",system-ui,sans-serif', '"DM Sans Variable","DM Sans",sans-serif', ['@fontsource-variable/dm-sans@5/index.css']],
+    'jost'      => ['Jost — géométrique chic', '"Jost Variable","Jost",system-ui,sans-serif', '"Jost Variable","Jost",sans-serif', ['@fontsource-variable/jost@5/index.css']],
+];
+
+function theme_defaults(): array {
+    return ['on' => false, 'accent' => '#e63d8c', 'accent2' => '#9b5de5', 'grad' => false, 'bg' => '#ffffff', 'surface' => '#ffffff', 'ink' => '#24131c',
+        'head_bg' => '#ffffff', 'head_alpha' => 80, 'blur' => 16, 'promo_bg' => '#e63d8c', 'promo_ink' => '#ffffff', 'foot_bg' => '#2a1220', 'foot_ink' => '#d9bfcc',
+        'btn' => 'gloss', 'radius' => 12, 'btn_radius' => 999,
+        'cap' => 'glass', 'cap_bg' => '#ffffff', 'cap_alpha' => 22, 'cap_ink' => '#ffffff', 'cap_blur' => 18, 'overlay' => 25,
+        'slider_h' => 78, 'mobile' => 'below', 'mobile_ratio' => 110, 'card_glass' => false, 'font' => 'auto'];
+}
+
+/* Préréglages : en choisissant un template, l'éditeur de couleurs repart de ces valeurs */
+const TEMPLATE_PRESETS = [
+    'pinky'   => ['accent' => '#e63d8c', 'accent2' => '#ff8fb8', 'bg' => '#ffffff', 'surface' => '#ffffff', 'ink' => '#24131c', 'head_bg' => '#ffffff', 'promo_bg' => '#e63d8c', 'promo_ink' => '#ffffff', 'foot_bg' => '#2a1220', 'foot_ink' => '#d9bfcc', 'cap' => 'glass', 'cap_bg' => '#ffffff', 'cap_ink' => '#ffffff', 'btn' => 'gloss', 'radius' => 6, 'btn_radius' => 999],
+    'noir'    => ['accent' => '#111111', 'accent2' => '#444444', 'bg' => '#ffffff', 'surface' => '#ffffff', 'ink' => '#111111', 'head_bg' => '#ffffff', 'promo_bg' => '#111111', 'promo_ink' => '#ffffff', 'foot_bg' => '#111111', 'foot_ink' => '#bdbdbd', 'cap' => 'solid', 'cap_bg' => '#ffffff', 'cap_ink' => '#111111', 'btn' => 'solid', 'radius' => 0, 'btn_radius' => 0],
+    'lavande' => ['accent' => '#7c5cff', 'accent2' => '#e0457b', 'bg' => '#fbfaff', 'surface' => '#ffffff', 'ink' => '#2b2350', 'head_bg' => '#fbfaff', 'promo_bg' => '#7c5cff', 'promo_ink' => '#ffffff', 'foot_bg' => '#2b2350', 'foot_ink' => '#cfc8ee', 'cap' => 'glass', 'cap_bg' => '#ffffff', 'cap_ink' => '#ffffff', 'btn' => 'gradient', 'radius' => 20, 'btn_radius' => 16],
+    'nuit'    => ['accent' => '#c9a45c', 'accent2' => '#e6cf97', 'bg' => '#12100d', 'surface' => '#1c1915', 'ink' => '#f3ede4', 'head_bg' => '#12100d', 'promo_bg' => '#c9a45c', 'promo_ink' => '#12100d', 'foot_bg' => '#0b0a08', 'foot_ink' => '#a89c8a', 'cap' => 'glass', 'cap_bg' => '#12100d', 'cap_ink' => '#f3ede4', 'btn' => 'gloss', 'radius' => 2, 'btn_radius' => 2],
+    'nature'  => ['accent' => '#6b7f4e', 'accent2' => '#b5532f', 'bg' => '#fbf8f2', 'surface' => '#fffdf9', 'ink' => '#2d2a24', 'head_bg' => '#fbf8f2', 'promo_bg' => '#6b7f4e', 'promo_ink' => '#ffffff', 'foot_bg' => '#2f3326', 'foot_ink' => '#cfd2bf', 'cap' => 'solid', 'cap_bg' => '#fbf8f2', 'cap_ink' => '#2d2a24', 'btn' => 'solid', 'radius' => 10, 'btn_radius' => 8],
+    'riviera' => ['accent' => '#1f3a5f', 'accent2' => '#c8a96a', 'bg' => '#fbf8f2', 'surface' => '#ffffff', 'ink' => '#1b2b40', 'head_bg' => '#fbf8f2', 'promo_bg' => '#c8a96a', 'promo_ink' => '#1b2b40', 'foot_bg' => '#13243b', 'foot_ink' => '#c9d1dc', 'cap' => 'glass', 'cap_bg' => '#13243b', 'cap_ink' => '#ffffff', 'btn' => 'solid', 'radius' => 0, 'btn_radius' => 0],
+    'neon'    => ['accent' => '#d9a3b0', 'accent2' => '#f1d3da', 'bg' => '#121214', 'surface' => '#1a1a1d', 'ink' => '#f4efe9', 'head_bg' => '#121214', 'promo_bg' => '#1a1a1d', 'promo_ink' => '#d9a3b0', 'foot_bg' => '#0b0b0c', 'foot_ink' => '#a29a96', 'cap' => 'glass', 'cap_bg' => '#121214', 'cap_ink' => '#f4efe9', 'btn' => 'gloss', 'radius' => 4, 'btn_radius' => 4],
+    'chic'    => ['accent' => '#111111', 'accent2' => '#b08d57', 'bg' => '#f7f3ec', 'surface' => '#fffdf8', 'ink' => '#111111', 'head_bg' => '#f7f3ec', 'promo_bg' => '#111111', 'promo_ink' => '#e8dcc6', 'foot_bg' => '#111111', 'foot_ink' => '#bcb5a8', 'cap' => 'solid', 'cap_bg' => '#f7f3ec', 'cap_ink' => '#111111', 'btn' => 'solid', 'radius' => 0, 'btn_radius' => 0],
+    'pop'     => ['accent' => '#d94f8a', 'accent2' => '#b07cff', 'bg' => '#f8f3f6', 'surface' => '#ffffff', 'ink' => '#2a2230', 'head_bg' => '#ffffff', 'promo_bg' => '#2a2230', 'promo_ink' => '#f8e7ef', 'foot_bg' => '#2a2230', 'foot_ink' => '#cfc3cf', 'cap' => 'glass', 'cap_bg' => '#ffffff', 'cap_ink' => '#ffffff', 'btn' => 'gloss', 'radius' => 18, 'btn_radius' => 999],
+    'studio'  => ['accent' => '#222222', 'accent2' => '#666666', 'bg' => '#ffffff', 'surface' => '#ffffff', 'ink' => '#222222', 'head_bg' => '#ffffff', 'promo_bg' => '#ffffff', 'promo_ink' => '#222222', 'foot_bg' => '#ffffff', 'foot_ink' => '#666666', 'cap' => 'glass', 'cap_bg' => '#000000', 'cap_ink' => '#ffffff', 'btn' => 'outline', 'radius' => 0, 'btn_radius' => 0],
+];
+
+function theme_clean(array $t): array {
+    $d = theme_defaults(); $o = [];
+    foreach ($d as $k => $def) {
+        $v = $t[$k] ?? $def;
+        if (is_bool($def)) $o[$k] = !empty($v);
+        elseif (is_int($def)) $o[$k] = (int)$v;
+        elseif (is_string($def) && $def !== '' && $def[0] === '#') $o[$k] = preg_match('/^#[0-9a-fA-F]{6}$/', (string)$v) ? strtolower($v) : $def;
+        else $o[$k] = (string)$v;
+    }
+    $lim = ['head_alpha' => [0, 100], 'blur' => [0, 40], 'radius' => [0, 32], 'btn_radius' => [0, 999], 'cap_alpha' => [0, 100], 'cap_blur' => [0, 40], 'overlay' => [0, 80], 'slider_h' => [40, 95], 'mobile_ratio' => [70, 150]];
+    foreach ($lim as $k => [$a, $b]) $o[$k] = max($a, min($b, $o[$k]));
+    if (!in_array($o['btn'], ['solid', 'gradient', 'gloss', 'glass', 'outline'], true)) $o['btn'] = 'gloss';
+    if (!in_array($o['cap'], ['glass', 'solid', 'gradient', 'none'], true)) $o['cap'] = 'glass';
+    if (!in_array($o['mobile'], ['below', 'over'], true)) $o['mobile'] = 'below';
+    if (!isset(THEME_FONTS[$o['font']])) $o['font'] = 'auto';
+    return $o;
+}
+
+function hex_rgb(string $h): array { $h = ltrim($h, '#'); return [hexdec(substr($h, 0, 2)), hexdec(substr($h, 2, 2)), hexdec(substr($h, 4, 2))]; }
+function rgba(string $h, float $a): string { [$r, $g, $b] = hex_rgb($h); return "rgba($r,$g,$b," . round($a, 3) . ")"; }
+function mix(string $a, string $b, float $w): string { // w = part de $b
+    $x = hex_rgb($a); $y = hex_rgb($b); $o = '#';
+    for ($i = 0; $i < 3; $i++) $o .= str_pad(dechex((int)round($x[$i] * (1 - $w) + $y[$i] * $w)), 2, '0', STR_PAD_LEFT);
+    return $o;
+}
+function lum(string $h): float { [$r, $g, $b] = hex_rgb($h); return (0.2126 * $r + 0.7152 * $g + 0.0722 * $b) / 255; }
+
+/* Feuille de style générée depuis l'admin (Apparence → Couleurs & effets) */
+function theme_css(?array $raw = null): string {
+    $t = theme_clean($raw ?? settings()['theme'] ?? []);
+    $css = '';
+    // Mise en page du diaporama : toujours active
+    $css .= ".slider{--slider-h:{$t['slider_h']}vh;--m-ratio:{$t['mobile_ratio']}}";
+    if (!$t['on']) return $css;
+    $dark = lum($t['bg']) < .45;
+    $ink2 = mix($t['ink'], $t['bg'], .32); $ink3 = mix($t['ink'], $t['bg'], .55); $line = mix($t['bg'], $t['ink'], $dark ? .16 : .1);
+    $soft = mix($t['bg'], $t['accent'], $dark ? .12 : .07); $aSoft = mix($t['bg'], $t['accent'], $dark ? .22 : .14);
+    $onA = lum($t['accent']) > .62 ? '#111111' : '#ffffff';
+    $accBg = $t['grad'] ? "linear-gradient(120deg,{$t['accent']},{$t['accent2']})" : $t['accent'];
+    $css .= "html[data-tpl]{--bg:{$t['bg']};--surface:{$t['surface']};--bg-soft:$soft;--ink:{$t['ink']};--ink-2:$ink2;--ink-3:$ink3;--line:$line;"
+        . "--accent:{$t['accent']};--accent-dark:" . mix($t['accent'], '#000000', .15) . ";--accent-soft:$aSoft;--on-accent:$onA;"
+        . "--radius:{$t['radius']}px;--btn-radius:{$t['btn_radius']}px;--pill:" . min($t['btn_radius'], 999) . "px;"
+        . "--head-bg:" . rgba($t['head_bg'], $t['head_alpha'] / 100) . ";--promo-bg:{$t['promo_bg']};--promo-ink:{$t['promo_ink']};"
+        . "--foot-bg:{$t['foot_bg']};--foot-ink:{$t['foot_ink']};--foot-line:" . mix($t['foot_bg'], $t['foot_ink'], .18) . ";--logo:{$t['accent']};"
+        . "--hero-a:$aSoft;--hero-b:$soft;--news-a:$aSoft;--news-b:$soft}";
+    if ($t['font'] !== 'auto') { [, $sans, $serif] = THEME_FONTS[$t['font']]; $css .= "html[data-tpl]{--sans:$sans;--serif:$serif}"; }
+    $css .= "html[data-tpl] header.site{backdrop-filter:saturate(1.6) blur({$t['blur']}px);-webkit-backdrop-filter:saturate(1.6) blur({$t['blur']}px)}";
+    // Boutons
+    $b = 'html[data-tpl] .btn:not(.sec):not(.ghost)';
+    $css .= match ($t['btn']) {
+        'gradient' => "$b{background:$accBg;color:$onA;border:0}",
+        'gloss'    => "$b{background:linear-gradient(180deg,rgba(255,255,255,.38),rgba(255,255,255,.06) 48%,rgba(0,0,0,.06)),$accBg;color:$onA;border:1px solid " . rgba($t['accent'], .9) . ";box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 6px 18px " . rgba($t['accent'], .32) . "}$b:hover{filter:brightness(1.06)}",
+        'glass'    => "$b{background:" . rgba($t['accent'], .55) . ";color:#fff;border:1px solid rgba(255,255,255,.45);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}",
+        'outline'  => "$b{background:transparent;color:var(--ink);border:1px solid currentColor;box-shadow:none}$b:hover{background:var(--ink);color:var(--bg)}",
+        default    => "$b{background:{$t['accent']};color:$onA;border:0;box-shadow:none}",
+    };
+    // Légende du diaporama
+    $c = 'html[data-tpl] .cap';
+    $capBg = rgba($t['cap_bg'], $t['cap_alpha'] / 100);
+    $css .= match ($t['cap']) {
+        'glass'    => "$c{background:linear-gradient(135deg," . rgba($t['cap_bg'], min(1, $t['cap_alpha'] / 100 + .12)) . ",$capBg);color:{$t['cap_ink']};backdrop-filter:blur({$t['cap_blur']}px) saturate(1.5);-webkit-backdrop-filter:blur({$t['cap_blur']}px) saturate(1.5);border:1px solid rgba(255,255,255,.35);box-shadow:0 20px 50px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.4);border-radius:max(var(--radius),4px)}",
+        'solid'    => "$c{background:{$t['cap_bg']};color:{$t['cap_ink']};backdrop-filter:none;border:0;box-shadow:0 20px 50px rgba(0,0,0,.15);border-radius:var(--radius)}",
+        'gradient' => "$c{background:linear-gradient(135deg," . rgba($t['accent'], .82) . "," . rgba($t['accent2'], .72) . ");color:#fff;backdrop-filter:blur({$t['cap_blur']}px);-webkit-backdrop-filter:blur({$t['cap_blur']}px);border:1px solid rgba(255,255,255,.3);border-radius:max(var(--radius),4px);box-shadow:0 20px 50px rgba(0,0,0,.2)}",
+        default    => "$c{background:none;color:{$t['cap_ink']};backdrop-filter:none;border:0;box-shadow:none;padding-left:0;padding-right:0}",
+    };
+    $css .= "$c .eyebrow,$c h2{color:inherit}$c h2 em{color:" . ($t['cap'] === 'gradient' ? 'inherit;opacity:.85' : ($t['cap'] === 'solid' ? $t['accent'] : 'inherit;opacity:.82')) . "}";
+    $css .= "html[data-tpl] .slide::after{background:linear-gradient(0deg,rgba(0,0,0," . round($t['overlay'] / 100, 2) . "),rgba(0,0,0," . round($t['overlay'] / 300, 2) . "))}";
+    if ($t['card_glass']) $css .= "html[data-tpl] .card{background:" . rgba($t['surface'], .55) . ";backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid " . rgba($t['ink'], .08) . ";border-radius:calc(var(--radius) + 6px);padding:8px;box-shadow:0 10px 30px " . rgba($t['ink'], .06) . "}";
+    return $css;
 }

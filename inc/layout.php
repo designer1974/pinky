@@ -8,9 +8,9 @@ const TEMPLATE_FONTS = [
     'nuit'    => ['@fontsource-variable/inter@5/index.css', '@fontsource/cormorant-garamond@5/500.css', '@fontsource/cormorant-garamond@5/500-italic.css'],
     'nature'  => ['@fontsource-variable/inter@5/index.css', '@fontsource/playfair-display@5/500.css', '@fontsource/playfair-display@5/500-italic.css'],
     'riviera' => ['@fontsource-variable/inter@5/index.css', '@fontsource/playfair-display@5/500.css', '@fontsource/playfair-display@5/500-italic.css'],
-    'neon'    => ['@fontsource-variable/space-grotesk@5/index.css'],
+    'neon'    => ['@fontsource-variable/inter@5/index.css', '@fontsource/cormorant-garamond@5/500.css', '@fontsource/cormorant-garamond@5/500-italic.css'],
     'chic'    => ['@fontsource-variable/inter@5/index.css', '@fontsource/cormorant-garamond@5/500.css', '@fontsource/cormorant-garamond@5/500-italic.css'],
-    'pop'     => ['@fontsource/poppins@5/400.css', '@fontsource/poppins@5/600.css', '@fontsource/poppins@5/800.css'],
+    'pop'     => ['@fontsource-variable/manrope@5/index.css', '@fontsource/playfair-display@5/500.css', '@fontsource/playfair-display@5/500-italic.css'],
     'studio'  => ['@fontsource-variable/inter@5/index.css'],
 ];
 
@@ -38,11 +38,13 @@ function page_head(string $title, ?string $tpl = null): void {
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title><?= e($title) ?></title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="<?= e(TEMPLATES[$tpl]['swatch'][0]) ?>">
+<meta name="theme-color" content="<?= e(!empty($s['theme']['on']) ? ($s['theme']['head_bg'] ?? '#ffffff') : TEMPLATES[$tpl]['swatch'][1]) ?>">
 <link rel="icon" href="assets/img/favicon.png">
-<?php foreach (TEMPLATE_FONTS[$tpl] as $f): ?><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/<?= $f ?>">
+<?php $th = theme_clean($s['theme'] ?? []); $fonts = TEMPLATE_FONTS[$tpl]; if ($th['on'] && $tpl === $s['template'] && $th['font'] !== 'auto') $fonts = array_merge($fonts, THEME_FONTS[$th['font']][3]);
+foreach (array_unique($fonts) as $f): ?><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/<?= $f ?>">
 <?php endforeach; ?>
 <link rel="stylesheet" href="<?= asset('assets/css/store.css') ?>">
+<style id="themeCss"><?= theme_css($tpl !== $s['template'] ? ['on' => false] + ($s['theme'] ?? []) : null) ?></style>
 </head>
 <body>
 <?php

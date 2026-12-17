@@ -207,7 +207,7 @@ case 'admin_data':
     json_out([
         'orders' => db_read('orders'), 'products' => db_read('products'), 'categories' => db_read('categories', default_categories()),
         'customers' => array_map('customer_public', db_read('customers')), 'newsletter' => db_read('newsletter'),
-        'settings' => array_merge($s, ['payments' => $pay]), 'templates' => TEMPLATES, 'statuses' => ORDER_STATUSES,
+        'settings' => array_merge($s, ['payments' => $pay]), 'templates' => TEMPLATES, 'presets' => TEMPLATE_PRESETS, 'fonts' => array_map(fn($f) => $f[0], THEME_FONTS), 'theme_css' => theme_css(), 'statuses' => ORDER_STATUSES,
         'admins' => array_map(fn($x) => ['id' => $x['id'], 'name' => $x['name'], 'email' => $x['email'], 'created' => $x['created'], 'demo' => !empty($x['demo'])], db_read('admins')),
         'me' => current_admin()['id'], 'is_demo' => !empty(current_admin()['demo']), 'base' => base_url(),
     ]);
@@ -265,6 +265,11 @@ case 'cod_collect': // paiement à la livraison encaissé
     });
     if (!$o) json_out(['error' => 'Commande introuvable.'], 404);
     json_out(['ok' => true, 'order' => $o]);
+
+case 'theme_preview':
+    need_admin(); $b = body();
+    $t = theme_clean((array)($b['value'] ?? []));
+    json_out(['css' => theme_css($t), 'fonts' => $t['on'] && $t['font'] !== 'auto' ? THEME_FONTS[$t['font']][3] : [], 'mobile' => $t['mobile']]);
 
 case 'test_product':
     need_admin();
@@ -358,7 +363,7 @@ case 'categories_save':
 case 'settings_save':
     $me = need_admin(); $b = body();
     $section = str($b['section'] ?? '', 20); $v = $b['value'] ?? null;
-    $allowed = ['shop', 'template', 'logo', 'logo_tint', 'home', 'shipping', 'payments', 'coupons', 'currencies', 'tax', 'header', 'footer', 'currency_default'];
+    $allowed = ['shop', 'template', 'logo', 'logo_tint', 'theme', 'home', 'shipping', 'payments', 'coupons', 'currencies', 'tax', 'header', 'footer', 'currency_default'];
     if ($section === 'payments' && !empty($me['demo'])) { // en démo : interrupteurs oui, clés non
         $old = settings()['payments'];
         foreach ($v as $id => &$m) if (isset($old[$id])) { $on = !empty($m['on']); $m = $old[$id]; $m['on'] = $on; }
@@ -374,6 +379,7 @@ case 'settings_save':
         'rates' => array_values(array_map(fn($r) => ['country' => str($r['country'] ?? '', 60), 'rate' => max(0, min(50, round((float)($r['rate'] ?? 0), 2))), 'currency' => strtoupper(str($r['currency'] ?? 'EUR', 3)), 'on' => !empty($r['on'])], array_filter((array)($v['rates'] ?? []), fn($r) => trim($r['country'] ?? '') !== '')))];
     if (!in_array($section, $allowed, true)) json_out(['error' => 'Section inconnue.'], 422);
     if ($section === 'template' && !isset(TEMPLATES[$v])) json_out(['error' => 'Template inconnu.'], 422);
+    if ($section === 'theme') $v = theme_clean(is_array($v) ? $v : []);
     if ($section === 'currency_default') { $v = strtoupper(substr((string)$v, 0, 3)); if (!in_array($v, array_column(settings()['currencies'], 'code'), true)) json_out(['error' => 'Devise inconnue.'], 422); }
     if ($section === 'payments') { // ne pas effacer les clés secrètes laissées vides
         $old = settings()['payments'];
