@@ -1,0 +1,60 @@
+<?php
+require __DIR__ . '/inc/bootstrap.php';
+require __DIR__ . '/inc/layout.php';
+start_session();
+$s = settings(); $h = $s['home'];
+$prods = []; foreach (public_products() as $p) $prods[$p['id']] = $p;
+$hero = array_values(array_filter([$prods[$h['hero1']] ?? null, $prods[$h['hero2']] ?? null]));
+$tpl = isset($_GET['apercu'], TEMPLATES[$_GET['apercu']]) ? $_GET['apercu'] : null; // aperçu depuis l'admin
+page_head($s['shop']['name'] . ' — ' . $s['shop']['tagline'], $tpl);
+site_header(true);
+?>
+<section class="wrap hero">
+  <div class="txt">
+    <div>
+      <div class="eyebrow"><?= e($h['eyebrow']) ?></div>
+      <h1><?= e($h['title']) ?><br><em><?= e($h['title_em']) ?></em></h1>
+      <p><?= e($h['text']) ?></p>
+      <a href="#shop" class="btn"><?= e($h['cta']) ?> <svg width="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <div class="perks">
+      <span><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>Livraison 24–48h</span>
+      <span><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Retours gratuits</span>
+      <span><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Paiement sécurisé</span>
+    </div>
+  </div>
+  <?php foreach ($hero as $i => $p): ?>
+  <div class="shot ph <?= $i ? 'b' : '' ?>" data-open="<?= (int)$p['id'] ?>" style="cursor:pointer"><img src="<?= e($p['photos'][0]) ?>" alt="<?= e($p['name']) ?>"><span><?= e($p['name']) ?></span></div>
+  <?php endforeach; ?>
+</section>
+
+<section class="wrap cats" id="cats"></section>
+
+<main class="wrap" id="shop">
+  <div class="toolbar">
+    <h2><span id="listTitle">Sélection</span> <small id="resCount"></small></h2>
+    <div class="chips" id="chips"></div>
+    <select class="sort" id="sort" aria-label="Trier">
+      <option value="pop">Popularité</option>
+      <option value="asc">Prix croissant</option>
+      <option value="desc">Prix décroissant</option>
+      <option value="new">Nouveautés</option>
+    </select>
+  </div>
+  <div class="grid" id="grid"></div>
+</main>
+
+<section class="news">
+  <div class="wrap news-in">
+    <h3><?= e($h['news_title']) ?></h3>
+    <form id="newsForm"><input type="email" name="email" required placeholder="Votre adresse e-mail" aria-label="E-mail"><button class="btn" type="submit">S'inscrire</button></form>
+  </div>
+</section>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="box" id="mBox"></div></div>
+<div class="lightbox" id="lightbox">
+  <div class="lb-top"><span id="lbCount"></span>
+    <button class="close" id="lbClose" aria-label="Fermer"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="lb-stage" id="lbStage"></div>
+</div>
+<?php site_footer([], ['assets/js/store.js']);

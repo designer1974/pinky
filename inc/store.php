@@ -1,0 +1,297 @@
+<?php
+/* Pinky store — catalogue, réglages, templates, commandes de démonstration. */
+
+const ORDER_STATUSES = [
+    'pending'    => ['En attente de paiement', '#b7791f'],
+    'paid'       => ['Payée', '#2563eb'],
+    'preparing'  => ['En préparation', '#7c3aed'],
+    'shipped'    => ['Expédiée', '#0891b2'],
+    'delivered'  => ['Livrée', '#16a34a'],
+    'cancelled'  => ['Annulée', '#6b7280'],
+    'refunded'   => ['Remboursée', '#dc2626'],
+];
+
+/* Les 5 templates du magasin */
+const TEMPLATES = [
+    'pinky' => ['name' => 'Pinky', 'desc' => 'Rose vif, doux et féminin', 'swatch' => ['#e63d8c', '#fdf2f7', '#24131c']],
+    'noir'  => ['name' => 'Élégance noire', 'desc' => 'Noir & blanc minimaliste, style grand magasin', 'swatch' => ['#111111', '#f5f4f1', '#d6243c']],
+    'lavande' => ['name' => 'Lavande', 'desc' => 'Pastel violet, coins très arrondis', 'swatch' => ['#7c5cff', '#f3f0ff', '#2b2350']],
+    'nuit'  => ['name' => 'Nuit dorée', 'desc' => 'Fond sombre et or, ambiance luxe', 'swatch' => ['#c9a45c', '#17140f', '#f3ede4']],
+    'nature' => ['name' => 'Terre & lin', 'desc' => 'Beige, olive et typographie éditoriale', 'swatch' => ['#6b7f4e', '#f6f1e8', '#2d2a24']],
+];
+
+function default_settings(): array {
+    return [
+        'shop' => [
+            'name' => 'Pinky store', 'tagline' => 'Lingerie · Nails · Lashes · Makeup',
+            'email' => 'contact@pinky-store.fr', 'phone' => '+33 1 23 45 67 89',
+            'address' => '12 rue des Fleurs, 75011 Paris', 'currency' => 'EUR',
+        ],
+        'template' => 'pinky',
+        'logo' => 'assets/img/logo.png',
+        'logo_tint' => true,
+        'home' => [
+            'promo' => 'Livraison & retours gratuits dès 59 € · Retour sous 100 jours',
+            'eyebrow' => 'Collection Hiver 2026',
+            'title' => "L'élégance,", 'title_em' => 'sans effort.',
+            'text' => 'Manteaux enveloppants, mailles douces et cuir patiné : les pièces de la saison, pensées pour durer.',
+            'cta' => 'Découvrir la collection',
+            'hero1' => 1, 'hero2' => 4,
+            'slide_ms' => 2000,
+            'news_title' => '−10 % sur votre première commande',
+        ],
+        'shipping' => [
+            'free_from' => 59,
+            'carriers' => [
+                ['id' => 'colissimo', 'name' => 'Colissimo', 'delay' => '2–4 jours ouvrés', 'price' => 4.95, 'on' => true, 'track' => 'https://www.laposte.fr/outils/suivre-vos-envois?code={code}'],
+                ['id' => 'chronopost', 'name' => 'Chronopost Express', 'delay' => '24 h', 'price' => 9.90, 'on' => true, 'track' => 'https://www.chronopost.fr/tracking-no-cms/suivi-page?listeNumerosLT={code}'],
+                ['id' => 'dhl', 'name' => 'DHL International', 'delay' => '3–6 jours', 'price' => 14.90, 'on' => true, 'track' => 'https://www.dhl.com/fr-fr/home/suivi.html?tracking-id={code}'],
+                ['id' => 'pickup', 'name' => 'Retrait en boutique', 'delay' => 'Sous 24 h', 'price' => 0, 'on' => false, 'track' => ''],
+            ],
+        ],
+        'payments' => [
+            'card'    => ['on' => true,  'name' => 'Carte bancaire', 'provider' => 'Stripe', 'mode' => 'test', 'public_key' => '', 'secret_key' => '', 'brands' => ['Visa', 'Mastercard', 'Amex', 'CB']],
+            'paypal'  => ['on' => true,  'name' => 'PayPal', 'provider' => 'PayPal', 'mode' => 'sandbox', 'client_id' => '', 'secret' => ''],
+            'wallets' => ['on' => true,  'name' => 'Apple Pay / Google Pay', 'provider' => 'Stripe'],
+            'transfer'=> ['on' => false, 'name' => 'Virement bancaire', 'iban' => 'FR76 3000 6000 0112 3456 7890 189', 'bic' => 'AGRIFRPP', 'holder' => 'Pinky store SAS'],
+            'cod'     => ['on' => false, 'name' => 'Paiement à la livraison', 'fee' => 3.00],
+        ],
+        'coupons' => [
+            ['code' => 'BIENVENUE10', 'type' => 'percent', 'value' => 10, 'on' => true, 'uses' => 4],
+            ['code' => 'NOEL15', 'type' => 'percent', 'value' => 15, 'on' => false, 'uses' => 0],
+            ['code' => 'MOINS5', 'type' => 'amount', 'value' => 5, 'on' => true, 'uses' => 1],
+        ],
+    ];
+}
+
+function settings(): array {
+    static $s = null;
+    if ($s === null) $s = array_replace_recursive(default_settings(), db_read('settings'));
+    return $s;
+}
+
+function default_categories(): array {
+    return [
+        ['id' => 'manteaux', 'name' => 'Manteaux', 'image' => 'assets/img/p/c1.webp', 'on' => true],
+        ['id' => 'vestes', 'name' => 'Vestes', 'image' => 'assets/img/p/l3.webp', 'on' => true],
+        ['id' => 'robes', 'name' => 'Robes', 'image' => 'assets/img/p/d1.webp', 'on' => true],
+        ['id' => 'mailles', 'name' => 'Mailles', 'image' => 'assets/img/p/k1.webp', 'on' => true],
+        ['id' => 'jeans', 'name' => 'Jeans', 'image' => 'assets/img/p/j1.webp', 'on' => true],
+        ['id' => 'sacs', 'name' => 'Sacs', 'image' => 'assets/img/p/b1.webp', 'on' => true],
+    ];
+}
+
+function seed_products(): array {
+    $S1 = ['XS', 'S', 'M', 'L', 'XL']; $S2 = ['34', '36', '38', '40', '42', '44']; $S3 = ['25', '26', '27', '28', '29', '30', '31'];
+    $p = fn($k) => array_map(fn($x) => "assets/img/p/$x.webp", $k);
+    $rows = [
+        [1, 'Pinky store', 'Manteau croisé en laine mélangée', 'manteaux', 189.95, null, true, 14, ['c1','c2','c3','k5','b3'], [['Camel','#b48a62'],['Noir','#1b1b1b']], $S1, ['L'], 'Coupe croisée légèrement oversize, revers crantés et poches passepoilées. Une pièce chaude et structurée pour toute la saison.', ['60 % laine, 40 % polyester recyclé','Doublure 100 % viscose','Nettoyage à sec'], 12],
+        [2, 'Atelier Nord', 'Trench oversize en coton', 'manteaux', 119.95, 159.95, false, 10, ['c5','c4','b4','c1'], [['Rouge brique','#c2462e'],['Écru','#ece3d3']], $S1, [], 'Trench mi-long à double boutonnage, ceinture amovible et épaulettes. Le classique revisité dans une couleur forte.', ['100 % coton','Déperlant','Lavage à 30 °C'], 8],
+        [3, 'Riviera', 'Blouson en cuir zippé', 'vestes', 249.00, null, true, 12, ['l2','l1','l3','l5'], [['Cognac','#8a4b2a'],['Noir','#151515']], $S1, ['XS'], "Cuir d'agneau souple au toucher patiné, col montant et fermeture zippée métallique.", ["100 % cuir d'agneau",'Doublure coton','Entretien par un spécialiste'], 5],
+        [4, 'Riviera', 'Perfecto en cuir noir', 'vestes', 199.95, 279.95, false, 13, ['l5','l3','l2','l6'], [['Noir','#111111']], $S1, ['XL'], "L'iconique perfecto : zip asymétrique, ceinture à boucle et poches zippées.", ['100 % cuir de vachette','Doublure polyester','Entretien par un spécialiste'], 9],
+        [5, 'Riviera Homme', 'Blouson motard homme', 'vestes', 229.00, null, false, 7, ['l6','l8','l7','l1'], [['Noir','#111111'],['Marron','#5b3a26']], ['S','M','L','XL','XXL'], [], 'Coupe ajustée, épaules matelassées et finitions surpiquées pour un look affirmé.', ['100 % cuir','Doublure matelassée','Entretien par un spécialiste'], 6],
+        [6, 'Atelier Nord', 'Robe chemise ceinturée', 'robes', 69.95, 89.95, true, 11, ['d1','d2','d7','d8'], [['Terracotta','#b8613d'],['Sable','#d9c3a2']], $S2, ['44'], 'Robe chemise à manches courtes, ceinture à nouer et boutonnage sur toute la longueur.', ['100 % lin','Lavage à 30 °C','Fabriquée au Portugal'], 20],
+        [7, 'Pinky store', 'Robe longue à manches longues', 'robes', 89.95, null, false, 8, ['d5','d6','d8'], [['Noir','#111111']], $S2, [], 'Robe fluide en jersey, encolure ronde et fente discrète sur le côté. Élégante du jour au soir.', ['95 % viscose, 5 % élasthanne','Lavage à 30 °C'], 14],
+        [8, "Soleil d'Été", 'Robe sans manches évasée', 'robes', 49.95, 69.95, false, 5, ['d3','d7','d8','d2'], [['Bleu','#3c5fa8'],['Blanc','#f4f2ee']], $S2, ['34'], 'Robe légère à bretelles larges et jupe évasée, parfaite pour les beaux jours.', ['100 % coton biologique','Lavage à 30 °C'], 3],
+        [9, 'Pinky store', 'Pull côtelé oversize', 'mailles', 79.95, null, true, 9, ['k1','k2','k5','k4','k6'], [['Gris chiné','#b9b6b0'],['Écru','#efe9df'],['Moka','#6e5442']], $S1, [], 'Grosse maille côtelée, épaules tombantes et col rond. Ultra-douce et enveloppante.', ['50 % laine mérinos, 50 % alpaga','Lavage à la main'], 25],
+        [10, 'Basique & Co', 'Pull col rond en cachemire', 'mailles', 129.00, 149.00, false, 6, ['k3','k6','k4','k5'], [['Vert sapin','#3f6b5a'],['Beige','#d9c8af']], $S1, ['M'], "Cachemire de grade A, maille fine et finitions bord-côte. L'essentiel d'une garde-robe.", ['100 % cachemire','Lavage à la main'], 7],
+        [11, 'Denim Studio', 'Jean droit taille haute', 'jeans', 59.95, null, true, 4, ['j9','j1','j2','j5','j8'], [['Bleu moyen','#4a6a8f'],['Bleu clair','#9fb4cc']], $S3, ['28'], 'Coupe droite intemporelle, taille haute et denim rigide qui se patine au fil du temps.', ['100 % coton','Denim 13 oz','Lavage à 30 °C, à l\'envers'], 30],
+        [12, 'Denim Studio', 'Jean mom délavé', 'jeans', 54.95, 74.95, false, 3, ['j10','j8','j5','j2'], [['Bleu délavé','#7c97b6']], $S3, [], 'Coupe mom confortable, taille haute et délavage clair, à porter avec des baskets.', ['98 % coton, 2 % élasthanne','Lavage à 30 °C'], 2],
+        [13, 'Pinky store', 'Sac cabas en cuir', 'sacs', 149.00, null, false, 2, ['b1','b2','b3','b4'], [['Cognac','#9a5a2c'],['Beige','#d6c4a8']], ['Unique'], [], 'Grand cabas en cuir grainé, anses épaule et finitions dorées. Contient un ordinateur 14".', ['100 % cuir de vachette','Doublure coton','Dimensions : 38 × 30 × 14 cm'], 11],
+        [14, 'Riviera', 'Sac à main noir anse dorée', 'sacs', 99.95, 129.95, true, 1, ['b6','b5','b7','b4'], [['Noir','#111111']], ['Unique'], [], 'Sac structuré, anse rigide dorée et bandoulière amovible. Chic et pratique.', ['Cuir synthétique premium','Dimensions : 24 × 18 × 10 cm'], 0],
+    ];
+    $out = [];
+    foreach ($rows as [$id, $brand, $name, $cat, $price, $old, $new, $pop, $photos, $colors, $sizes, $outs, $desc, $comp, $stock]) {
+        $out[] = ['id' => $id, 'brand' => $brand, 'name' => $name, 'cat' => $cat, 'price' => $price, 'old' => $old, 'isNew' => $new, 'pop' => $pop,
+            'photos' => $p($photos), 'colors' => $colors, 'sizes' => $sizes, 'out' => $outs, 'desc' => $desc, 'comp' => $comp,
+            'stock' => $stock, 'sku' => 'PK-' . str_pad((string)$id, 4, '0', STR_PAD_LEFT), 'on' => true, 'created' => date('c', strtotime("-" . (40 - $id * 2) . " days"))];
+    }
+    return $out;
+}
+
+/* Données de démo : clients et commandes réalistes */
+function seed_demo(): void {
+    $customers = [
+        ['Camille', 'Martin', 'client@demo.fr', 'Paris', '75011', '8 rue Oberkampf'],
+        ['Léa', 'Bernard', 'lea.bernard@exemple.fr', 'Lyon', '69002', '21 quai Saint-Antoine'],
+        ['Chloé', 'Dubois', 'chloe.dubois@exemple.fr', 'Bordeaux', '33000', '4 cours de l\'Intendance'],
+        ['Inès', 'Moreau', 'ines.moreau@exemple.fr', 'Marseille', '13006', '57 rue Paradis'],
+        ['Manon', 'Laurent', 'manon.laurent@exemple.fr', 'Lille', '59000', '12 rue Esquermoise'],
+        ['Sarah', 'Lefebvre', 'sarah.lefebvre@exemple.be', 'Bruxelles', '1000', '3 rue Neuve'],
+        ['Julie', 'Roux', 'julie.roux@exemple.ch', 'Genève', '1204', '9 rue du Rhône'],
+    ];
+    $list = [];
+    foreach ($customers as $i => [$fn, $ln, $mail, $city, $zip, $street]) {
+        $list[] = ['id' => 'c' . ($i + 1), 'first' => $fn, 'last' => $ln, 'email' => $mail,
+            'pass' => password_hash($i === 0 ? 'Demo2026!' : bin2hex(random_bytes(8)), PASSWORD_DEFAULT),
+            'phone' => '+33 6 ' . rand(10, 99) . ' ' . rand(10, 99) . ' ' . rand(10, 99) . ' ' . rand(10, 99),
+            'address' => ['street' => $street, 'zip' => $zip, 'city' => $city, 'country' => $i === 5 ? 'Belgique' : ($i === 6 ? 'Suisse' : 'France')],
+            'created' => date('c', strtotime('-' . (60 - $i * 6) . ' days')), 'newsletter' => $i % 2 === 0];
+    }
+    db_write('customers', $list);
+
+    $prods = db_read('products');
+    $plan = [ // [client, jours, statut, paiement, transporteur, articles]
+        [0, 1, 'paid', 'card', 'colissimo', [[1, 'M', 0, 1]]],
+        [1, 1, 'pending', 'transfer', 'colissimo', [[6, '38', 0, 1], [9, 'S', 1, 1]]],
+        [2, 2, 'preparing', 'paypal', 'chronopost', [[4, 'S', 0, 1]]],
+        [3, 3, 'shipped', 'card', 'colissimo', [[11, '27', 0, 2], [13, 'Unique', 0, 1]]],
+        [0, 6, 'delivered', 'paypal', 'colissimo', [[9, 'M', 2, 1], [12, '27', 0, 1]]],
+        [4, 4, 'shipped', 'wallets', 'chronopost', [[3, 'M', 0, 1]]],
+        [5, 8, 'delivered', 'card', 'dhl', [[2, 'L', 1, 1], [14, 'Unique', 0, 1]]],
+        [6, 9, 'delivered', 'paypal', 'dhl', [[10, 'S', 0, 1]]],
+        [1, 11, 'refunded', 'card', 'colissimo', [[8, '36', 0, 1]]],
+        [2, 13, 'delivered', 'card', 'colissimo', [[7, '38', 0, 1], [6, '40', 1, 1]]],
+        [3, 15, 'cancelled', 'transfer', 'colissimo', [[5, 'L', 0, 1]]],
+        [4, 18, 'delivered', 'card', 'colissimo', [[1, 'S', 1, 1]]],
+        [0, 22, 'delivered', 'card', 'chronopost', [[13, 'Unique', 1, 1]]],
+        [5, 26, 'delivered', 'paypal', 'dhl', [[11, '29', 1, 1], [9, 'L', 0, 1]]],
+    ];
+    $orders = []; $n = 10230;
+    $byId = []; foreach ($prods as $p) $byId[$p['id']] = $p;
+    foreach (array_reverse($plan) as [$ci, $days, $status, $pay, $carrier, $items]) {
+        $c = $list[$ci]; $n++;
+        $lines = []; $sub = 0;
+        foreach ($items as [$pid, $size, $colorIdx, $qty]) {
+            $p = $byId[$pid];
+            $lines[] = ['id' => $pid, 'name' => $p['name'], 'brand' => $p['brand'], 'image' => $p['photos'][0], 'size' => $size,
+                'color' => $p['colors'][min($colorIdx, count($p['colors']) - 1)][0], 'qty' => $qty, 'price' => $p['price']];
+            $sub += $p['price'] * $qty;
+        }
+        $ship = $sub >= 59 ? 0 : 4.95;
+        if ($carrier === 'chronopost') $ship = 9.90;
+        if ($carrier === 'dhl') $ship = 14.90;
+        $t0 = strtotime("-$days days") - rand(0, 30000);
+        $hist = [['status' => 'pending', 'at' => date('c', $t0), 'note' => 'Commande passée sur le site']];
+        $flow = ['paid' => 1, 'preparing' => 2, 'shipped' => 3, 'delivered' => 4];
+        $tracking = '';
+        if ($status === 'cancelled') $hist[] = ['status' => 'cancelled', 'at' => date('c', $t0 + 86400), 'note' => 'Annulée à la demande de la cliente'];
+        elseif ($status === 'refunded') {
+            $hist[] = ['status' => 'paid', 'at' => date('c', $t0 + 600), 'note' => 'Paiement accepté'];
+            $hist[] = ['status' => 'refunded', 'at' => date('c', $t0 + 86400 * 5), 'note' => 'Retour reçu, remboursement effectué'];
+        } elseif ($status !== 'pending') {
+            $steps = ['paid' => 'Paiement accepté', 'preparing' => 'Votre colis est en préparation', 'shipped' => 'Colis remis au transporteur', 'delivered' => 'Colis livré'];
+            $k = 0;
+            foreach ($steps as $st => $note) {
+                $k++;
+                if ($k > $flow[$status]) break;
+                $hist[] = ['status' => $st, 'at' => date('c', min(time() - 600, $t0 + $k * 36000 + ($k > 2 ? 86400 * ($k - 2) : 0))), 'note' => $note];
+            }
+            if ($flow[$status] >= 3) $tracking = strtoupper(($carrier === 'dhl' ? 'JD' : ($carrier === 'chronopost' ? 'XY' : '6A'))) . rand(100000000, 999999999) . 'FR';
+        }
+        $orders[] = ['id' => 'PK-' . $n, 'customer' => $c['id'], 'email' => $c['email'], 'name' => $c['first'] . ' ' . $c['last'],
+            'phone' => $c['phone'], 'address' => $c['address'], 'items' => $lines, 'subtotal' => round($sub, 2), 'discount' => 0, 'coupon' => '',
+            'shipping' => $ship, 'carrier' => $carrier, 'total' => round($sub + $ship, 2), 'payment' => $pay, 'status' => $status,
+            'tracking' => $tracking, 'history' => $hist, 'created' => date('c', $t0), 'note' => ''];
+    }
+    db_write('orders', array_reverse($orders));
+    db_write('newsletter', [
+        ['email' => 'client@demo.fr', 'at' => date('c', strtotime('-20 days'))],
+        ['email' => 'chloe.dubois@exemple.fr', 'at' => date('c', strtotime('-12 days'))],
+        ['email' => 'manon.laurent@exemple.fr', 'at' => date('c', strtotime('-3 days'))],
+    ]);
+}
+
+function ensure_seed(bool $force = false): void {
+    if (!$force && is_file(db_path('products'))) return;
+    db_write('products', seed_products());
+    db_write('categories', default_categories());
+    if ($force) {
+        $keep = db_read('settings');
+        db_write('settings', ['payments' => $keep['payments'] ?? []]); // garde les clés de paiement
+    }
+    seed_demo();
+}
+
+/* ---------- Lecture publique ---------- */
+function public_products(): array {
+    return array_values(array_filter(db_read('products'), fn($p) => !empty($p['on'])));
+}
+
+function public_payments(): array {
+    $out = [];
+    foreach (settings()['payments'] as $id => $m) {
+        if (empty($m['on'])) continue;
+        $live = ($id === 'card' || $id === 'wallets') ? (settings()['payments']['card']['secret_key'] ?? '') !== ''
+              : ($id === 'paypal' ? ($m['client_id'] ?? '') !== '' && ($m['secret'] ?? '') !== '' : true);
+        $row = ['id' => $id, 'name' => $m['name'], 'demo' => !$live];
+        if ($id === 'card') $row['brands'] = $m['brands'];
+        if ($id === 'cod') $row['fee'] = (float)$m['fee'];
+        $out[] = $row;
+    }
+    return $out;
+}
+
+function public_settings(): array {
+    $s = settings();
+    return [
+        'shop' => $s['shop'], 'template' => $s['template'], 'logo' => $s['logo'], 'logo_tint' => $s['logo_tint'], 'home' => $s['home'],
+        'free_from' => (float)$s['shipping']['free_from'],
+        'carriers' => array_values(array_map(fn($c) => ['id' => $c['id'], 'name' => $c['name'], 'delay' => $c['delay'], 'price' => (float)$c['price']], array_filter($s['shipping']['carriers'], fn($c) => !empty($c['on'])))),
+        'payments' => public_payments(),
+        'categories' => array_values(array_filter(db_read('categories', default_categories()), fn($c) => !empty($c['on']))),
+    ];
+}
+
+/* ---------- Calcul du panier (toujours côté serveur) ---------- */
+function price_cart(array $lines, string $carrier = '', string $coupon = '', string $payment = ''): array {
+    $s = settings();
+    $byId = []; foreach (public_products() as $p) $byId[$p['id']] = $p;
+    $items = []; $sub = 0; $errors = [];
+    foreach ($lines as $l) {
+        $p = $byId[(int)($l['id'] ?? 0)] ?? null;
+        if (!$p) { $errors[] = 'Un article n\'est plus disponible.'; continue; }
+        $qty = max(1, min(10, (int)($l['qty'] ?? 1)));
+        $size = (string)($l['size'] ?? '');
+        if (!in_array($size, $p['sizes'], true) || in_array($size, $p['out'], true)) { $errors[] = "Taille indisponible : {$p['name']}"; continue; }
+        $colors = array_column($p['colors'], 0);
+        $color = in_array($l['color'] ?? '', $colors, true) ? $l['color'] : $colors[0];
+        $items[] = ['id' => $p['id'], 'name' => $p['name'], 'brand' => $p['brand'], 'image' => $p['photos'][0], 'size' => $size, 'color' => $color, 'qty' => $qty, 'price' => (float)$p['price'], 'old' => $p['old']];
+        $sub += $p['price'] * $qty;
+    }
+    $discount = 0; $couponOk = '';
+    if ($coupon !== '') {
+        foreach ($s['coupons'] as $c) {
+            if (strcasecmp($c['code'], $coupon) === 0 && !empty($c['on'])) {
+                $discount = $c['type'] === 'percent' ? round($sub * $c['value'] / 100, 2) : min($sub, (float)$c['value']);
+                $couponOk = $c['code'];
+            }
+        }
+        if (!$couponOk) $errors[] = 'Code promo invalide.';
+    }
+    $carriers = array_values(array_filter($s['shipping']['carriers'], fn($c) => !empty($c['on'])));
+    $car = null; foreach ($carriers as $c) if ($c['id'] === $carrier) $car = $c;
+    if (!$car) $car = $carriers[0] ?? ['id' => '', 'price' => 0, 'name' => ''];
+    $ship = (float)$car['price'];
+    if ($car['id'] === 'colissimo' && $sub - $discount >= (float)$s['shipping']['free_from']) $ship = 0;
+    $fee = ($payment === 'cod') ? (float)$s['payments']['cod']['fee'] : 0;
+    $total = round(max(0, $sub - $discount) + $ship + $fee, 2);
+    return ['items' => $items, 'subtotal' => round($sub, 2), 'discount' => $discount, 'coupon' => $couponOk, 'carrier' => $car['id'],
+        'carrier_name' => $car['name'] ?? '', 'shipping' => $ship, 'fee' => $fee, 'total' => $total, 'errors' => $errors];
+}
+
+function status_label(string $s): string { return ORDER_STATUSES[$s][0] ?? $s; }
+
+function tracking_url(array $o): string {
+    if (!$o['tracking']) return '';
+    foreach (settings()['shipping']['carriers'] as $c) if ($c['id'] === $o['carrier'] && $c['track']) return str_replace('{code}', rawurlencode($o['tracking']), $c['track']);
+    return '';
+}
+
+function carrier_name(string $id): string {
+    foreach (settings()['shipping']['carriers'] as $c) if ($c['id'] === $id) return $c['name'];
+    return $id;
+}
+
+/* Vue publique d'une commande (pour le client) */
+function order_public(array $o): array {
+    return [
+        'id' => $o['id'], 'created' => $o['created'], 'status' => $o['status'], 'status_label' => status_label($o['status']),
+        'items' => $o['items'], 'subtotal' => $o['subtotal'], 'discount' => $o['discount'], 'shipping' => $o['shipping'], 'fee' => $o['fee'] ?? 0, 'total' => $o['total'],
+        'carrier' => carrier_name($o['carrier']), 'tracking' => $o['tracking'], 'tracking_url' => tracking_url($o),
+        'payment' => settings()['payments'][$o['payment']]['name'] ?? $o['payment'],
+        'address' => $o['address'], 'name' => $o['name'],
+        'history' => array_map(fn($h) => ['status' => $h['status'], 'label' => status_label($h['status']), 'at' => $h['at'], 'note' => $h['note']], $o['history']),
+        'transfer' => $o['payment'] === 'transfer' && $o['status'] === 'pending' ? ['iban' => settings()['payments']['transfer']['iban'], 'bic' => settings()['payments']['transfer']['bic'], 'holder' => settings()['payments']['transfer']['holder']] : null,
+    ];
+}

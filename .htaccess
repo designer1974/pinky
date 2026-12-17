@@ -1,0 +1,14 @@
+Options -Indexes
+DirectoryIndex index.php
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteRule ^(inc|data|\.git)(/|$) - [F,L]
+</IfModule>
+<FilesMatch "\.(json|log|lock|md|tmp)$|^\.">
+Require all denied
+</FilesMatch>
+<IfModule mod_headers.c>
+<FilesMatch "\.(css|js|webp|png|jpg|svg)$">
+Header set Cache-Control "public, max-age=604800"
+</FilesMatch>
+</IfModule>

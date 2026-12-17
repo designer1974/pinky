@@ -1,0 +1,4 @@
+data/
+uploads/*
+!uploads/.htaccess
+!uploads/.gitkeep
