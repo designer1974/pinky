@@ -20,6 +20,8 @@ site_header();
   <div id="result" style="margin-top:16px"></div>
 </main>
 <?php site_footer([], ['assets/js/order-view.js'], <<<'JS'
+const qs = new URLSearchParams(location.search);
+if (qs.get("o")) { $("#oid").value = qs.get("o"); $("#omail").value = qs.get("e") || ""; }
 $("#trackForm").addEventListener("submit", async e => {
   e.preventDefault();
   const r = await api("track", { order: $("#oid").value.trim(), email: $("#omail").value.trim() });
@@ -28,4 +30,5 @@ $("#trackForm").addEventListener("submit", async e => {
   $("#result").innerHTML = orderHTML(r.order);
   $("#result").scrollIntoView({ behavior: "smooth" });
 });
+if (qs.get("o") && qs.get("e")) $("#trackForm").requestSubmit();
 JS);

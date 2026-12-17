@@ -4,7 +4,7 @@ const PAY_INFO = {
   paypal: { icon: "🅿️", sub: () => "Compte PayPal ou carte via PayPal" },
   wallets: { icon: "📱", sub: () => "Paiement express depuis votre téléphone" },
   transfer: { icon: "🏦", sub: () => "Expédition dès réception du virement" },
-  cod: { icon: "📦", sub: m => `Supplément ${eur(m.fee || 0)}` },
+  cod: { icon: "💶", sub: m => `Espèces ou carte au livreur · supplément ${eur(m.fee || 0)}` },
 };
 let carrier = (S.settings.carriers[0] || {}).id || "", payment = (S.settings.payments[0] || {}).id || "", coupon = "", quote = null;
 
@@ -20,7 +20,11 @@ function drawOptions() {
     <label class="opt ${c.id === carrier ? "on" : ""}"><input type="radio" name="carrier" value="${esc(c.id)}" ${c.id === carrier ? "checked" : ""}>
       <span class="t"><b>${esc(c.name)}</b><small>${esc(c.delay)}</small></span>
       <span class="p" data-cp="${esc(c.id)}">${c.price ? eur(c.price) : "Offert"}</span></label>`).join("");
-  $("#payments").innerHTML = S.settings.payments.map(m => `
+  const country = $("#country") ? $("#country").value : "France";
+  const sub = cart.reduce((s, l) => s + byId(l.id).price * l.qty, 0);
+  const avail = S.settings.payments.filter(m => m.id !== "cod" || ((!m.countries || !m.countries.length || m.countries.includes(country)) && (!m.max || sub <= m.max)));
+  if (!avail.some(m => m.id === payment)) payment = (avail[0] || {}).id || "";
+  $("#payments").innerHTML = avail.map(m => `
     <label class="opt ${m.id === payment ? "on" : ""}"><input type="radio" name="payment" value="${esc(m.id)}" ${m.id === payment ? "checked" : ""}>
       <span style="font-size:22px">${PAY_INFO[m.id]?.icon || "•"}</span>
       <span class="t"><b>${esc(m.name)}${m.demo ? '<span class="demo-tag">démo</span>' : ""}</b><small>${esc(PAY_INFO[m.id]?.sub(m) || "")}</small></span>
@@ -60,14 +64,14 @@ document.addEventListener("change", e => {
   if (e.target.id === "country") {
     const t = (S.settings.tax.rates || []).find(x => x.country === e.target.value);
     if (t && t.currency && t.currency !== CUR.code && CURS.some(c => c.code === t.currency)) { setCurrency(t.currency); if ($("#curSel")) $("#curSel").value = CUR.code; drawOptions(); toast("Prix affichés en " + CUR.code); }
-    refresh();
+    drawOptions(); refresh();
   }
   if (e.target.id === "mkAcc") $("#pwBox").style.display = e.target.checked ? "" : "none";
 });
 $("#applyCoupon").addEventListener("click", () => { coupon = $("#coupon").value.trim(); refresh(); });
 
 $("#placeOrder").addEventListener("click", async () => {
-  const req = ["first", "last", "email", "street", "zip", "city"];
+  const req = ["first", "last", "email", "phone", "street", "zip", "city"];
   const miss = req.filter(id => !$("#" + id).value.trim());
   if (miss.length) { $("#" + miss[0]).focus(); return showErr("Merci de compléter vos coordonnées de livraison."); }
   const btn = $("#placeOrder"); btn.disabled = true; const label = btn.textContent; btn.textContent = "Traitement…";

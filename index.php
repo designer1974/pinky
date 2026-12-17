@@ -17,10 +17,9 @@ site_header(true);
       <p><?= e($h['text']) ?></p>
       <a href="#shop" class="btn"><?= e($h['cta']) ?> <svg width="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
+    <?php $pi = ['<path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/>', '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>', '<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>']; ?>
     <div class="perks">
-      <span><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>Livraison 24–48h</span>
-      <span><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Retours gratuits</span>
-      <span><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Paiement sécurisé</span>
+      <?php foreach (array_slice($h['perks'], 0, 3) as $k => $t): if (trim($t) === '') continue; ?><span><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><?= $pi[$k] ?></svg><?= e($t) ?></span><?php endforeach; ?>
     </div>
   </div>
   <?php foreach ($hero as $i => $p): ?>
@@ -28,11 +27,11 @@ site_header(true);
   <?php endforeach; ?>
 </section>
 
-<section class="wrap cats" id="cats"></section>
+<section class="wrap cats" id="cats" <?= empty($h['show_cats']) ? 'hidden' : '' ?>></section>
 
 <main class="wrap" id="shop">
   <div class="toolbar">
-    <h2><span id="listTitle">Sélection</span> <small id="resCount"></small></h2>
+    <h2><span id="listTitle"><?= e($h['list_title']) ?></span> <small id="resCount"></small></h2>
     <div class="chips" id="chips"></div>
     <select class="sort" id="sort" aria-label="Trier">
       <option value="pop">Popularité</option>
@@ -44,12 +43,12 @@ site_header(true);
   <div class="grid" id="grid"></div>
 </main>
 
-<section class="news">
+<?php if (!empty($h['show_news'])): ?><section class="news">
   <div class="wrap news-in">
     <h3><?= e($h['news_title']) ?></h3>
     <form id="newsForm"><input type="email" name="email" required placeholder="Votre adresse e-mail" aria-label="E-mail"><button class="btn" type="submit">S'inscrire</button></form>
   </div>
-</section>
+</section><?php endif; ?>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true"><div class="box" id="mBox"></div></div>
 <div class="lightbox" id="lightbox">

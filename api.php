@@ -34,7 +34,14 @@ case 'checkout':
     $email = filter_var(str($b['email'] ?? '', 120), FILTER_VALIDATE_EMAIL);
     $first = str($b['first'] ?? '', 60); $last = str($b['last'] ?? '', 60);
     $addr = ['street' => str($ad['street'] ?? '', 160), 'zip' => str($ad['zip'] ?? '', 12), 'city' => str($ad['city'] ?? '', 80), 'country' => str($ad['country'] ?? 'France', 60)];
+    $phone = str($b['phone'] ?? '', 30);
     if (!$email || !$first || !$last || !$addr['street'] || !$addr['zip'] || !$addr['city']) json_out(['error' => 'Merci de compléter vos coordonnées de livraison.'], 422);
+    if (strlen(preg_replace('/\D/', '', $phone)) < 8) json_out(['error' => 'Indiquez un numéro de téléphone valide : le livreur vous appellera.'], 422);
+    if ($pay === 'cod') {
+        $cod = settings()['payments']['cod'];
+        if (!empty($cod['countries']) && !in_array($addr['country'], $cod['countries'], true)) json_out(['error' => 'Le paiement à la livraison n\'est pas disponible pour ce pays.'], 422);
+        if (!empty($cod['max']) && $q['total'] / max(0.0001, $q['rate']) > (float)$cod['max']) json_out(['error' => 'Le paiement à la livraison est limité à ' . money((float)$cod['max']) . '.'], 422);
+    }
     $cust = current_customer();
     // Création de compte facultative au moment de la commande
     if (!$cust && !empty($b['create_account'])) {
@@ -48,7 +55,7 @@ case 'checkout':
     }
     $order = db_update('orders', function (&$orders) use ($q, $pay, $email, $first, $last, $addr, $b, $cust) {
         $max = 10230; foreach ($orders as $o) $max = max($max, (int)substr($o['id'], 3));
-        $o = ['id' => 'PK-' . ($max + 1), 'customer' => $cust['id'] ?? null, 'email' => $email, 'name' => "$first $last", 'phone' => str($b['phone'] ?? '', 30),
+        $o = ['id' => 'PK-' . ($max + 1), 'customer' => $cust['id'] ?? null, 'email' => $email, 'name' => "$first $last", 'phone' => str($b['phone'] ?? '', 30), 'tracking_events' => [], 'cod_paid' => false,
             'address' => $addr, 'items' => $q['items'], 'subtotal' => $q['subtotal'], 'discount' => $q['discount'], 'coupon' => $q['coupon'],
             'shipping' => $q['shipping'], 'fee' => $q['fee'], 'carrier' => $q['carrier'], 'total' => $q['total'], 'payment' => $pay, 'status' => 'pending',
             'currency' => $q['currency'], 'rate' => $q['rate'], 'tax' => $q['tax'], 'tax_rate' => $q['tax_rate'], 'tax_included' => $q['tax_included'],
@@ -72,7 +79,7 @@ case 'checkout':
         }
         json_out(['demo' => true, 'order' => $order['id'], 'total' => $order['total'], 'currency' => $order['currency'], 'method' => $pay, 'done' => $done]);
     }
-    if ($pay === 'cod') set_order_status($order['id'], 'preparing', 'Paiement à la livraison : commande validée');
+    if ($pay === 'cod') set_order_status($order['id'], 'preparing', 'Paiement à la livraison : commande confirmée, à régler au livreur');
     json_out(['redirect' => $done]);
 
 case 'demo_pay': // paiement simulé (mode démo, aucune clé configurée)
@@ -201,7 +208,7 @@ case 'admin_data':
         'customers' => array_map('customer_public', db_read('customers')), 'newsletter' => db_read('newsletter'),
         'settings' => array_merge($s, ['payments' => $pay]), 'templates' => TEMPLATES, 'statuses' => ORDER_STATUSES,
         'admins' => array_map(fn($x) => ['id' => $x['id'], 'name' => $x['name'], 'email' => $x['email'], 'created' => $x['created'], 'demo' => !empty($x['demo'])], db_read('admins')),
-        'me' => current_admin()['id'], 'is_demo' => !empty(current_admin()['demo']),
+        'me' => current_admin()['id'], 'is_demo' => !empty(current_admin()['demo']), 'base' => base_url(),
     ]);
 
 case 'order_update':
@@ -215,6 +222,47 @@ case 'order_update':
     $cur = null; foreach (db_read('orders') as $o) if ($o['id'] === $id) $cur = $o;
     if (!$cur) json_out(['error' => 'Commande introuvable.'], 404);
     $o = set_order_status($id, $st ?: $cur['status'], str($b['message'] ?? '', 200), $extra);
+    json_out(['ok' => true, 'order' => $o]);
+
+case 'track_add': // ajoute une étape du colis (ville, texte, date)
+    need_admin(); $b = body();
+    $id = str($b['id'] ?? '', 20); $city = str($b['city'] ?? '', 80); $text = str($b['text'] ?? '', 160);
+    if (!$city || !$text) json_out(['error' => 'Indiquez la ville et l\'étape.'], 422);
+    $at = strtotime((string)($b['at'] ?? '')) ?: time();
+    $o = db_update('orders', function (&$orders) use ($id, $city, $text, $at, $b) {
+        foreach ($orders as &$o) if ($o['id'] === $id) {
+            $o['tracking_events'] = $o['tracking_events'] ?? [];
+            $o['tracking_events'][] = ['at' => date('c', $at), 'city' => $city, 'text' => $text];
+            usort($o['tracking_events'], fn($x, $y) => strcmp($x['at'], $y['at']));
+            $st = str($b['status'] ?? '', 20);
+            if ($st && isset(ORDER_STATUSES[$st]) && $st !== $o['status']) { $o['status'] = $st; $o['history'][] = ['status' => $st, 'at' => date('c', $at), 'note' => "$text — $city"]; }
+            return $o;
+        }
+        return null;
+    });
+    if (!$o) json_out(['error' => 'Commande introuvable.'], 404);
+    json_out(['ok' => true, 'order' => $o]);
+
+case 'track_del':
+    need_admin(); $b = body();
+    $o = db_update('orders', function (&$orders) use ($b) {
+        foreach ($orders as &$o) if ($o['id'] === ($b['id'] ?? '')) { array_splice($o['tracking_events'], (int)($b['i'] ?? -1), 1); return $o; }
+        return null;
+    });
+    json_out(['ok' => (bool)$o, 'order' => $o]);
+
+case 'cod_collect': // paiement à la livraison encaissé
+    need_admin(); $id = str(body()['id'] ?? '', 20);
+    $o = db_update('orders', function (&$orders) use ($id) {
+        foreach ($orders as &$o) if ($o['id'] === $id && $o['payment'] === 'cod') {
+            $o['cod_paid'] = true;
+            $o['history'][] = ['status' => $o['status'] === 'shipped' ? 'delivered' : $o['status'], 'at' => now(), 'note' => 'Paiement encaissé à la livraison'];
+            if ($o['status'] === 'shipped') $o['status'] = 'delivered';
+            return $o;
+        }
+        return null;
+    });
+    if (!$o) json_out(['error' => 'Commande introuvable.'], 404);
     json_out(['ok' => true, 'order' => $o]);
 
 case 'product_save':
@@ -299,7 +347,7 @@ case 'categories_save':
 case 'settings_save':
     $me = need_admin(); $b = body();
     $section = str($b['section'] ?? '', 20); $v = $b['value'] ?? null;
-    $allowed = ['shop', 'template', 'logo', 'logo_tint', 'home', 'shipping', 'payments', 'coupons', 'currencies', 'tax'];
+    $allowed = ['shop', 'template', 'logo', 'logo_tint', 'home', 'shipping', 'payments', 'coupons', 'currencies', 'tax', 'header', 'footer'];
     if ($section === 'payments' && !empty($me['demo'])) { // en démo : interrupteurs oui, clés non
         $old = settings()['payments'];
         foreach ($v as $id => &$m) if (isset($old[$id])) { $on = !empty($m['on']); $m = $old[$id]; $m['on'] = $on; }

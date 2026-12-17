@@ -81,8 +81,8 @@ const PAGES = {
       const list = D.orders.filter(f).filter(o => !q || (o.id + o.name + o.email + o.address.city).toLowerCase().includes(q));
       return `<div class="toolbar">${searchBox("N°, client, e-mail, ville…")}</div>
       <div class="tbl-wrap"><table><thead><tr><th>Commande</th><th>Date</th><th>Client</th><th class="hide-m">Articles</th><th class="hide-m">Paiement</th><th>Statut</th><th class="r">Total</th></tr></thead><tbody>
-      ${list.map(o => `<tr class="click" data-order="${o.id}"><td><b>${o.id}</b></td><td>${fdate(o.created)}</td><td>${esc(o.name)}<br><small class="muted">${esc(o.address.city)}, ${esc(o.address.country)}</small></td>
-        <td class="hide-m">${o.items.reduce((s, i) => s + i.qty, 0)}</td><td class="hide-m">${esc(payName(o.payment))}</td><td>${pill(o.status)}</td><td class="r"><b>${om(o, o.total)}</b>${o.currency && o.currency !== "EUR" ? `<br><small class="muted">≈ ${eur(toEur(o, o.total))}</small>` : ""}</td></tr>`).join("")}
+      ${list.map(o => `<tr class="click" data-order="${o.id}"><td><b>${o.id}</b></td><td>${fdate(o.created)}</td><td>${esc(o.name)}<br><small class="muted">${esc(o.address.city)}, ${esc(o.address.country)} · ${esc(o.phone || "")}</small></td>
+        <td class="hide-m">${o.items.reduce((s, i) => s + i.qty, 0)}</td><td class="hide-m">${esc(payName(o.payment))}${o.payment === "cod" ? (o.cod_paid ? ' <span class="tag live">encaissé</span>' : ' <span class="tag test">à encaisser</span>') : ""}</td><td>${pill(o.status)}</td><td class="r"><b>${om(o, o.total)}</b>${o.currency && o.currency !== "EUR" ? `<br><small class="muted">≈ ${eur(toEur(o, o.total))}</small>` : ""}</td></tr>`).join("")}
       </tbody></table>${list.length ? "" : '<div class="empty">Aucune commande.</div>'}</div>`;
     },
   },
@@ -146,7 +146,10 @@ const PAGES = {
           <p class="muted" style="font-size:12px">Identifiants sur developer.paypal.com → Apps & Credentials. Sans identifiants, le paiement est simulé (démo).</p>`,
         wallets: `<p class="muted">Utilise les clés Stripe du module « Carte bancaire ». Activez Apple Pay et Google Pay dans votre tableau de bord Stripe (Paramètres → Moyens de paiement).</p>`,
         transfer: `<div class="row3"><div class="f"><label>Titulaire</label><input data-pk="transfer.holder" value="${esc(P.transfer.holder)}"></div><div class="f"><label>IBAN</label><input data-pk="transfer.iban" value="${esc(P.transfer.iban)}"></div><div class="f"><label>BIC</label><input data-pk="transfer.bic" value="${esc(P.transfer.bic)}"></div></div>`,
-        cod: `<div class="f" style="max-width:220px"><label>Frais supplémentaires (€)</label><input type="number" step="0.01" min="0" data-pk="cod.fee" value="${P.cod.fee}"></div>`,
+        cod: `<div class="row3"><div class="f"><label>Frais supplémentaires (€)</label><input type="number" step="0.01" min="0" data-pk="cod.fee" value="${P.cod.fee}"></div>
+          <div class="f"><label>Montant maximum (€, 0 = sans limite)</label><input type="number" step="1" min="0" data-pk="cod.max" value="${P.cod.max || 0}"></div>
+          <div class="f"><label>Pays autorisés (séparés par des virgules)</label><input data-pk="cod.countries" value="${esc((P.cod.countries || []).join(", "))}"></div></div>
+          <p class="muted" style="font-size:12px">La cliente paie le livreur en espèces ou par carte. Dans Commandes, le bouton « Marquer comme encaissé » confirme le paiement.</p>`,
       };
       return `<div class="note info" style="margin-bottom:14px">Activez ou désactivez chaque moyen de paiement avec l'interrupteur. Les modules sans clés restent en <b>mode démo</b> : la cliente voit un paiement simulé, rien n'est débité.</div>
       <div class="mods">${Object.keys(cfg).map(id => { const m = P[id]; const isLive = id === "wallets" ? live.card : live[id];
@@ -223,20 +226,49 @@ const PAGES = {
   },
 
   design: {
-    title: "Apparence", tabs: [["templates", "Templates"], ["home", "Page d'accueil"], ["logo", "Logo"]],
+    title: "Apparence", tabs: [["templates", "Templates"], ["header", "En-tête & menu"], ["home", "Page d'accueil"], ["footer", "Pied de page"], ["logo", "Logo"]],
     actions: () => `<a class="btn sec" href="./" target="_blank">${I.eye} Voir la boutique</a>`,
     render(t) {
       const S = D.settings;
+      if (t === "header") {
+        const H = S.header;
+        const types = [["home", "Accueil"], ["new", "Nouveautés"], ["promo", "Soldes"], ["track", "Suivre ma commande"], ["account", "Mon compte"], ["cat", "Catégorie…"], ["url", "Lien personnalisé…"]];
+        return `<div class="grid g2" style="max-width:1000px;margin-bottom:16px">
+          <div class="card"><h3>Bandeau promo</h3><p class="sub">Tout en haut du site</p>
+            <div style="display:flex;gap:10px;align-items:center;margin-bottom:10px">${sw(H.promo_on, 'id="hPromoOn"')}<b>Afficher le bandeau</b></div>
+            <div class="f"><input id="hPromo" value="${esc(S.home.promo)}"></div></div>
+          <div class="card"><h3>Options</h3><p class="sub">Éléments de l'en-tête</p>
+            <div style="display:flex;gap:10px;align-items:center">${sw(H.search, 'id="hSearch"')}<b>Barre de recherche</b></div>
+            <p class="muted" style="font-size:12px;margin-top:10px">Le sélecteur de devise apparaît quand plusieurs devises sont actives (Devises & taxes). Sur mobile, il est dans le menu ☰.</p></div></div>
+          <div class="card" style="max-width:1000px"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div><h3>Menu principal</h3><p class="sub">Liens du menu (ordinateur et menu ☰ sur mobile)</p></div><button class="btn sec sm" id="mAddItem">${I.plus} Lien</button></div>
+          <div class="tbl-wrap"><table><thead><tr><th>Texte</th><th>Destination</th><th>Catégorie / adresse</th><th></th></tr></thead><tbody>
+          ${H.menu.map((m, i) => `<tr><td><input class="inline-in" style="width:180px;text-align:left" data-mi="${i}.label" value="${esc(m.label)}"></td>
+            <td><select class="inline-in" style="width:180px;text-align:left" data-mi="${i}.type">${types.map(([v, l]) => `<option value="${v}" ${v === m.type ? "selected" : ""}>${l}</option>`).join("")}</select></td>
+            <td>${m.type === "cat" ? `<select class="inline-in" style="width:180px;text-align:left" data-mi="${i}.value">${D.categories.map(c => `<option value="${c.id}" ${c.id === m.value ? "selected" : ""}>${esc(c.name)}</option>`).join("")}</select>` : m.type === "url" ? `<input class="inline-in" style="width:240px;text-align:left" data-mi="${i}.value" value="${esc(m.value)}" placeholder="https://… ou page.php">` : '<span class="muted">—</span>'}</td>
+            <td class="r" style="white-space:nowrap"><button class="btn sec sm" data-miup="${i}" ${i ? "" : "disabled"}>↑</button> <button class="btn sec sm" data-midown="${i}" ${i < H.menu.length - 1 ? "" : "disabled"}>↓</button> <button class="btn danger sm" data-midel="${i}">${I.trash}</button></td></tr>`).join("")}
+          </tbody></table></div><div class="savebar" style="margin-top:14px"><button class="btn" id="saveHeader">${I.save} Enregistrer l'en-tête</button></div></div>`;
+      }
+      if (t === "footer") {
+        const F = S.footer;
+        return `<div class="card" style="max-width:1000px"><div class="form">
+          <div class="f"><label>Texte de présentation</label><textarea id="fAbout">${esc(F.about)}</textarea></div>
+          <div class="g3 grid">${F.columns.map((c, i) => `<div class="f"><label>Colonne ${i + 1} — titre</label><input data-fc="${i}.title" value="${esc(c.title)}"><label style="margin-top:6px">Liens (un par ligne : Texte | adresse)</label><textarea data-fc="${i}.links" style="min-height:130px">${esc(c.links)}</textarea></div>`).join("")}</div>
+          <div class="row"><div class="f"><label>Copyright ({annee} = année en cours)</label><input id="fCopy" value="${esc(F.copyright)}"></div><div class="f"><label>Mention à droite</label><input id="fNote" value="${esc(F.note)}"></div></div>
+          <h3 style="margin-top:6px">Réseaux sociaux</h3><div class="row">${["instagram", "facebook", "tiktok", "whatsapp"].map(k => `<div class="f"><label>${k[0].toUpperCase() + k.slice(1)}${k === "whatsapp" ? " (numéro ou lien)" : ""}</label><input data-soc="${k}" value="${esc(F.social[k] || "")}" placeholder="vide = masqué"></div>`).join("")}</div>
+          <div class="savebar"><button class="btn" id="saveFooter">${I.save} Enregistrer le pied de page</button></div></div></div>`;
+      }
       if (t === "home") {
         const h = S.home, opts = sel => D.products.map(p => `<option value="${p.id}" ${+sel === p.id ? "selected" : ""}>${esc(p.name)}</option>`).join("");
         return `<div class="card" style="max-width:900px"><div class="form">
-          <div class="f"><label>Bandeau promo (en haut du site)</label><input data-h="promo" value="${esc(h.promo)}"></div>
+          <div class="row3"><div class="f"><label>Avantage 1</label><input data-perk="0" value="${esc(h.perks[0] || "")}"></div><div class="f"><label>Avantage 2</label><input data-perk="1" value="${esc(h.perks[1] || "")}"></div><div class="f"><label>Avantage 3</label><input data-perk="2" value="${esc(h.perks[2] || "")}"></div></div>
           <div class="row"><div class="f"><label>Petit titre</label><input data-h="eyebrow" value="${esc(h.eyebrow)}"></div><div class="f"><label>Texte du bouton</label><input data-h="cta" value="${esc(h.cta)}"></div></div>
           <div class="row"><div class="f"><label>Titre (ligne 1)</label><input data-h="title" value="${esc(h.title)}"></div><div class="f"><label>Titre (ligne 2, en couleur)</label><input data-h="title_em" value="${esc(h.title_em)}"></div></div>
           <div class="f"><label>Texte de présentation</label><textarea data-h="text">${esc(h.text)}</textarea></div>
           <div class="row"><div class="f"><label>Grande photo 1</label><select data-h="hero1">${opts(h.hero1)}</select></div><div class="f"><label>Grande photo 2</label><select data-h="hero2">${opts(h.hero2)}</select></div></div>
           <div class="row"><div class="f"><label>Diaporama des photos</label><select data-h="slide_ms">${[[0, "Désactivé"], [1500, "Toutes les 1,5 s"], [2000, "Toutes les 2 s"], [3000, "Toutes les 3 s"], [5000, "Toutes les 5 s"]].map(([v, l]) => `<option value="${v}" ${+h.slide_ms === v ? "selected" : ""}>${l}</option>`).join("")}</select></div>
           <div class="f"><label>Titre newsletter</label><input data-h="news_title" value="${esc(h.news_title)}"></div></div>
+          <div class="row"><div class="f"><label>Titre de la liste de produits</label><input data-h="list_title" value="${esc(h.list_title || "Sélection")}"></div>
+          <div class="f"><label>Sections</label><div style="display:flex;gap:18px;align-items:center;height:40px"><span style="display:flex;gap:8px;align-items:center">${sw(h.show_cats, 'id="hCats"')} Catégories rondes</span><span style="display:flex;gap:8px;align-items:center">${sw(h.show_news, 'id="hNews"')} Newsletter</span></div></div></div>
           <div class="savebar"><button class="btn" id="saveHome">${I.save} Enregistrer</button></div></div></div>`;
       }
       if (t === "logo") return `<div class="grid g2" style="max-width:980px"><div class="card"><h3>Logo actuel</h3><p class="sub">PNG transparent conseillé</p>
@@ -268,6 +300,7 @@ const PAGES = {
       return `<div class="card" style="max-width:900px"><div class="form">
         <div class="row"><div class="f"><label>Nom de la boutique</label><input data-shop="name" value="${esc(s.name)}"></div><div class="f"><label>Slogan</label><input data-shop="tagline" value="${esc(s.tagline)}"></div></div>
         <div class="row"><div class="f"><label>E-mail de contact</label><input data-shop="email" value="${esc(s.email)}"></div><div class="f"><label>Téléphone</label><input data-shop="phone" value="${esc(s.phone)}"></div></div>
+        <div class="row"><div class="f"><label>WhatsApp de la boutique (contact clientes)</label><input data-shop="whatsapp" value="${esc(s.whatsapp || "")}" placeholder="+33 6 … ou +212 6 …"></div><div class="f"><label>Ville d'expédition des colis</label><input data-shop="origin" value="${esc(s.origin || "Paris")}"></div></div>
         <div class="f"><label>Adresse</label><input data-shop="address" value="${esc(s.address)}"></div>
         <div class="row"><div class="f"><label>Devise</label><select disabled><option>Euro (€)</option></select></div><div class="f"><label>Langue de la boutique</label><select disabled><option>Français</option></select></div></div>
         <div class="savebar"><button class="btn" id="saveShop">${I.save} Enregistrer</button></div></div></div>`;
@@ -323,7 +356,8 @@ function openOrder(id) {
   const C = D.settings.shipping.carriers;
   drawer(`Commande ${o.id} ${pill(o.status)}`, `
     <div class="grid g2">
-      <div class="card"><h3>Client</h3><p style="margin-top:8px"><b>${esc(o.name)}</b><br>${esc(o.email)}<br>${esc(o.phone || "")}</p></div>
+      <div class="card"><h3>Client</h3><p style="margin-top:8px"><b>${esc(o.name)}</b><br>${esc(o.email)}<br><b style="font-size:15px">${esc(o.phone || "—")}</b></p>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px">${o.phone ? `<a class="btn sm" href="tel:${esc(o.phone.replace(/\s/g, ""))}">📞 Appeler</a><a class="btn sm" style="background:#25d366" target="_blank" rel="noopener" href="${waLink(o.phone, waMsg(o))}">WhatsApp</a>` : ""}<a class="btn sec sm" href="mailto:${esc(o.email)}?subject=${encodeURIComponent("Votre commande " + o.id)}">E-mail</a></div></div>
       <div class="card"><h3>Livraison</h3><p style="margin-top:8px">${esc(o.address.street)}<br>${esc(o.address.zip)} ${esc(o.address.city)}<br>${esc(o.address.country)}</p></div>
     </div>
     <div class="card"><h3>Traitement</h3><div class="form" style="margin-top:12px">
@@ -333,6 +367,18 @@ function openOrder(id) {
       <div class="f"><label>Message visible par la cliente</label><input id="oMsg" placeholder="ex. Votre colis est parti !"></div></div>
       <div class="f"><label>Note interne</label><textarea id="oNote" style="min-height:60px">${esc(o.note || "")}</textarea></div>
       <p class="muted" style="font-size:12px">La cliente voit le statut, le transporteur et le n° de suivi dans son compte et sur la page « Suivre ma commande ».</p></div></div>
+    ${o.payment === "cod" ? `<div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;${o.cod_paid ? "" : "border-color:#fde7b0;background:#fffaf0"}"><div><h3>💶 Paiement à la livraison</h3><p class="sub" style="margin:0">${o.cod_paid ? "Encaissé ✓" : `Montant à encaisser par le livreur : <b style="color:var(--ink)">${om(o, o.total)}</b>`}</p></div>${o.cod_paid ? '<span class="tag live">Encaissé</span>' : `<button class="btn" id="codPaid" data-id="${o.id}">Marquer comme encaissé</button>`}</div>` : ""}
+    <div class="card"><h3>Suivi du colis — ville par ville</h3><p class="sub">Chaque étape apparaît immédiatement chez la cliente (compte + page de suivi)</p>
+      ${(o.tracking_events || []).length ? `<ul class="tl">${[...o.tracking_events].map((e, i) => ({ e, i })).reverse().map(({ e, i }) => `<li style="display:flex;justify-content:space-between;gap:10px"><div><b>📍 ${esc(e.city)}</b> — ${esc(e.text)}<small>${fdate(e.at, true)}</small></div><button class="btn danger sm" data-evdel="${i}" data-id="${o.id}" title="Supprimer">✕</button></li>`).join("")}</ul>` : '<p class="muted" style="margin-bottom:10px">Aucune étape pour l\'instant.</p>'}
+      <div class="form" style="margin-top:12px;padding-top:12px;border-top:1px solid var(--line)">
+        <div class="row3"><div class="f"><label>Ville</label><input id="evCity" list="cityList" placeholder="ex. Lyon, Casablanca"></div>
+          <div class="f"><label>Étape</label><input id="evText" list="stepList" placeholder="ex. En transit"></div>
+          <div class="f"><label>Date et heure</label><input id="evAt" type="datetime-local" value="${new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 16)}"></div></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">${[["Pris en charge", "shipped"], ["En transit — centre de tri", ""], ["Arrivé à l'agence de livraison", ""], ["En cours de livraison", ""], ["Colis livré", "delivered"]].map(([t, st]) => `<button class="btn sec sm" data-evq="${esc(t)}" data-evst="${st}">${esc(t)}</button>`).join("")}
+          <button class="btn sm" id="evAdd" data-id="${o.id}" style="margin-left:auto">+ Ajouter l'étape</button></div>
+        <datalist id="cityList">${[D.settings.shop.origin || "Paris", "Paris", "Lyon", "Marseille", "Lille", "Bordeaux", "Roissy CDG — export", "Milano", "Roma", "Casablanca", "Rabat", "Marrakech", "Tanger", "Fès", "Agadir", "Bruxelles", "Genève", o.address.city].filter((v, i, a) => a.indexOf(v) === i).map(c => `<option value="${esc(c)}">`).join("")}</datalist>
+        <datalist id="stepList">${["Colis pris en charge par le transporteur", "En transit — arrivé au centre de tri", "Contrôle douanier terminé", "Arrivé à l'agence de livraison", "En cours de livraison", "Colis livré", "Livreur : tentative de livraison, client absent"].map(c => `<option value="${esc(c)}">`).join("")}</datalist>
+      </div></div>
     <div class="card"><h3>Articles</h3>${o.items.map(i => `<div class="line-it"><img class="thumb" src="${esc(i.image)}" alt=""><div><b>${esc(i.name)}</b><br><small class="muted">${esc(i.color)} · Taille ${esc(i.size)} · × ${i.qty}</small></div><b>${om(o, i.price * i.qty)}</b></div>`).join("")}
       <div style="margin-top:10px"><div class="sum"><span>Sous-total</span><span>${om(o, o.subtotal)}</span></div>${o.discount ? `<div class="sum"><span>Code ${esc(o.coupon)}</span><span>−${om(o, o.discount)}</span></div>` : ""}
       <div class="sum"><span>Livraison (${esc(carrierName(o.carrier))})</span><span>${om(o, o.shipping)}</span></div>${o.fee ? `<div class="sum"><span>Frais</span><span>${om(o, o.fee)}</span></div>` : ""}${o.tax ? `<div class="sum"><span>${o.tax_included === false ? "TVA" : "Dont TVA"} (${o.tax_rate} % · ${esc(o.address.country)})</span><span>${om(o, o.tax)}</span></div>` : ""}<div class="sum t"><span>Total · ${esc(payName(o.payment))}</span><span>${om(o, o.total)}</span></div>${o.currency && o.currency !== "EUR" ? `<p class="muted" style="text-align:right;font-size:12px">Payé en ${o.currency} · ≈ ${eur(toEur(o, o.total))} (taux ${o.rate})</p>` : ""}</div></div>
@@ -427,6 +473,14 @@ document.addEventListener("click", async e => {
     if (r.error) return toast(r.error, true);
     await reload(); draw(); openOrder(d.id); toast("Commande mise à jour"); return;
   }
+  if (d.evq !== undefined) { $("#evText").value = d.evq; $("#evText").dataset.st = d.evst || ""; if (!$("#evCity").value) $("#evCity").focus(); return; }
+  if (t.id === "evAdd") {
+    const r = await api("track_add", { id: d.id, city: $("#evCity").value.trim(), text: $("#evText").value.trim(), at: $("#evAt").value, status: $("#evText").dataset.st || "" });
+    if (r.error) return toast(r.error, true);
+    await reload(); draw(); openOrder(d.id); toast("Étape ajoutée — visible par la cliente"); return;
+  }
+  if (d.evdel !== undefined) { await api("track_del", { id: d.id, i: +d.evdel }); await reload(); draw(); openOrder(d.id); return toast("Étape supprimée"); }
+  if (t.id === "codPaid") { const r = await api("cod_collect", { id: d.id }); if (r.error) return toast(r.error, true); await reload(); draw(); openOrder(d.id); return toast("Paiement encaissé"); }
   if (t.id === "exportOrders") {
     const rows = [["Commande", "Date", "Client", "E-mail", "Ville", "Pays", "Statut", "Paiement", "Transporteur", "Suivi", "Total"], ...D.orders.map(o => [o.id, o.created, o.name, o.email, o.address.city, o.address.country, D.statuses[o.status][0], payName(o.payment), carrierName(o.carrier), o.tracking, String(o.total).replace(".", ",")])];
     return csv("commandes.csv", rows);
@@ -468,7 +522,7 @@ document.addEventListener("click", async e => {
   if (d.cfg) { t.closest(".mod").classList.toggle("open"); return; }
   if (d.savepay) {
     const P = JSON.parse(JSON.stringify(D.settings.payments));
-    $$(`[data-mod="${d.savepay}"] [data-pk]`).forEach(el => { const [m, k] = el.dataset.pk.split("."); P[m][k] = k === "brands" ? el.value.split(",").map(s => s.trim()).filter(Boolean) : k === "fee" ? +el.value : el.value.trim(); });
+    $$(`[data-mod="${d.savepay}"] [data-pk]`).forEach(el => { const [m, k] = el.dataset.pk.split("."); P[m][k] = (k === "brands" || k === "countries") ? el.value.split(",").map(s => s.trim()).filter(Boolean) : (k === "fee" || k === "max") ? +el.value : el.value.trim(); });
     if (await saveSetting("payments", P)) { await reload(); draw(); toast("Module enregistré"); }
     return;
   }
@@ -507,7 +561,24 @@ document.addEventListener("click", async e => {
   if (t.id === "saveHome") {
     const h = { ...D.settings.home };
     $$("[data-h]").forEach(el => { const k = el.dataset.h; h[k] = ["hero1", "hero2", "slide_ms"].includes(k) ? +el.value : el.value; });
+    h.perks = $$("[data-perk]").map(el => el.value); h.show_cats = $("#hCats").checked; h.show_news = $("#hNews").checked;
     if (await saveSetting("home", h)) { D.settings.home = h; toast("Page d'accueil enregistrée"); }
+    return;
+  }
+  if (t.id === "mAddItem") { readMenu(); D.settings.header.menu.push({ label: "Nouveau lien", type: "url", value: "" }); return draw(); }
+  if (d.midel) { readMenu(); D.settings.header.menu.splice(+d.midel, 1); return draw(); }
+  if (d.miup || d.midown) { readMenu(); const m = D.settings.header.menu, i = +(d.miup || d.midown), j = d.miup ? i - 1 : i + 1; [m[i], m[j]] = [m[j], m[i]]; return draw(); }
+  if (t.id === "saveHeader") {
+    readMenu(); const H = D.settings.header; H.promo_on = $("#hPromoOn").checked; H.search = $("#hSearch").checked;
+    const home = { ...D.settings.home, promo: $("#hPromo").value };
+    if (await saveSetting("header", H) && await saveSetting("home", home)) { D.settings.home = home; toast("En-tête enregistré"); }
+    return;
+  }
+  if (t.id === "saveFooter") {
+    const F = D.settings.footer; F.about = $("#fAbout").value; F.copyright = $("#fCopy").value; F.note = $("#fNote").value;
+    $$("[data-fc]").forEach(el => { const [i, k] = el.dataset.fc.split("."); F.columns[+i][k] = el.value; });
+    $$("[data-soc]").forEach(el => F.social[el.dataset.soc] = el.value.trim());
+    if (await saveSetting("footer", F)) toast("Pied de page enregistré");
     return;
   }
   if (t.id === "upLogo") { uploadKind = "logo"; return $("#fileIn").click(); }
@@ -531,6 +602,7 @@ document.addEventListener("change", async e => {
     if (await saveSetting("payments", P)) { D.settings.payments[d.payon].on = el.checked; toast(`${P[d.payon].name} ${el.checked ? "activé" : "désactivé"}`); }
     return;
   }
+  if (d.mi && d.mi.endsWith(".type")) { readMenu(); const m = D.settings.header.menu[+d.mi.split(".")[0]]; m.value = m.type === "cat" ? (D.categories[0] || {}).id || "" : ""; return draw(); }
   if (el.id === "logoTint") { if (await saveSetting("logo_tint", el.checked)) { D.settings.logo_tint = el.checked; toast("Enregistré"); } return; }
 });
 document.addEventListener("keydown", async e => {
@@ -553,6 +625,19 @@ $("#drawer").addEventListener("click", e => { if (e.target.id === "drawer") clos
 $("#scrim").addEventListener("click", () => { $("#side").classList.remove("show"); $("#scrim").classList.remove("show"); });
 window.addEventListener("hashchange", () => go(location.hash));
 
+function waLink(phone, text) {
+  let n = String(phone || "").replace(/\D/g, "");
+  if (n.startsWith("00")) n = n.slice(2);
+  if (n.length === 10 && n[0] === "0") n = (/^0[67]/.test(n) && /maroc/i.test(window._waCountry || "") ? "212" : "33") + n.slice(1);
+  return "https://wa.me/" + n + (text ? "?text=" + encodeURIComponent(text) : "");
+}
+function waMsg(o) {
+  window._waCountry = o.address.country;
+  const link = `${D.base}/suivi.php?o=${encodeURIComponent(o.id)}&e=${encodeURIComponent(o.email)}`;
+  const first = o.name.split(" ")[0];
+  return `Bonjour ${first}, ici ${D.settings.shop.name} 👋 Votre commande ${o.id} : ${(D.statuses[o.status] || [o.status])[0]}.` + (o.tracking ? ` N° de suivi ${o.tracking}.` : "") + (o.payment === "cod" && !o.cod_paid ? ` Montant à régler au livreur : ${om(o, o.total)}.` : "") + ` Suivez votre colis ici : ${link}`;
+}
+function readMenu() { $$("[data-mi]").forEach(el => { const [i, k] = el.dataset.mi.split("."); const m = D.settings.header.menu[+i]; if (m) m[k] = el.value; }); }
 function readCur() { $$("[data-cur]").forEach(el => { const [i, k] = el.dataset.cur.split("."); const c = D.settings.currencies[+i]; if (!c) return; c[k] = k === "on" ? el.checked : k === "rate" ? +el.value : k === "code" ? el.value.trim().toUpperCase() : el.value; }); }
 function readTax() {
   const T = D.settings.tax;

@@ -16,7 +16,7 @@ function render() {
       (p.name + " " + p.brand + " " + p.cat).toLowerCase().includes(query))
     .sort((a, b) => sortBy === "asc" ? a.price - b.price : sortBy === "desc" ? b.price - a.price
       : sortBy === "new" ? (b.isNew - a.isNew) || (b.pop - a.pop) : b.pop - a.pop);
-  $("#listTitle").textContent = filter === "fav" ? "Mes favoris" : filter === "new" ? "Nouveautés" : "Sélection";
+  $("#listTitle").textContent = filter === "fav" ? "Mes favoris" : filter === "new" ? "Nouveautés" : filter === "promo" ? "Soldes" : (CATS.find(c => c.id === filter) || {}).name || S.settings.home.list_title || "Sélection";
   $("#resCount").textContent = `${list.length} article${list.length > 1 ? "s" : ""}`;
   $$(".chip").forEach(c => c.classList.toggle("on", c.dataset.chip === filter));
   $$(".cat").forEach(c => c.classList.toggle("on", c.dataset.cat === filter));
@@ -173,7 +173,7 @@ document.addEventListener("keydown", e => {
 });
 $("#sort").addEventListener("change", e => { sortBy = e.target.value; render(); });
 $("#q").addEventListener("input", e => { query = e.target.value.trim().toLowerCase(); render(); });
-$("#newsForm").addEventListener("submit", async e => {
+$("#newsForm")?.addEventListener("submit", async e => {
   e.preventDefault();
   const r = await api("newsletter", { email: e.target.email.value });
   if (r.error) return toast(r.error);
@@ -182,6 +182,8 @@ $("#newsForm").addEventListener("submit", async e => {
 
 renderCats();
 if (location.hash === "#favoris") filter = "fav";
+const fq = new URLSearchParams(location.search).get("f");
+if (fq) filter = fq;
 const qp = new URLSearchParams(location.search).get("p");
 render();
 if (qp) openProduct(+qp);

@@ -20,7 +20,7 @@ $c = current_customer();
           <div class="f"><label for="first">Prénom</label><input id="first" autocomplete="given-name" required></div>
           <div class="f"><label for="last">Nom</label><input id="last" autocomplete="family-name" required></div>
           <div class="f"><label for="email">E-mail</label><input id="email" type="email" autocomplete="email" required></div>
-          <div class="f"><label for="phone">Téléphone</label><input id="phone" type="tel" autocomplete="tel"></div>
+          <div class="f"><label for="phone">Téléphone (pour le livreur)</label><input id="phone" type="tel" autocomplete="tel" required placeholder="+33 6 … / +212 6 …"></div>
           <div class="f w2"><label for="street">Adresse</label><input id="street" autocomplete="street-address" required></div>
           <div class="f"><label for="zip">Code postal</label><input id="zip" autocomplete="postal-code" required></div>
           <div class="f"><label for="city">Ville</label><input id="city" autocomplete="address-level2" required></div>

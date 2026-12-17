@@ -133,6 +133,6 @@ document.addEventListener("click", e => {
 });
 $("#overlay").addEventListener("click", closeAll);
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !($("#lightbox") && $("#lightbox").classList.contains("show"))) closeAll(); });
-const curSel = document.getElementById("curSel");
-if (curSel) { curSel.value = CUR.code; curSel.addEventListener("change", () => { setCurrency(curSel.value); location.reload(); }); }
+["curSel", "curSelM"].forEach(id => { const el = document.getElementById(id); if (el) { el.value = CUR.code; el.addEventListener("change", () => { setCurrency(el.value); location.reload(); }); } });
+document.getElementById("logoutBtn")?.addEventListener("click", async () => { await api("logout", {}); location.href = "./"; });
 updateCart(); watchImages();

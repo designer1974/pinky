@@ -25,11 +25,32 @@ function default_settings(): array {
         'shop' => [
             'name' => 'Pinky store', 'tagline' => 'Lingerie · Nails · Lashes · Makeup',
             'email' => 'contact@pinky-store.fr', 'phone' => '+33 1 23 45 67 89',
-            'address' => '12 rue des Fleurs, 75011 Paris', 'currency' => 'EUR',
+            'address' => '12 rue des Fleurs, 75011 Paris', 'currency' => 'EUR', 'whatsapp' => '+33 6 12 34 56 78', 'origin' => 'Paris',
         ],
         'template' => 'pinky',
         'logo' => 'assets/img/logo.png',
         'logo_tint' => true,
+        'header' => [
+            'promo_on' => true,
+            'search' => true,
+            'menu' => [
+                ['label' => 'Boutique', 'type' => 'home', 'value' => ''],
+                ['label' => 'Nouveautés', 'type' => 'new', 'value' => ''],
+                ['label' => 'Soldes', 'type' => 'promo', 'value' => ''],
+                ['label' => 'Suivre ma commande', 'type' => 'track', 'value' => ''],
+            ],
+        ],
+        'footer' => [
+            'about' => 'Lingerie, mode, ongles, cils et maquillage : tout pour vous sentir belle, livré en France, en Europe et au Maroc.',
+            'columns' => [
+                ['title' => 'Aide', 'links' => "Suivre ma commande | suivi.php\nMon compte | compte.php\nRetours sous 100 jours | #\nGuide des tailles | #"],
+                ['title' => 'Paiement sécurisé', 'links' => "Cartes Visa, Mastercard, Amex\nPayPal\nApple Pay · Google Pay\nPaiement à la livraison"],
+                ['title' => 'Légal', 'links' => "CGV | #\nMentions légales | #\nConfidentialité | #\nEspace administrateur | login.php?role=admin"],
+            ],
+            'copyright' => '© {annee} Pinky store. Tous droits réservés.',
+            'note' => 'Boutique de démonstration · photos Unsplash',
+            'social' => ['instagram' => 'https://instagram.com/', 'facebook' => 'https://facebook.com/', 'tiktok' => 'https://tiktok.com/', 'whatsapp' => ''],
+        ],
         'home' => [
             'promo' => 'Livraison & retours gratuits dès 59 € · Retour sous 100 jours',
             'eyebrow' => 'Collection Hiver 2026',
@@ -39,6 +60,8 @@ function default_settings(): array {
             'hero1' => 1, 'hero2' => 4,
             'slide_ms' => 2000,
             'news_title' => '−10 % sur votre première commande',
+            'perks' => ['Livraison 24–48h', 'Retours gratuits', 'Paiement sécurisé'],
+            'show_cats' => true, 'show_news' => true, 'list_title' => 'Sélection',
         ],
         'shipping' => [
             'free_from' => 59,
@@ -46,6 +69,8 @@ function default_settings(): array {
                 ['id' => 'colissimo', 'name' => 'Colissimo', 'delay' => '2–4 jours ouvrés', 'price' => 4.95, 'on' => true, 'track' => 'https://www.laposte.fr/outils/suivre-vos-envois?code={code}'],
                 ['id' => 'chronopost', 'name' => 'Chronopost Express', 'delay' => '24 h', 'price' => 9.90, 'on' => true, 'track' => 'https://www.chronopost.fr/tracking-no-cms/suivi-page?listeNumerosLT={code}'],
                 ['id' => 'dhl', 'name' => 'DHL International', 'delay' => '3–6 jours', 'price' => 14.90, 'on' => true, 'track' => 'https://www.dhl.com/fr-fr/home/suivi.html?tracking-id={code}'],
+                ['id' => 'amana', 'name' => 'Amana (Maroc)', 'delay' => '24–72 h', 'price' => 3.50, 'on' => true, 'track' => ''],
+                ['id' => 'aramex', 'name' => 'Aramex', 'delay' => '2–5 jours', 'price' => 7.90, 'on' => true, 'track' => 'https://www.aramex.com/track/results?ShipmentNumber={code}'],
                 ['id' => 'pickup', 'name' => 'Retrait en boutique', 'delay' => 'Sous 24 h', 'price' => 0, 'on' => false, 'track' => ''],
             ],
         ],
@@ -54,7 +79,7 @@ function default_settings(): array {
             'paypal'  => ['on' => true,  'name' => 'PayPal', 'provider' => 'PayPal', 'mode' => 'sandbox', 'client_id' => '', 'secret' => ''],
             'wallets' => ['on' => true,  'name' => 'Apple Pay / Google Pay', 'provider' => 'Stripe'],
             'transfer'=> ['on' => false, 'name' => 'Virement bancaire', 'iban' => 'FR76 3000 6000 0112 3456 7890 189', 'bic' => 'AGRIFRPP', 'holder' => 'Pinky store SAS'],
-            'cod'     => ['on' => false, 'name' => 'Paiement à la livraison', 'fee' => 3.00],
+            'cod'     => ['on' => true, 'name' => 'Paiement à la livraison', 'fee' => 2.00, 'max' => 500, 'countries' => ['France', 'Italie', 'Maroc', 'Belgique']],
         ],
         'currencies' => [
             ['code' => 'EUR', 'name' => 'Euro', 'symbol' => '€', 'rate' => 1, 'on' => true],
@@ -196,6 +221,9 @@ function seed_demo(): void {
         [7, 2, 'shipped', 'card', 'dhl', [[6, '38', 0, 1], [14, 'Unique', 0, 1]]],
         [8, 5, 'delivered', 'paypal', 'dhl', [[2, 'M', 0, 1]]],
         [7, 12, 'delivered', 'card', 'dhl', [[9, 'S', 2, 1]]],
+        [7, 1, 'shipped', 'cod', 'amana', [[11, '27', 0, 1], [8, '38', 1, 1]]],
+        [2, 4, 'delivered', 'cod', 'colissimo', [[12, '28', 0, 1]]],
+        [8, 0, 'preparing', 'cod', 'dhl', [[7, '40', 0, 1]]],
     ];
     $orders = []; $n = 10230;
     $byId = []; foreach ($prods as $p) $byId[$p['id']] = $p;
@@ -211,8 +239,10 @@ function seed_demo(): void {
         $ship = $sub >= 59 ? 0 : 4.95;
         if ($carrier === 'chronopost') $ship = 9.90;
         if ($carrier === 'dhl') $ship = 14.90;
+        if ($carrier === 'amana') $ship = 3.50;
+        if ($pay === 'cod') $ship += 2.00;
         $t0 = strtotime("-$days days") - rand(0, 30000);
-        $hist = [['status' => 'pending', 'at' => date('c', $t0), 'note' => 'Commande passée sur le site']];
+        $hist = [['status' => 'pending', 'at' => date('c', $t0), 'note' => $pay === 'cod' ? 'Commande passée — paiement à la livraison' : 'Commande passée sur le site']];
         $flow = ['paid' => 1, 'preparing' => 2, 'shipped' => 3, 'delivered' => 4];
         $tracking = '';
         if ($status === 'cancelled') $hist[] = ['status' => 'cancelled', 'at' => date('c', $t0 + 86400), 'note' => 'Annulée à la demande de la cliente'];
@@ -220,21 +250,22 @@ function seed_demo(): void {
             $hist[] = ['status' => 'paid', 'at' => date('c', $t0 + 600), 'note' => 'Paiement accepté'];
             $hist[] = ['status' => 'refunded', 'at' => date('c', $t0 + 86400 * 5), 'note' => 'Retour reçu, remboursement effectué'];
         } elseif ($status !== 'pending') {
-            $steps = ['paid' => 'Paiement accepté', 'preparing' => 'Votre colis est en préparation', 'shipped' => 'Colis remis au transporteur', 'delivered' => 'Colis livré'];
+            $steps = ['paid' => $pay === 'cod' ? 'Commande confirmée par téléphone' : 'Paiement accepté', 'preparing' => 'Votre colis est en préparation', 'shipped' => 'Colis remis au transporteur', 'delivered' => 'Colis livré'];
             $k = 0;
             foreach ($steps as $st => $note) {
                 $k++;
                 if ($k > $flow[$status]) break;
                 $hist[] = ['status' => $st, 'at' => date('c', min(time() - 600, $t0 + $k * 36000 + ($k > 2 ? 86400 * ($k - 2) : 0))), 'note' => $note];
             }
-            if ($flow[$status] >= 3) $tracking = strtoupper(($carrier === 'dhl' ? 'JD' : ($carrier === 'chronopost' ? 'XY' : '6A'))) . rand(100000000, 999999999) . 'FR';
+            if ($flow[$status] >= 3) $tracking = ($carrier === 'amana' ? 'AM' . rand(100000000, 999999999) . 'MA' : strtoupper(($carrier === 'dhl' ? 'JD' : ($carrier === 'chronopost' ? 'XY' : '6A'))) . rand(100000000, 999999999) . 'FR');
         }
         $cur = currency($c['address']['country'] === 'Maroc' ? 'MAD' : 'EUR'); $r = (float)$cur['rate'];
         foreach ($lines as &$ln) $ln['price'] = round($ln['price'] * $r, 2);
         unset($ln);
         $sub = round($sub * $r, 2); $ship = round($ship * $r, 2);
         $tx = tax_for($c['address']['country']);
-        $orders[] = ['currency' => $cur['code'], 'rate' => $r, 'tax_rate' => $tx['rate'], 'tax' => round(($sub + $ship) - ($sub + $ship) / (1 + $tx['rate'] / 100), 2),
+        $events = tracking_demo($status, $carrier, $c['address']['city'], $c['address']['country'], $hist);
+        $orders[] = ['tracking_events' => $events, 'cod_paid' => $pay === 'cod' && $status === 'delivered', 'currency' => $cur['code'], 'rate' => $r, 'tax_rate' => $tx['rate'], 'tax' => round(($sub + $ship) - ($sub + $ship) / (1 + $tx['rate'] / 100), 2),
             'id' => 'PK-' . $n, 'customer' => $c['id'], 'email' => $c['email'], 'name' => $c['first'] . ' ' . $c['last'],
             'phone' => $c['phone'], 'address' => $c['address'], 'items' => $lines, 'subtotal' => round($sub, 2), 'discount' => 0, 'coupon' => '',
             'shipping' => $ship, 'carrier' => $carrier, 'total' => round($sub + $ship, 2), 'payment' => $pay, 'status' => $status,
@@ -280,7 +311,7 @@ function public_payments(): array {
               : ($id === 'paypal' ? ($m['client_id'] ?? '') !== '' && ($m['secret'] ?? '') !== '' : true);
         $row = ['id' => $id, 'name' => $m['name'], 'demo' => !$live];
         if ($id === 'card') $row['brands'] = $m['brands'];
-        if ($id === 'cod') $row['fee'] = (float)$m['fee'];
+        if ($id === 'cod') { $row['fee'] = (float)$m['fee']; $row['max'] = (float)($m['max'] ?? 0); $row['countries'] = array_values($m['countries'] ?? []); }
         $out[] = $row;
     }
     return $out;
@@ -367,6 +398,46 @@ function order_public(array $o): array {
         'payment' => settings()['payments'][$o['payment']]['name'] ?? $o['payment'],
         'address' => $o['address'], 'name' => $o['name'],
         'history' => array_map(fn($h) => ['status' => $h['status'], 'label' => status_label($h['status']), 'at' => $h['at'], 'note' => $h['note']], $o['history']),
+        'events' => $o['tracking_events'] ?? [], 'cod' => $o['payment'] === 'cod', 'cod_paid' => !empty($o['cod_paid']),
+        'shop_phone' => settings()['shop']['phone'], 'shop_wa' => wa_link(settings()['shop']['whatsapp'] ?? settings()['shop']['phone'], 'Bonjour, une question sur ma commande ' . $o['id']),
         'transfer' => $o['payment'] === 'transfer' && $o['status'] === 'pending' ? ['iban' => settings()['payments']['transfer']['iban'], 'bic' => settings()['payments']['transfer']['bic'], 'holder' => settings()['payments']['transfer']['holder']] : null,
     ];
+}
+
+/* ---------- Suivi du colis étape par étape (ville par ville) ---------- */
+function route_for(string $city, string $country): array {
+    $hubs = [
+        'France' => ['Paris', 'Plateforme Colissimo Gonesse', 'Lyon'],
+        'Italie' => ['Paris', 'Lyon', 'Milano Hub', 'Milano'],
+        'Maroc' => ['Paris', 'Roissy CDG — export', 'Casablanca — dédouanement', 'Casablanca'],
+        'Belgique' => ['Paris', 'Lille', 'Bruxelles'],
+        'Suisse' => ['Paris', 'Lyon', 'Genève — douane', 'Genève'],
+    ];
+    $r = $hubs[$country] ?? ['Paris', 'Roissy CDG — export'];
+    if (end($r) !== $city) $r[] = $city;
+    return array_values(array_unique($r));
+}
+
+function tracking_demo(string $status, string $carrier, string $city, string $country, array $hist): array {
+    if (!in_array($status, ['shipped', 'delivered'], true)) return [];
+    $route = route_for($city, $country);
+    $t0 = 0; foreach ($hist as $h) if ($h['status'] === 'shipped') $t0 = strtotime($h['at']);
+    if (!$t0) $t0 = time() - 86400 * 2;
+    $ev = [['at' => date('c', $t0), 'city' => $route[0], 'text' => 'Colis pris en charge par le transporteur']];
+    $last = count($route) - 1;
+    for ($i = 1; $i < $last; $i++) $ev[] = ['at' => date('c', min(time() - 3600, $t0 + $i * 30000)), 'city' => $route[$i], 'text' => str_contains($route[$i], 'douan') ? 'Contrôle douanier terminé' : 'En transit — arrivé au centre de tri'];
+    if ($status === 'shipped') {
+        $ev[] = ['at' => date('c', min(time() - 1800, $t0 + $last * 30000)), 'city' => $route[$last], 'text' => 'Arrivé à l\'agence de livraison'];
+    } else {
+        $ev[] = ['at' => date('c', $t0 + $last * 30000), 'city' => $route[$last], 'text' => 'En cours de livraison'];
+        $ev[] = ['at' => date('c', $t0 + $last * 30000 + 14400), 'city' => $route[$last], 'text' => 'Colis livré'];
+    }
+    return $ev;
+}
+
+function wa_link(string $phone, string $text = ''): string {
+    $n = preg_replace('/\D/', '', $phone);
+    if (str_starts_with($n, '00')) $n = substr($n, 2);
+    if (strlen($n) === 10 && $n[0] === '0') $n = '33' . substr($n, 1); // numéro français sans indicatif
+    return 'https://wa.me/' . $n . ($text !== '' ? '?text=' . rawurlencode($text) : '');
 }

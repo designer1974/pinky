@@ -26,10 +26,14 @@ function orderHTML(o) {
       <div><small>Paiement</small><b>${esc(o.payment)}</b></div>
     </div>
   </div>
+  ${o.cod ? `<div class="alert show ${o.cod_paid ? "ok" : ""}" style="${o.cod_paid ? "" : "background:#fff8e6;color:#7a5300"}">${o.cod_paid ? "✓ Paiement à la livraison encaissé." : `💶 <b>Paiement à la livraison</b> : ${om(o.total)} à régler au livreur (espèces ou carte).`}</div>` : ""}
+  ${o.events && o.events.length ? routeHTML(o) : ""}
   <div class="panel">
-    <h2>Suivi détaillé</h2>
+    <h2>${o.events && o.events.length ? "Historique de la commande" : "Suivi détaillé"}</h2>
     <ul class="timeline">${[...o.history].reverse().map((h, i) => `<li class="done ${i === 0 ? "cur" : ""}"><b>${esc(h.label)}</b><small>${fdate(h.at, true)} — ${esc(h.note)}</small></li>`).join("")}</ul>
   </div>
+  <div class="panel contact"><div><b>Une question sur votre livraison ?</b><br><span class="muted" style="font-size:13px">Notre équipe vous répond rapidement.</span></div>
+    <div class="cbtn"><a class="btn" href="${esc(o.shop_wa)}" target="_blank" rel="noopener" style="background:#25d366">WhatsApp</a><a class="btn ghost" href="tel:${esc((o.shop_phone || "").replace(/\s/g, ""))}">Appeler</a></div></div>
   <div class="panel">
     <h2>Articles</h2>
     ${o.items.map(i => `<div class="mini"><div class="ph loaded"><img src="${esc(i.image)}" alt=""><em>${i.qty}</em></div><div><b>${esc(i.name)}</b><br><span class="muted">${esc(i.color)} · ${esc(i.size)}</span></div><b>${om(i.price * i.qty)}</b></div>`).join("")}
@@ -42,5 +46,19 @@ function orderHTML(o) {
       <div class="sum total"><span>Total</span><span>${om(o.total)}</span></div>
     </div>
     <div class="muted" style="font-size:13px"><b style="color:var(--ink)">Livraison :</b> ${esc(o.name)}, ${esc(o.address.street)}, ${esc(o.address.zip)} ${esc(o.address.city)}, ${esc(o.address.country)}</div>
+  </div>`;
+}
+
+/* Trajet du colis ville par ville */
+function routeHTML(o) {
+  const ev = [...o.events].sort((a, b) => a.at.localeCompare(b.at));
+  const cities = []; ev.forEach(e => { if (cities[cities.length - 1] !== e.city) cities.push(e.city); });
+  const done = o.status === "delivered";
+  const pin = `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>`;
+  return `<div class="panel">
+    <h2>Où est mon colis ?</h2>
+    <div class="route">${cities.map((c, i) => `<div class="stop ${i === cities.length - 1 ? "now" : ""}"><span class="dot">${i === cities.length - 1 ? pin : ""}</span><small>${esc(c)}</small></div>`).join('<i class="seg"></i>')}
+      ${done ? "" : `<i class="seg todo"></i><div class="stop todo"><span class="dot"></span><small>${esc(o.address.city)}</small></div>`}</div>
+    <ul class="timeline" style="margin-top:18px">${[...ev].reverse().map((e, i) => `<li class="done ${i === 0 ? "cur" : ""}"><b>${esc(e.city)}</b> <span style="font-size:14px">— ${esc(e.text)}</span><small>${fdate(e.at, true)}</small></li>`).join("")}</ul>
   </div>`;
 }
