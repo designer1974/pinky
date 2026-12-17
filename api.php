@@ -369,6 +369,10 @@ case 'settings_save':
         foreach ($v as $id => &$m) if (isset($old[$id])) { $on = !empty($m['on']); $m = $old[$id]; $m['on'] = $on; }
         unset($m);
     }
+    if ($section === 'payments') {
+        if (!is_array($v) || !$v || array_is_list($v)) json_out(['error' => 'Réglages de paiement invalides.'], 422);
+        if (!array_filter($v, fn($m) => !empty($m['on']))) json_out(['error' => 'Gardez au moins un moyen de paiement actif.'], 422);
+    }
     if ($section === 'currencies') {
         $v = array_values(array_map(fn($c) => ['code' => strtoupper(substr(preg_replace('/[^A-Za-z]/', '', (string)($c['code'] ?? '')), 0, 3)), 'name' => str($c['name'] ?? '', 40), 'symbol' => str($c['symbol'] ?? '', 6), 'rate' => max(0.0001, round((float)($c['rate'] ?? 1), 4)), 'on' => !empty($c['on'])], (array)$v));
         $v = array_values(array_filter($v, fn($c) => strlen($c['code']) === 3));

@@ -124,6 +124,7 @@ function default_settings(): array {
 
 function merge_settings(array $d, array $s): array {
     foreach ($s as $k => $v) {
+        if ($v === [] && isset($d[$k]) && is_array($d[$k]) && $d[$k] && !array_is_list($d[$k])) continue; // une section vide ne doit jamais effacer les réglages par défaut
         if (is_array($v) && isset($d[$k]) && is_array($d[$k]) && !array_is_list($v) && !array_is_list($d[$k])) $d[$k] = merge_settings($d[$k], $v);
         else $d[$k] = $v; // les listes (devises, taxes, transporteurs, codes) sont remplacées en entier
     }
@@ -310,7 +311,7 @@ function ensure_seed(bool $force = false): void {
     db_write('categories', default_categories());
     if ($force) {
         $keep = db_read('settings');
-        db_write('settings', ['payments' => $keep['payments'] ?? []]); // garde les clés de paiement
+        db_write('settings', !empty($keep['payments']) ? ['payments' => $keep['payments']] : []); // garde les clés de paiement
     }
     seed_demo();
 }
