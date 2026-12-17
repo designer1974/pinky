@@ -438,9 +438,10 @@ footer .logo{color:#fff;margin-bottom:10px;display:block}
 .thanks .ic svg{width:38px}
 
 @media (max-width:960px){
-  .co{grid-template-columns:1fr}
+  .co{grid-template-columns:minmax(0,1fr)}
   .co aside{position:static;order:-1}
-  .acc{grid-template-columns:1fr}
+  .acc{grid-template-columns:minmax(0,1fr)}
+  .acc > *{min-width:0}
   .acc nav{position:static;display:flex;overflow-x:auto;gap:6px;scrollbar-width:none}
   .acc nav .hello{display:none}
   .acc nav button{white-space:nowrap;flex:none;border:1px solid var(--line)}
