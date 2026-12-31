@@ -1,0 +1,5401 @@
+[
+ {
+  "slug": "glutathion",
+  "category": "detox",
+  "brand": "NOW Foods",
+  "name": [
+   "Glutathion 500 mg",
+   "غلوتاثيون 500 ملغ"
+  ],
+  "desc": [
+   "Forme réduite, avec chardon-marie et acide alpha-lipoïque",
+   "الشكل المختزل، مع شوك الحليب وحمض ألفا ليبويك"
+  ],
+  "unit": "caps",
+  "serving": 1,
+  "photos": [
+   "/img/glu-cut.webp",
+   "/img/glu-facts.webp",
+   "/img/glu-size.webp"
+  ],
+  "available": true,
+  "is_new": false,
+  "data": {
+   "c": [
+    [
+     "Glutathion (forme réduite)",
+     "غلوتاثيون (مختزل)",
+     "500 mg"
+    ],
+    [
+     "Extrait de chardon-marie",
+     "مستخلص شوك الحليب",
+     "100 mg"
+    ],
+    [
+     "dont silymarine",
+     "منها سيليمارين",
+     "80 mg"
+    ],
+    [
+     "Acide alpha-lipoïque",
+     "حمض ألفا ليبويك",
+     "50 mg"
+    ]
+   ],
+   "w": [
+    "Déconseillé en cas d’allergie au chardon-marie. Demandez un avis médical si vous prenez un traitement, notamment pour le diabète.",
+    "لا يُنصح به في حالة الحساسية من شوك الحليب. استشر طبيبك إذا كنت تتناول أدوية، خاصة أدوية السكري."
+   ],
+   "use": [
+    "1 capsule par jour, de préférence à jeun.",
+    "كبسولة واحدة يومياً، ويُفضّل على معدة فارغة."
+   ],
+   "per": [
+    "Pour 1 capsule",
+    "لكل كبسولة"
+   ],
+   "x": [
+    "Le glutathion est une petite molécule formée de trois acides aminés : cystéine, acide glutamique et glycine. L’organisme en fabrique naturellement. Ici, il est proposé sous sa forme réduite.",
+    "الغلوتاثيون جزيء صغير يتكون من ثلاثة أحماض أمينية: السيستئين وحمض الغلوتاميك والغليسين. ينتجه الجسم طبيعياً، وهو هنا في شكله المختزل."
+   ],
+   "k": 0,
+   "photo": 30
+  },
+  "formats": [
+   {
+    "size": 30,
+    "price": 321,
+    "barcode": "733739001757",
+    "photo": null
+   },
+   {
+    "size": 60,
+    "price": 589,
+    "barcode": "733739001047",
+    "photo": null
+   },
+   {
+    "size": 120,
+    "price": 1044,
+    "barcode": "733739001764",
+    "photo": null
+   }
+  ]
+ },
+ {
+  "slug": "magnesium",
+  "category": "mineraux",
+  "brand": "NOW Foods",
+  "name": [
+   "Magnésium glycinate",
+   "مغنيسيوم غليسينات"
+  ],
+  "desc": [
+   "200 mg de magnésium élément pour 2 comprimés",
+   "200 ملغ من المغنيسيوم العنصري في قرصين"
+  ],
+  "unit": "tabs",
+  "serving": 2,
+  "photos": [
+   "/img/mag90-cut.webp",
+   "/img/mag90-facts.webp",
+   "/img/mag-size.webp"
+  ],
+  "available": true,
+  "is_new": false,
+  "data": {
+   "c": [
+    [
+     "Magnésium (bisglycinate)",
+     "مغنيسيوم (بيسغليسينات)",
+     "200 mg"
+    ],
+    [
+     "Apport de référence (US)",
+     "من القيمة اليومية (US)",
+     "48 %"
+    ]
+   ],
+   "w": [
+    "Peut avoir un effet laxatif. Demandez un avis médical en cas d’insuffisance rénale ou de traitement en cours.",
+    "قد يكون له تأثير مليّن. استشر طبيبك في حالة القصور الكلوي أو تناول أدوية."
+   ],
+   "use": [
+    "2 comprimés, 1 à 2 fois par jour, avec un repas.",
+    "قرصان، مرة إلى مرتين يومياً، مع الطعام."
+   ],
+   "per": [
+    "Pour 2 comprimés",
+    "لكل قرصين"
+   ],
+   "x": [
+    "Le magnésium est un minéral essentiel. Il participe à des centaines de réactions de l’organisme, dont la production d’énergie, la contraction musculaire et la transmission nerveuse.",
+    "المغنيسيوم معدن أساسي يشارك في مئات التفاعلات في الجسم، منها إنتاج الطاقة وانقباض العضلات ونقل الإشارات العصبية."
+   ],
+   "k": 0,
+   "photo": null
+  },
+  "formats": [
+   {
+    "size": 90,
+    "price": 241,
+    "barcode": "733739012869",
+    "photo": null
+   },
+   {
+    "size": 180,
+    "price": 428,
+    "barcode": "733739012890",
+    "photo": "/img/mag180-cut.webp"
+   }
+  ]
+ },
+ {
+  "slug": "b12",
+  "category": "vitamines",
+  "brand": "Life Extension",
+  "name": [
+   "Vitamine B12 500 mcg",
+   "فيتامين B12 ‏500 مكغ"
+  ],
+  "desc": [
+   "Méthylcobalamine, pastilles goût fraise",
+   "ميثيل كوبالامين، أقراص استحلاب بنكهة الفراولة"
+  ],
+  "unit": "loz",
+  "serving": 1,
+  "photos": [
+   "/img/b12-cut.webp",
+   "/img/b12-facts.webp"
+  ],
+  "available": true,
+  "is_new": false,
+  "data": {
+   "c": [
+    [
+     "Vitamine B12 (méthylcobalamine)",
+     "فيتامين B12 (ميثيل كوبالامين)",
+     "500 mcg"
+    ],
+    [
+     "Apport de référence (US)",
+     "من القيمة اليومية (US)",
+     "20 833 %"
+    ]
+   ],
+   "w": [
+    "Contient du mannitol et du sorbitol. Demandez un avis médical si vous suivez un traitement.",
+    "يحتوي على المانيتول والسوربيتول. استشر طبيبك إذا كنت تتناول أدوية."
+   ],
+   "use": [
+    "1 pastille par portion, à laisser fondre dans la bouche. Suivez l’étiquette du flacon.",
+    "قرص واحد لكل حصة، يُترك ليذوب في الفم. اتبع تعليمات العبوة."
+   ],
+   "per": [
+    "Pour 1 pastille",
+    "لكل قرص"
+   ],
+   "x": [
+    "La vitamine B12 est nécessaire à la formation des globules rouges et au fonctionnement du système nerveux. On la trouve surtout dans les aliments d’origine animale.",
+    "فيتامين B12 ضروري لتكوين خلايا الدم الحمراء ولعمل الجهاز العصبي، ويوجد أساساً في الأغذية ذات المصدر الحيواني."
+   ],
+   "k": 0,
+   "photo": null
+  },
+  "formats": [
+   {
+    "size": 100,
+    "price": 90,
+    "barcode": "737870361107",
+    "photo": null
+   }
+  ]
+ },
+ {
+  "slug": "lactobif",
+  "category": "probiotiques",
+  "brand": "California Gold Nutrition",
+  "name": [
+   "LactoBif 5 probiotiques",
+   "لاكتوبيف 5 بروبيوتيك"
+  ],
+  "desc": [
+   "5 milliards d’UFC et 8 souches par capsule",
+   "5 مليارات وحدة و8 سلالات في كل كبسولة"
+  ],
+  "unit": "caps",
+  "serving": 1,
+  "photos": [
+   "/img/lac-cut.webp",
+   "/img/lac-facts.webp",
+   "/img/lac-size.webp"
+  ],
+  "available": true,
+  "is_new": false,
+  "data": {
+   "c": [
+    [
+     "Mélange de probiotiques",
+     "مزيج البروبيوتيك",
+     "36 mg"
+    ],
+    [
+     "Cultures totales (UFC)",
+     "إجمالي المزارع (CFU)",
+     "5 Mrd"
+    ],
+    [
+     "Lactobacilles",
+     "عصيات لبنية",
+     "5"
+    ],
+    [
+     "Bifidobactéries",
+     "بيفيدوباكتيريا",
+     "3"
+    ]
+   ],
+   "w": [
+    "Demandez un avis médical en cas d’immunité affaiblie ou de maladie grave.",
+    "استشر طبيبك في حالة ضعف المناعة أو مرض خطير."
+   ],
+   "use": [
+    "1 capsule par jour, avec ou sans repas. Conserver à 25 °C ou moins ; réfrigération recommandée.",
+    "كبسولة واحدة يومياً، مع الطعام أو بدونه. تُحفظ في 25 درجة أو أقل؛ يُنصح بالتبريد."
+   ],
+   "per": [
+    "Pour 1 capsule",
+    "لكل كبسولة"
+   ],
+   "x": [
+    "Les probiotiques sont des micro-organismes vivants. Leur quantité est exprimée en unités formant colonie (UFC). Les effets dépendent des souches et varient d’une personne à l’autre.",
+    "البروبيوتيك كائنات دقيقة حية تُقاس كميتها بوحدات تكوين المستعمرات (CFU). تختلف التأثيرات حسب السلالات ومن شخص لآخر."
+   ],
+   "k": 0,
+   "photo": 60
+  },
+  "formats": [
+   {
+    "size": 60,
+    "price": 144,
+    "barcode": "898220009633",
+    "photo": null
+   },
+   {
+    "size": 120,
+    "price": 251,
+    "barcode": "898220025220",
+    "photo": null
+   }
+  ]
+ },
+ {
+  "slug": "glutathion-250",
+  "category": "detox",
+  "brand": "NOW Foods",
+  "name": [
+   "Glutathion 250 mg",
+   "غلوتاثيون 250 ملغ"
+  ],
+  "desc": [
+   "250 mg de glutathion réduit par capsule",
+   "250 ملغ من الغلوتاثيون المختزل في كل كبسولة"
+  ],
+  "unit": "caps",
+  "serving": 1,
+  "photos": [],
+  "available": false,
+  "is_new": false,
+  "data": {
+   "c": [
+    [
+     "Glutathion réduit",
+     "الغلوتاثيون المختزل",
+     "250 mg"
+    ]
+   ],
+   "w": [
+    "Demandez un avis médical si vous suivez un traitement.",
+    "استشر طبيبك إذا كنت تتناول أدوية."
+   ],
+   "use": null,
+   "per": null,
+   "x": [
+    "Le glutathion est une petite molécule formée de trois acides aminés : cystéine, acide glutamique et glycine. L’organisme en fabrique naturellement. Ici, il est proposé sous sa forme réduite.",
+    "الغلوتاثيون جزيء صغير يتكون من ثلاثة أحماض أمينية: السيستئين وحمض الغلوتاميك والغليسين. ينتجه الجسم طبيعياً، وهو هنا في شكله المختزل."
+   ],
+   "k": 0,
+   "photo": null
+  },
+  "formats": [
+   {
+    "size": 60,
+    "price": 348,
+    "barcode": "733739000965",
+    "photo": null
+   },
+   {
+    "size": 120,
+    "price": 616,
+    "barcode": "733739001962",
+    "photo": null
+   }
+  ]
+ },
+ {
+  "slug": "nac-600",
+  "category": "detox",
+  "brand": "NOW Foods",
+  "name": [
+   "NAC 600 mg",
+   "إن-أسيتيل سيستئين 600 ملغ"
+  ],
+  "desc": [
+   "600 mg de NAC par capsule, avec sélénium",
+   "600 ملغ من NAC في كل كبسولة، مع السيلينيوم"
+  ],
+  "unit": "caps",
+  "serving": 1,
+  "photos": [],
+  "available": false,
+  "is_new": false,
+  "data": {
+   "c": [
+    [
+     "N-acétylcystéine",
+     "إن-أسيتيل سيستئين (NAC)",
+     "600 mg"
+    ],
+    [
+     "Sélénium",
+     "السيلينيوم",
+     "25 mcg"
+    ]
+   ],
+   "w": [
+    "Demandez un avis médical en cas d’asthme ou de traitement, notamment par dérivés nitrés.",
+    "استشر طبيبك في حالة الربو أو تناول أدوية، خاصة النترات."
+   ],
+   "use": [
+    "1 capsule, 2 fois par jour. Garder le flacon bien fermé.",
+    "كبسولة واحدة مرتين يومياً. أبقِ العبوة محكمة الإغلاق."
+   ],
+   "per": null,
+   "x": [
+    "La N-acétylcystéine (NAC) est une forme stable de la cystéine, un acide aminé soufré. L’organisme utilise la cystéine pour fabriquer le glutathion.",
+    "إن-أسيتيل سيستئين (NAC) شكل مستقر من السيستئين، وهو حمض أميني كبريتي يستخدمه الجسم لإنتاج الغلوتاثيون."
+   ],
+   "k": 0,
+   "photo": null
+  },
+  "formats": [
+   {
+    "size": 30,
+    "price": 134,
+    "barcode": "733739001832",
+    "photo": null
+   },
+   {
+    "size": 100,
+    "price": 294,
+    "barcode": "733739000859",
+    "photo": null
+   },
+   {
+    "size": 250,
+    "price": 643,
+    "barcode": "733739000866",
+    "photo": null
+   }
+  ]
+ },
+ {
+  "slug": "nac-poudre",
+  "category": "detox",
+  "brand": "NOW Foods",
+  "name": [
+   "NAC en poudre",
+   "مسحوق NAC"
+  ],
+  "desc": [
+   "N-acétylcystéine pure en poudre, environ 188 portions",
+   "مسحوق NAC نقي، حوالي 188 حصة"
+  ],
+  "unit": "g",
+  "serving": 0.6011,
+  "photos": [],
+  "available": false,
+  "is_new": false,
+  "data": {
+   "c": [
+    [
+     "N-acétylcystéine",
+     "إن-أسيتيل سيستئين",
+     "poudre pure"
+    ]
+   ],
+   "w": [
+    "Demandez un avis médical en cas d’asthme ou de traitement, notamment par dérivés nitrés.",
+    "استشر طبيبك في حالة الربو أو تناول أدوية، خاصة النترات."
+   ],
+   "use": [
+    "1/4 de cuillère à café rase, 1 à 3 fois par jour, dans un jus acide comme l’orange (goût prononcé).",
+    "ربع ملعقة صغيرة ممسوحة، من مرة إلى 3 مرات يومياً، مع عصير حامضي كالبرتقال (الطعم قوي)."
+   ],
+   "per": null,
+   "x": [
+    "La N-acétylcystéine (NAC) est une forme stable de la cystéine, un acide aminé soufré. L’organisme utilise la cystéine pour fabriquer le glutathion.",
+    "إن-أسيتيل سيستئين (NAC) شكل مستقر من السيستئين، وهو حمض أميني كبريتي يستخدمه الجسم لإنتاج الغلوتاثيون."
+   ],
+   "k": 0,
+   "photo": null
+  },
+  "formats": [
+   {
+    "size": 113,
+    "price": 402,
+    "barcode": "733739001863",
+    "photo": null
+   }
+  ]
+ },
+ {
+  "slug": "ala-100",
+  "category": "detox",
+  "brand": "NOW Foods",
+  "name": [
+   "Acide alpha-lipoïque 100 mg",
+   "حمض ألفا ليبويك 100 ملغ"
+  ],
+  "desc": [
+   "100 mg de acide alpha-lipoïque par capsule",
+   "100 ملغ من حمض ألفا ليبويك في كل كبسولة"
+  ],
+  "unit": "caps",
+  "serving": 1,
+  "photos": [],
+  "available": false,
+  "is_new": false,
+  "data": {
+   "c": [
+    [
+     "Acide alpha-lipoïque",
+     "حمض ألفا ليبويك",
+     "100 mg"
+    ]
+   ],
+   "w": [
+    "Peut agir sur la glycémie. Demandez un avis médical en cas de diabète, de trouble de la thyroïde ou de traitement.",
+    "قد يؤثر على سكر الدم. استشر طبيبك في حالة السكري أو اضطراب الغدة الدرقية أو تناول أدوية."
+   ],
+   "use": null,
+   "per": null,
+   "x": [
+    "L’acide alpha-lipoïque est un composé que le corps produit en petite quantité. Il a la particularité d’agir aussi bien en milieu aqueux qu’en milieu gras.",
+    "حمض ألفا ليبويك مركّب ينتجه الجسم بكميات صغيرة، ويتميز بأنه يعمل في الوسط المائي والدهني معاً."
+   ],
+   "k": 0,
+   "photo": null
+  },
+  "formats": [
+   {
+    "size": 60,
+    "price": 187,
+    "barcode": "733739030405",
+    "photo": null
+   },
+   {
+    "size": 120,
+    "price": 348,
+    "barcode": "733739030412",
+    "photo": null
+   }
+  ]
+ },
+ {
+  "slug": "ala-250",
+  "category": "detox",
+  "brand": "NOW Foods",
+  "name": [
+   "Acide alpha-lipoïque 250 mg",
+   "حمض ألفا ليبويك 250 ملغ"
+  ],
+  "desc": [
+   "250 mg de acide alpha-lipoïque par capsule",
+   "250 ملغ من حمض ألفا ليبويك في كل كبسولة"
+  ],
+  "unit": "caps",
+  "serving": 1,
+  "photos": [],
+  "available": false,
+  "is_new": false,
+  "data": {
+   "c": [
+    [
+     "Acide alpha-lipoïque",
+     "حمض ألفا ليبويك",
+     "250 mg"
+    ]
+   ],
+   "w": [
+    "Peut agir sur la glycémie. Demandez un avis médical en cas de diabète, de trouble de la thyroïde ou de traitement.",
+    "قد يؤثر على سكر الدم. استشر طبيبك في حالة السكري أو اضطراب الغدة الدرقية أو تناول أدوية."
+   ],
+   "use": null,
+   "per": null,
+   "x": [
+    "L’acide alpha-lipoïque est un composé que le corps produit en petite quantité. Il a la particularité d’agir aussi bien en milieu aqueux qu’en milieu gras.",
+    "حمض ألفا ليبويك مركّب ينتجه الجسم بكميات صغيرة، ويتميز بأنه يعمل في الوسط المائي والدهني معاً."
+   ],
+   "k": 0,
+   "photo": null
+  },
+  "formats": [
+   {
+    "size": 60,
+    "price": 268,
+    "barcode": "733739030429",
+    "photo": null
+   },
+   {
+    "size": 120,
+    "price": 495,
+    "barcode": "733739030436",
+    "photo": null
+   }
+  ]
+ },
+ {
+  "slug": "ala-600",
+  "category": "detox",
+  "brand": "NOW Foods",
+  "name": [
+   "Acide alpha-lipoïque 600 mg",
+   "حمض ألفا ليبويك 600 ملغ"
+  ],
+  "desc": [
+   "Formule Extra Strength, 600 mg",
+   "تركيبة قوية، 600 ملغ"
+  ],
+  "unit": "caps",
+  "serving": 1,
+  "photos": [],
+  "available": false,
+  "is_new": false,
+  "data": {
+   "c": [
+    [
+     "Acide alpha-lipoïque",
+     "حمض ألفا ليبويك",
+     "600 mg"
+    ],
+    [
+     "Extrait de pépins de raisin",
+     "مستخلص بذور العنب",
+     "30 mg"
+    ],
+    [
+     "Poivre noir (BioPerine)",
+     "الفلفل الأسود (BioPerine)",
+     "5 mg"
+    ]
+   ],
+   "w": [
+    "Peut agir sur la glycémie. Demandez un avis médical en cas de diabète, de trouble de la thyroïde ou de traitement.",
+    "قد يؤثر على سكر الدم. استشر طبيبك في حالة السكري أو اضطراب الغدة الدرقية أو تناول أدوية."
+   ],
+   "use": [
+    "1 capsule par jour, de préférence avec un repas.",
+    "كبسولة واحدة يومياً، ويُفضّل مع الطعام."
+   ],
+   "per": null,
+   "x": [
+    "L’acide alpha-lipoïque est un composé que le corps produit en petite quantité. Il a la particularité d’agir aussi bien en milieu aqueux qu’en milieu gras.",
+    "حمض ألفا ليبويك مركّب ينتجه الجسم بكميات صغيرة، ويتميز بأنه يعمل في الوسط المائي والدهني معاً."
+   ],
+   "k": 0,
+   "photo": null
+  },
+  "formats": [
+   {
+    "size": 60,
+    "price": 375,
+    "barcode": "733739030467",
+    "photo": null
+   },
+   {
+    "size": 120,
+    "price": 723,
+    "barcode": "733739030450",
+    "photo": null
+   }
+  ]
+ },
+ {
+  "slug": "mag-bioperine",
+  "category": "mineraux",
+  "brand": "NOW Foods",
+  "name": [
+   "Magnésium glycinate BioPerine",
+   "مغنيسيوم غليسينات مع بيوبيرين"
+  ],
+  "desc": [
+   "200 mg de magnésium pour 2 capsules, avec extrait de poivre noir",
+   "200 ملغ من المغنيسيوم في كبسولتين، مع مستخلص الفلفل الأسود"
+  ],
+  "unit": "caps",
+  "serving": 2,
+  "photos": [],
+  "available": false,
+  "is_new": false,
+  "data": {
+   "c": [
+    [
+     "Magnésium (bisglycinate)",
+     "مغنيسيوم (بيسغليسينات)",
+     "200 mg"
+    ],
+    [
+     "Poivre noir (BioPerine)",
+     "الفلفل الأسود (BioPerine)",
+     "2,5 mg"
+    ]
+   ],
+   "w": [
+    "Peut avoir un effet laxatif. Demandez un avis médical en cas d’insuffisance rénale ou de traitement en cours.",
+    "قد يكون له تأثير مليّن. استشر طبيبك في حالة القصور الكلوي أو تناول أدوية."
+   ],
+   "use": null,
+   "per": null,
+   "x": [
+    "Le magnésium est un minéral essentiel. Il participe à des centaines de réactions de l’organisme, dont la production d’énergie, la contraction musculaire et la transmission nerveuse.",
+    "المغنيسيوم معدن أساسي يشارك في مئات التفاعلات في الجسم، منها إنتاج الطاقة وانقباض العضلات ونقل الإشارات العصبية."
+   ],
+   "k": 0,
+   "photo": null
+  },
+  "formats": [
+   {
+    "size": 60,
+    "price": 201,
+    "barcode": "733739012845",
+    "photo": null
+   },
+   {
+    "size": 180,
+    "price": 402,
+    "barcode": "733739012876",
+    "photo": null
+   }
+  ]
+ },
+ {
+  "slug": "mag-citrate-capsules",
+  "category": "mineraux",
+  "brand": "NOW Foods",
+  "name": [
+   "Magnésium citrate capsules",
+   "سيترات المغنيسيوم كبسولات"
+  ],
+  "desc": [
+   "400 mg de magnésium pour 3 capsules",
+   "400 ملغ من المغنيسيوم في 3 كبسولات"
+  ],
+  "unit": "caps",
+  "serving": 3,
+  "photos": [],
+  "available": false,
+  "is_new": false,
+  "data": {
+   "c": [
+    [
+     "Magnésium",
+     "المغنيسيوم",
+     "400 mg"
+    ]
+   ],
+   "w": [
+    "Peut avoir un effet laxatif. Demandez un avis médical en cas d’insuffisance rénale ou de traitement en cours.",
+    "قد يكون له تأثير مليّن. استشر طبيبك في حالة القصور الكلوي أو تناول أدوية."
+   ],
+   "use": null,
+   "per": null,
+   "x": [
+    "Le magnésium est un minéral essentiel. Il participe à des centaines de réactions de l’organisme, dont la production d’énergie, la contraction musculaire et la transmission nerveuse.",
+    "المغنيسيوم معدن أساسي يشارك في مئات التفاعلات في الجسم، منها إنتاج الطاقة وانقباض العضلات ونقل الإشارات العصبية."
+   ],
+   "k": 0,
+   "photo": null
+  },
+  "formats": [
+   {
+    "size": 60,
+    "price": 161,
+    "barcode": "733739012913",
+    "photo": null
+   },
+   {
+    "size": 120,
+    "price": 268,
+    "barcode": "733739012944",
+    "photo": null
+   },
+   {
+    "size": 180,
+    "price": 402,
+    "barcode": "733739712943",
+    "photo": null
+   },
+   {
+    "size": 240,
+    "price": 509,
+    "barcode": "733739012968",
+    "photo": null
+   }
+  ]
+ },
+ {
+  "slug": "mag-citrate-200",
+  "category": "mineraux",
+  "brand": "NOW Foods",
+  "name": [
+   "Magnésium citrate 200 mg",
+   "سيترات المغنيسيوم 200 ملغ"
+  ],
+  "desc": [
+   "Citrate de magnésium en comprimés, portion de 2",
+   "سيترات المغنيسيوم أقراص، الحصة قرصان"
+  ],
+  "unit": "tabs",
+  "serving": 2,
+  "photos": [],
+  "available": false,
+  "is_new": false,
+  "data": {
+   "c": [
+    [
+     "Magnésium (citrate)",
+     "مغنيسيوم (سيترات)",
+     "200 mg / cp"
+    ]
+   ],
+   "w": [
+    "Peut avoir un effet laxatif. Demandez un avis médical en cas d’insuffisance rénale ou de traitement en cours.",
+    "قد يكون له تأثير مليّن. استشر طبيبك في حالة القصور الكلوي أو تناول أدوية."
+   ],
+   "use": null,
+   "per": null,
+   "x": [
+    "Le magnésium est un minéral essentiel. Il participe à des centaines de réactions de l’organisme, dont la production d’énergie, la contraction musculaire et la transmission nerveuse.",
+    "المغنيسيوم معدن أساسي يشارك في مئات التفاعلات في الجسم، منها إنتاج الطاقة وانقباض العضلات ونقل الإشارات العصبية."
+   ],
+   "k": 0,
+   "photo": null
+  },
+  "formats": [
+   {
+    "size": 100,
+    "price": 268,
+    "barcode": "733739012906",
+    "photo": null
+   },
+   {
+    "size": 250,
+    "price": 535,
+    "barcode": "733739012920",
+    "photo": null
+   }
+  ]
+ },
+ {
+  "slug": "mag-citrate-softgels",
+  "category": "mineraux",
+  "brand": "NOW Foods",
+  "name": [
+   "Magnésium citrate softgels",
+   "سيترات المغنيسيوم كبسولات هلامية"
+  ],
+  "desc": [
+   "400 mg de magnésium pour 3 capsules molles, avec glycinate et malate",
+   "400 ملغ من المغنيسيوم في 3 كبسولات هلامية، مع غليسينات ومالات"
+  ],
+  "unit": "soft",
+  "serving": 3,
+  "photos": [],
+  "available": false,
+  "is_new": false,
+  "data": {
+   "c": [
+    [
+     "Magnésium élément",
+     "مغنيسيوم عنصري",
+     "400 mg"
+    ]
+   ],
+   "w": [
+    "Peut avoir un effet laxatif. Demandez un avis médical en cas d’insuffisance rénale ou de traitement en cours.",
+    "قد يكون له تأثير مليّن. استشر طبيبك في حالة القصور الكلوي أو تناول أدوية."
+   ],
+   "use": null,
+   "per": null,
+   "x": [
+    "Le magnésium est un minéral essentiel. Il participe à des centaines de réactions de l’organisme, dont la production d’énergie, la contraction musculaire et la transmission nerveuse.",
+    "المغنيسيوم معدن أساسي يشارك في مئات التفاعلات في الجسم، منها إنتاج الطاقة وانقباض العضلات ونقل الإشارات العصبية."
+   ],
+   "k": 0,
+   "photo": null
+  },
+  "formats": [
+   {
+    "size": 90,
+    "price": 268,
+    "barcode": "733739012975",
+    "photo": null
+   },
+   {
+    "size": 180,
+    "price": 482,
+    "barcode": "733739012982",
+    "photo": null
+   }
+  ]
+ },
+ {
+  "slug": "mag-malate",
+  "category": "mineraux",
+  "brand": "NOW Foods",
+  "name": [
+   "Magnésium malate 1000 mg",
+   "مالات المغنيسيوم 1000 ملغ"
+  ],
+  "desc": [
+   "1000 mg de malate, soit 113 mg de magnésium par comprimé",
+   "1000 ملغ من المالات، أي 113 ملغ من المغنيسيوم في كل قرص"
+  ],
+  "unit": "tabs",
+  "serving": 1,
+  "photos": [],
+  "available": false,
+  "is_new": false,
+  "data": {
+   "c": [
+    [
+     "Magnésium élément",
+     "مغنيسيوم عنصري",
+     "113 mg"
+    ]
+   ],
+   "w": [
+    "Peut avoir un effet laxatif. Demandez un avis médical en cas d’insuffisance rénale ou de traitement en cours.",
+    "قد يكون له تأثير مليّن. استشر طبيبك في حالة القصور الكلوي أو تناول أدوية."
+   ],
+   "use": null,
+   "per": null,
+   "x": [
+    "Le magnésium est un minéral essentiel. Il participe à des centaines de réactions de l’organisme, dont la production d’énergie, la contraction musculaire et la transmission nerveuse.",
+    "المغنيسيوم معدن أساسي يشارك في مئات التفاعلات في الجسم، منها إنتاج الطاقة وانقباض العضلات ونقل الإشارات العصبية."
+   ],
+   "k": 0,
+   "photo": null
+  },
+  "formats": [
+   {
+    "size": 180,
+    "price": 348,
+    "barcode": "733739013002",
+    "photo": null
+   }
+  ]
+ },
+ {
+  "slug": "mag-400",
+  "category": "mineraux",
+  "brand": "NOW Foods",
+  "name": [
+   "Magnésium 400 mg",
+   "مغنيسيوم 400 ملغ"
+  ],
+  "desc": [
+   "Oxyde, citrate et aspartate, 1 capsule par portion",
+   "أكسيد وسيترات وأسبارتات، كبسولة لكل حصة"
+  ],
+  "unit": "caps",
+  "serving": 1,
+  "photos": [],
+  "available": false,
+  "is_new": false,
+  "data": {
+   "c": [
+    [
+     "Magnésium élément",
+     "مغنيسيوم عنصري",
+     "400 mg"
+    ]
+   ],
+   "w": [
+    "Peut avoir un effet laxatif. Demandez un avis médical en cas d’insuffisance rénale ou de traitement en cours.",
+    "قد يكون له تأثير مليّن. استشر طبيبك في حالة القصور الكلوي أو تناول أدوية."
+   ],
+   "use": null,
+   "per": null,
+   "x": [
+    "Le magnésium est un minéral essentiel. Il participe à des centaines de réactions de l’organisme, dont la production d’énergie, la contraction musculaire et la transmission nerveuse.",
+    "المغنيسيوم معدن أساسي يشارك في مئات التفاعلات في الجسم، منها إنتاج الطاقة وانقباض العضلات ونقل الإشارات العصبية."
+   ],
+   "k": 0,
+   "photo": null
+  },
+  "formats": [
+   {
+    "size": 180,
+    "price": 321,
+    "barcode": "733739012838",
+    "photo": null
+   }
+  ]
+ },
+ {
+  "slug": "mag-500",
+  "category": "mineraux",
+  "brand": "NOW Foods",
+  "name": [
+   "Magnésium 500 mg",
+   "مغنيسيوم 500 ملغ"
+  ],
+  "desc": [
+   "500 mg de magnésium par capsule",
+   "500 ملغ من المغنيسيوم في كل كبسولة"
+  ],
+  "unit": "caps",
+  "serving": 1,
+  "photos": [],
+  "available": false,
+  "is_new": false,
+  "data": {
+   "c": [
+    [
+     "Magnésium élément",
+     "مغنيسيوم عنصري",
+     "500 mg"
+    ]
+   ],
+   "w": [
+    "Peut avoir un effet laxatif. Demandez un avis médical en cas d’insuffisance rénale ou de traitement en cours.",
+    "قد يكون له تأثير مليّن. استشر طبيبك في حالة القصور الكلوي أو تناول أدوية."
+   ],
+   "use": null,
+   "per": null,
+   "x": [
+    "Le magnésium est un minéral essentiel. Il participe à des centaines de réactions de l’organisme, dont la production d’énergie, la contraction musculaire et la transmission nerveuse.",
+    "المغنيسيوم معدن أساسي يشارك في مئات التفاعلات في الجسم، منها إنتاج الطاقة وانقباض العضلات ونقل الإشارات العصبية."
+   ],
+   "k": 0,
+   "photo": null
+  },
+  "formats": [
+   {
+    "size": 120,
+    "price": 375,
+    "barcode": "733739012852",
+    "photo": null
+   }
+  ]
+ },
+ {
+  "slug": "mag-bisglycinate-poudre",
+  "category": "mineraux",
+  "brand": "NOW Foods",
+  "name": [
+   "Magnésium bisglycinate en poudre",
+   "مسحوق بيسغليسينات المغنيسيوم"
+  ],
+  "desc": [
+   "Magnésium lié à la glycine, portion d’environ 3 g",
+   "مغنيسيوم مرتبط بالغليسين، الحصة حوالي 3 غ"
+  ],
+  "unit": "g",
+  "serving": 3,
+  "photos": [],
+  "available": false,
+  "is_new": false,
+  "data": {
+   "c": [
+    [
+     "Bisglycinate de magnésium",
+     "بيسغليسينات المغنيسيوم",
+     "poudre"
+    ]
+   ],
+   "w": [
+    "Peut avoir un effet laxatif. Demandez un avis médical en cas d’insuffisance rénale ou de traitement en cours.",
+    "قد يكون له تأثير مليّن. استشر طبيبك في حالة القصور الكلوي أو تناول أدوية."
+   ],
+   "use": null,
+   "per": null,
+   "x": [
+    "Le magnésium est un minéral essentiel. Il participe à des centaines de réactions de l’organisme, dont la production d’énergie, la contraction musculaire et la transmission nerveuse.",
+    "المغنيسيوم معدن أساسي يشارك في مئات التفاعلات في الجسم، منها إنتاج الطاقة وانقباض العضلات ونقل الإشارات العصبية."
+   ],
+   "k": 0,
+   "photo": null
+  },
+  "formats": [
+   {
+    "size": 227,
+    "price": 321,
+    "barcode": "733739012999",
+    "photo": null
+   }
+  ]
+ },
+ {
+  "slug": "mag-calcium",
+  "category": "mineraux",
+  "brand": "NOW Foods",
+  "name": [
+   "Magnésium et calcium",
+   "مغنيسيوم وكالسيوم"
+  ],
+  "desc": [
+   "Deux fois plus de magnésium que de calcium, avec zinc et vitamine D3",
+   "ضعف كمية المغنيسيوم مقارنة بالكالسيوم، مع الزنك وفيتامين D3"
+  ],
+  "unit": "tabs",
+  "serving": 3,
+  "photos": [],
+  "available": false,
+  "is_new": false,
+  "data": {
+   "c": [
+    [
+     "Calcium élément",
+     "كالسيوم عنصري",
+     "400 mg"
+    ],
+    [
+     "Rapport magnésium / calcium",
+     "نسبة المغنيسيوم إلى الكالسيوم",
+     "2 : 1"
+    ],
+    [
+     "Zinc et vitamine D3",
+     "زنك وفيتامين D3",
+     "inclus"
+    ]
+   ],
+   "w": [
+    "Peut avoir un effet laxatif. Demandez un avis médical en cas d’insuffisance rénale ou de traitement en cours.",
+    "قد يكون له تأثير مليّن. استشر طبيبك في حالة القصور الكلوي أو تناول أدوية."
+   ],
+   "use": [
+    "3 comprimés par jour, répartis avec les repas ou au coucher.",
+    "3 أقراص يومياً، موزعة مع الوجبات أو عند النوم."
+   ],
+   "per": null,
+   "x": [
+    "Le magnésium est un minéral essentiel. Il participe à des centaines de réactions de l’organisme, dont la production d’énergie, la contraction musculaire et la transmission nerveuse.",
+    "المغنيسيوم معدن أساسي يشارك في مئات التفاعلات في الجسم، منها إنتاج الطاقة وانقباض العضلات ونقل الإشارات العصبية."
+   ],
+   "k": 0,
+   "photo": null
+  },
+  "formats": [
+   {
+    "size": 100,
+    "price": 268,
+    "barcode": "733739012777",
+    "photo": null
+   },
+   {
+    "size": 250,
+    "price": 535,
+    "barcode": "733739012784",
+    "photo": null
+   }
+  ]
+ },
+ {
+  "slug": "calcium-magnesium-d3",
+  "category": "mineraux",
+  "brand": "NOW Foods",
+  "name": [
+   "Calcium, magnésium, D3 et zinc",
+   "كالسيوم ومغنيسيوم وD3 وزنك"
+  ],
+  "desc": [
+   "Capsules molles, portion de 3",
+   "كبسولات هلامية، الحصة 3 كبسولات"
+  ],
+  "unit": "soft",
+  "serving": 3,
+  "photos": [],
+  "available": false,
+  "is_new": false,
+  "data": {
+   "c": [
+    [
+     "Calcium, magnésium, D3, zinc",
+     "كالسيوم، مغنيسيوم، D3، زنك",
+     "3 caps."
+    ]
+   ],
+   "w": [
+    "Peut avoir un effet laxatif. Demandez un avis médical en cas d’insuffisance rénale ou de traitement en cours.",
+    "قد يكون له تأثير مليّن. استشر طبيبك في حالة القصور الكلوي أو تناول أدوية."
+   ],
+   "use": null,
+   "per": null,
+   "x": [
+    "Le calcium et le magnésium sont deux minéraux présents dans les os. La vitamine D3 aide l’organisme à absorber le calcium.",
+    "الكالسيوم والمغنيسيوم معدنان موجودان في العظام، ويساعد فيتامين D3 الجسم على امتصاص الكالسيوم."
+   ],
+   "k": 0,
+   "photo": null
+  },
+  "formats": [
+   {
+    "size": 120,
+    "price": 241,
+    "barcode": "733739012517",
+    "photo": null
+   },
+   {
+    "size": 240,
+    "price": 442,
+    "barcode": "733739012524",
+    "photo": null
+   }
+  ]
+ },
+ {
+  "slug": "methyl-b12-1000",
+  "category": "vitamines",
+  "brand": "NOW Foods",
+  "name": [
+   "Méthyl B12 1000 mcg",
+   "ميثيل B12 ‏1000 مكغ"
+  ],
+  "desc": [
+   "1000 mcg par pastille, méthylcobalamine",
+   "1000 مكغ في كل قرص، ميثيل كوبالامين"
+  ],
+  "unit": "loz",
+  "serving": 1,
+  "photos": [],
+  "available": false,
+  "is_new": false,
+  "data": {
+   "c": [
+    [
+     "Vitamine B12 (méthylcobalamine)",
+     "فيتامين B12 (ميثيل كوبالامين)",
+     "1000 mcg"
+    ]
+   ],
+   "w": [
+    "Demandez un avis médical si vous suivez un traitement.",
+    "استشر طبيبك إذا كنت تتناول أدوية."
+   ],
+   "use": null,
+   "per": null,
+   "x": [
+    "La vitamine B12 est nécessaire à la formation des globules rouges et au fonctionnement du système nerveux. On la trouve surtout dans les aliments d’origine animale.",
+    "فيتامين B12 ضروري لتكوين خلايا الدم الحمراء ولعمل الجهاز العصبي، ويوجد أساساً في الأغذية ذات المصدر الحيواني."
+   ],
+   "k": 0,
+   "photo": null
+  },
+  "formats": [
+   {
+    "size": 100,
+    "price": 174,
+    "barcode": "733739004956",
+    "photo": null
+   },
+   {
+    "size": 250,
+    "price": 375,
+    "barcode": "733739004673",
+    "photo": null
+   }
+  ]
+ },
+ {
+  "slug": "methyl-b12-5000",
+  "category": "vitamines",
+  "brand": "NOW Foods",
+  "name": [
+   "Méthyl B12 5000 mcg",
+   "ميثيل B12 ‏5000 مكغ"
+  ],
+  "desc": [
+   "5000 mcg par pastille, méthylcobalamine",
+   "5000 مكغ في كل قرص، ميثيل كوبالامين"
+  ],
+  "unit": "loz",
+  "serving": 1,
+  "photos": [],
+  "available": false,
+  "is_new": false,
+  "data": {
+   "c": [
+    [
+     "Vitamine B12 (méthylcobalamine)",
+     "فيتامين B12 (ميثيل كوبالامين)",
+     "5000 mcg"
+    ]
+   ],
+   "w": [
+    "Demandez un avis médical si vous suivez un traitement.",
+    "استشر طبيبك إذا كنت تتناول أدوية."
+   ],
+   "use": null,
+   "per": null,
+   "x": [
+    "La vitamine B12 est nécessaire à la formation des globules rouges et au fonctionnement du système nerveux. On la trouve surtout dans les aliments d’origine animale.",
+    "فيتامين B12 ضروري لتكوين خلايا الدم الحمراء ولعمل الجهاز العصبي، ويوجد أساساً في الأغذية ذات المصدر الحيواني."
+   ],
+   "k": 0,
+   "photo": null
+  },
+  "formats": [
+   {
+    "size": 60,
+    "price": 348,
+    "barcode": "733739004963",
+    "photo": null
+   },
+   {
+    "size": 90,
+    "price": 469,
+    "barcode": null,
+    "photo": null
+   },
+   {
+    "size": 120,
+    "price": 616,
+    "barcode": null,
+    "photo": null
+   }
+  ]
+ },
+ {
+  "slug": "methyl-b12-10000",
+  "category": "vitamines",
+  "brand": "NOW Foods",
+  "name": [
+   "Méthyl B12 10 000 mcg",
+   "ميثيل B12 ‏10000 مكغ"
+  ],
+  "desc": [
+   "10 000 mcg par pastille, méthylcobalamine",
+   "10 000 مكغ في كل قرص، ميثيل كوبالامين"
+  ],
+  "unit": "loz",
+  "serving": 1,
+  "photos": [],
+  "available": false,
+  "is_new": false,
+  "data": {
+   "c": [
+    [
+     "Vitamine B12 (méthylcobalamine)",
+     "فيتامين B12 (ميثيل كوبالامين)",
+     "10 000 mcg"
+    ]
+   ],
+   "w": [
+    "Demandez un avis médical si vous suivez un traitement.",
+    "استشر طبيبك إذا كنت تتناول أدوية."
+   ],
+   "use": null,
+   "per": null,
+   "x": [
+    "La vitamine B12 est nécessaire à la formation des globules rouges et au fonctionnement du système nerveux. On la trouve surtout dans les aliments d’origine animale.",
+    "فيتامين B12 ضروري لتكوين خلايا الدم الحمراء ولعمل الجهاز العصبي، ويوجد أساساً في الأغذية ذات المصدر الحيواني."
+   ],
+   "k": 0,
+   "photo": null
+  },
+  "formats": [
+   {
+    "size": 60,
+    "price": 469,
+    "barcode": "733739005014",
+    "photo": null
+   }
+  ]
+ },
+ {
+  "slug": "methyl-b12-capsules",
+  "category": "vitamines",
+  "brand": "NOW Foods",
+  "name": [
+   "Méthyl B12 5000 mcg capsules",
+   "ميثيل B12 ‏5000 مكغ كبسولات"
+  ],
+  "desc": [
+   "5000 mcg par capsule, méthylcobalamine",
+   "5000 مكغ في كل كبسولة، ميثيل كوبالامين"
+  ],
+  "unit": "caps",
+  "serving": 1,
+  "photos": [],
+  "available": false,
+  "is_new": false,
+  "data": {
+   "c": [
+    [
+     "Vitamine B12 (méthylcobalamine)",
+     "فيتامين B12 (ميثيل كوبالامين)",
+     "5000 mcg"
+    ]
+   ],
+   "w": [
+    "Demandez un avis médical si vous suivez un traitement.",
+    "استشر طبيبك إذا كنت تتناول أدوية."
+   ],
+   "use": null,
+   "per": null,
+   "x": [
+    "La vitamine B12 est nécessaire à la formation des globules rouges et au fonctionnement du système nerveux. On la trouve surtout dans les aliments d’origine animale.",
+    "فيتامين B12 ضروري لتكوين خلايا الدم الحمراء ولعمل الجهاز العصبي، ويوجد أساساً في الأغذية ذات المصدر الحيواني."
+   ],
+   "k": 0,
+   "photo": null
+  },
+  "formats": [
+   {
+    "size": 90,
+    "price": 402,
+    "barcode": "733739005052",
+    "photo": null
+   }
+  ]
+ },
+ {
+  "slug": "b12-1000",
+  "category": "vitamines",
+  "brand": "NOW Foods",
+  "name": [
+   "Vitamine B12 1000 mcg",
+   "فيتامين B12 ‏1000 مكغ"
+  ],
+  "desc": [
+   "1000 mcg par pastille",
+   "1000 مكغ في كل قرص"
+  ],
+  "unit": "loz",
+  "serving": 1,
+  "photos": [],
+  "available": false,
+  "is_new": false,
+  "data": {
+   "c": [
+    [
+     "Vitamine B12",
+     "فيتامين B12",
+     "1000 mcg"
+    ]
+   ],
+   "w": [
+    "Demandez un avis médical si vous suivez un traitement.",
+    "استشر طبيبك إذا كنت تتناول أدوية."
+   ],
+   "use": null,
+   "per": null,
+   "x": [
+    "La vitamine B12 est nécessaire à la formation des globules rouges et au fonctionnement du système nerveux. On la trouve surtout dans les aliments d’origine animale.",
+    "فيتامين B12 ضروري لتكوين خلايا الدم الحمراء ولعمل الجهاز العصبي، ويوجد أساساً في الأغذية ذات المصدر الحيواني."
+   ],
+   "k": 0,
+   "photo": null
+  },
+  "formats": [
+   {
+    "size": 100,
+    "price": 134,
+    "barcode": "733739004666",
+    "photo": null
+   },
+   {
+    "size": 250,
+    "price": 294,
+    "barcode": "733739004680",
+    "photo": null
+   }
+  ]
+ },
+ {
+  "slug": "b12-2000",
+  "category": "vitamines",
+  "brand": "NOW Foods",
+  "name": [
+   "Vitamine B12 2000 mcg",
+   "فيتامين B12 ‏2000 مكغ"
+  ],
+  "desc": [
+   "2000 mcg par pastille",
+   "2000 مكغ في كل قرص"
+  ],
+  "unit": "loz",
+  "serving": 1,
+  "photos": [],
+  "available": false,
+  "is_new": false,
+  "data": {
+   "c": [
+    [
+     "Vitamine B12",
+     "فيتامين B12",
+     "2000 mcg"
+    ]
+   ],
+   "w": [
+    "Demandez un avis médical si vous suivez un traitement.",
+    "استشر طبيبك إذا كنت تتناول أدوية."
+   ],
+   "use": null,
+   "per": null,
+   "x": [
+    "La vitamine B12 est nécessaire à la formation des globules rouges et au fonctionnement du système nerveux. On la trouve surtout dans les aliments d’origine animale.",
+    "فيتامين B12 ضروري لتكوين خلايا الدم الحمراء ولعمل الجهاز العصبي، ويوجد أساساً في الأغذية ذات المصدر الحيواني."
+   ],
+   "k": 0,
+   "photo": null
+  },
+  "formats": [
+   {
+    "size": 100,
+    "price": 214,
+    "barcode": "733739004598",
+    "photo": null
+   }
+  ]
+ },
+ {
+  "slug": "b12-5000",
+  "category": "vitamines",
+  "brand": "NOW Foods",
+  "name": [
+   "Vitamine B12 5000 mcg",
+   "فيتامين B12 ‏5000 مكغ"
+  ],
+  "desc": [
+   "5000 mcg par pastille",
+   "5000 مكغ في كل قرص"
+  ],
+  "unit": "loz",
+  "serving": 1,
+  "photos": [],
+  "available": false,
+  "is_new": false,
+  "data": {
+   "c": [
+    [
+     "Vitamine B12",
+     "فيتامين B12",
+     "5000 mcg"
+    ]
+   ],
+   "w": [
+    "Demandez un avis médical si vous suivez un traitement.",
+    "استشر طبيبك إذا كنت تتناول أدوية."
+   ],
+   "use": null,
+   "per": null,
+   "x": [
+    "La vitamine B12 est nécessaire à la formation des globules rouges et au fonctionnement du système nerveux. On la trouve surtout dans les aliments d’origine animale.",
+    "فيتامين B12 ضروري لتكوين خلايا الدم الحمراء ولعمل الجهاز العصبي، ويوجد أساساً في الأغذية ذات المصدر الحيواني."
+   ],
+   "k": 0,
+   "photo": null
+  },
+  "formats": [
+   {
+    "size": 60,
+    "price": 214,
+    "barcode": "733739004628",
+    "photo": null
+   }
+  ]
+ },
+ {
+  "slug": "probiotic10-25",
+  "category": "probiotiques",
+  "brand": "NOW Foods",
+  "name": [
+   "Probiotic-10 25 milliards",
+   "بروبيوتيك-10 ‏25 مليار"
+  ],
+  "desc": [
+   "25 milliards d’UFC par capsule, 10 souches",
+   "25 مليار وحدة (CFU) في كل كبسولة، 10 سلالات"
+  ],
+  "unit": "caps",
+  "serving": 1,
+  "photos": [],
+  "available": false,
+  "is_new": false,
+  "data": {
+   "c": [
+    [
+     "Cultures totales (UFC)",
+     "إجمالي المزارع (CFU)",
+     "25 Mrd"
+    ]
+   ],
+   "w": [
+    "Demandez un avis médical en cas d’immunité affaiblie ou de maladie grave.",
+    "استشر طبيبك في حالة ضعف المناعة أو مرض خطير."
+   ],
+   "use": null,
+   "per": null,
+   "x": [
+    "Les probiotiques sont des micro-organismes vivants. Leur quantité est exprimée en unités formant colonie (UFC). Les effets dépendent des souches et varient d’une personne à l’autre.",
+    "البروبيوتيك كائنات دقيقة حية تُقاس كميتها بوحدات تكوين المستعمرات (CFU). تختلف التأثيرات حسب السلالات ومن شخص لآخر."
+   ],
+   "k": 0,
+   "photo": null
+  },
+  "formats": [
+   {
+    "size": 30,
+    "price": 268,
+    "barcode": "733739029379",
+    "photo": null
+   },
+   {
+    "size": 50,
+    "price": 402,
+    "barcode": "733739029263",
+    "photo": null
+   },
+   {
+    "size": 60,
+    "price": 455,
+    "barcode": "733739729262",
+    "photo": null
+   },
+   {
+    "size": 100,
+    "price": 669,
+    "barcode": "733739029331",
+    "photo": null
+   }
+  ]
+ },
+ {
+  "slug": "probiotic10-50",
+  "category": "probiotiques",
+  "brand": "NOW Foods",
+  "name": [
+   "Probiotic-10 50 milliards",
+   "بروبيوتيك-10 ‏50 مليار"
+  ],
+  "desc": [
+   "50 milliards d’UFC par capsule, 10 souches",
+   "50 مليار وحدة (CFU) في كل كبسولة، 10 سلالات"
+  ],
+  "unit": "caps",
+  "serving": 1,
+  "photos": [],
+  "available": false,
+  "is_new": false,
+  "data": {
+   "c": [
+    [
+     "Cultures totales (UFC)",
+     "إجمالي المزارع (CFU)",
+     "50 Mrd"
+    ]
+   ],
+   "w": [
+    "Demandez un avis médical en cas d’immunité affaiblie ou de maladie grave.",
+    "استشر طبيبك في حالة ضعف المناعة أو مرض خطير."
+   ],
+   "use": null,
+   "per": null,
+   "x": [
+    "Les probiotiques sont des micro-organismes vivants. Leur quantité est exprimée en unités formant colonie (UFC). Les effets dépendent des souches et varient d’une personne à l’autre.",
+    "البروبيوتيك كائنات دقيقة حية تُقاس كميتها بوحدات تكوين المستعمرات (CFU). تختلف التأثيرات حسب السلالات ومن شخص لآخر."
+   ],
+   "k": 0,
+   "photo": null
+  },
+  "formats": [
+   {
+    "size": 50,
+    "price": 669,
+    "barcode": "733739029287",
+    "photo": null
+   }
+  ]
+ },
+ {
+  "slug": "probiotic10-100",
+  "category": "probiotiques",
+  "brand": "NOW Foods",
+  "name": [
+   "Probiotic-10 100 milliards",
+   "بروبيوتيك-10 ‏100 مليار"
+  ],
+  "desc": [
+   "100 milliards d’UFC par capsule, 10 souches",
+   "100 مليار وحدة (CFU) في كل كبسولة، 10 سلالات"
+  ],
+  "unit": "caps",
+  "serving": 1,
+  "photos": [],
+  "available": false,
+  "is_new": false,
+  "data": {
+   "c": [
+    [
+     "Cultures totales (UFC)",
+     "إجمالي المزارع (CFU)",
+     "100 Mrd"
+    ]
+   ],
+   "w": [
+    "Demandez un avis médical en cas d’immunité affaiblie ou de maladie grave.",
+    "استشر طبيبك في حالة ضعف المناعة أو مرض خطير."
+   ],
+   "use": null,
+   "per": null,
+   "x": [
+    "Les probiotiques sont des micro-organismes vivants. Leur quantité est exprimée en unités formant colonie (UFC). Les effets dépendent des souches et varient d’une personne à l’autre.",
+    "البروبيوتيك كائنات دقيقة حية تُقاس كميتها بوحدات تكوين المستعمرات (CFU). تختلف التأثيرات حسب السلالات ومن شخص لآخر."
+   ],
+   "k": 0,
+   "photo": null
+  },
+  "formats": [
+   {
+    "size": 30,
+    "price": 602,
+    "barcode": "733739029317",
+    "photo": null
+   },
+   {
+    "size": 60,
+    "price": 1004,
+    "barcode": "733739029041",
+    "photo": null
+   }
+  ]
+ },
+ {
+  "slug": "now-probiotique-femme",
+  "category": "probiotiques",
+  "brand": "NOW Foods",
+  "name": [
+   "Probiotique femme 20 milliards",
+   "بروبيوتيك للنساء 20 مليار"
+  ],
+  "desc": [
+   "20 milliards d’UFC par capsule, 3 souches",
+   "20 مليار وحدة (CFU) في كل كبسولة، 3 سلالات"
+  ],
+  "unit": "caps",
+  "serving": 1,
+  "photos": [],
+  "available": false,
+  "is_new": false,
+  "data": {
+   "c": [
+    [
+     "Cultures totales (UFC)",
+     "إجمالي المزارع (CFU)",
+     "20 Mrd"
+    ]
+   ],
+   "w": [
+    "Demandez un avis médical en cas d’immunité affaiblie ou de maladie grave.",
+    "استشر طبيبك في حالة ضعف المناعة أو مرض خطير."
+   ],
+   "use": null,
+   "per": null,
+   "x": [
+    "Les probiotiques sont des micro-organismes vivants. Leur quantité est exprimée en unités formant colonie (UFC). Les effets dépendent des souches et varient d’une personne à l’autre.",
+    "البروبيوتيك كائنات دقيقة حية تُقاس كميتها بوحدات تكوين المستعمرات (CFU). تختلف التأثيرات حسب السلالات ومن شخص لآخر."
+   ],
+   "k": 0,
+   "photo": null
+  },
+  "formats": [
+   {
+    "size": 50,
+    "price": 482,
+    "barcode": "733739029065",
+    "photo": null
+   }
+  ]
+ },
+ {
+  "slug": "acidophilus-2",
+  "category": "probiotiques",
+  "brand": "NOW Foods",
+  "name": [
+   "Acidophilus 2 milliards",
+   "أسيدوفيلوس 2 مليار"
+  ],
+  "desc": [
+   "2 milliards d’UFC, capsules végétales",
+   "ملياران وحدة (CFU)، كبسولات نباتية"
+  ],
+  "unit": "caps",
+  "serving": 1,
+  "photos": [],
+  "available": false,
+  "is_new": false,
+  "data": {
+   "c": [
+    [
+     "Cultures (UFC)",
+     "المزارع (CFU)",
+     "2 Mrd"
+    ]
+   ],
+   "w": [
+    "Demandez un avis médical en cas d’immunité affaiblie ou de maladie grave.",
+    "استشر طبيبك في حالة ضعف المناعة أو مرض خطير."
+   ],
+   "use": null,
+   "per": null,
+   "x": [
+    "Les probiotiques sont des micro-organismes vivants. Leur quantité est exprimée en unités formant colonie (UFC). Les effets dépendent des souches et varient d’une personne à l’autre.",
+    "البروبيوتيك كائنات دقيقة حية تُقاس كميتها بوحدات تكوين المستعمرات (CFU). تختلف التأثيرات حسب السلالات ومن شخص لآخر."
+   ],
+   "k": 0,
+   "photo": null
+  },
+  "formats": [
+   {
+    "size": 100,
+    "price": 161,
+    "barcode": "733739029058",
+    "photo": null
+   },
+   {
+    "size": 250,
+    "price": 348,
+    "barcode": "733739029072",
+    "photo": null
+   }
+  ]
+ },
+ {
+  "slug": "acidophilus-bifidus-8",
+  "category": "probiotiques",
+  "brand": "NOW Foods",
+  "name": [
+   "Acidophilus et Bifidus 8 milliards",
+   "أسيدوفيلوس وبيفيدوس 8 مليار"
+  ],
+  "desc": [
+   "8 milliards d’UFC, capsules végétales",
+   "8 مليارات وحدة (CFU)، كبسولات نباتية"
+  ],
+  "unit": "caps",
+  "serving": 1,
+  "photos": [],
+  "available": false,
+  "is_new": false,
+  "data": {
+   "c": [
+    [
+     "Cultures totales (UFC)",
+     "إجمالي المزارع (CFU)",
+     "8 Mrd"
+    ]
+   ],
+   "w": [
+    "Demandez un avis médical en cas d’immunité affaiblie ou de maladie grave.",
+    "استشر طبيبك في حالة ضعف المناعة أو مرض خطير."
+   ],
+   "use": [
+    "1 capsule, 1 à 2 fois par jour, entre les repas ou à jeun.",
+    "كبسولة واحدة، من مرة إلى مرتين يومياً، بين الوجبات أو على معدة فارغة."
+   ],
+   "per": null,
+   "x": [
+    "Les probiotiques sont des micro-organismes vivants. Leur quantité est exprimée en unités formant colonie (UFC). Les effets dépendent des souches et varient d’une personne à l’autre.",
+    "البروبيوتيك كائنات دقيقة حية تُقاس كميتها بوحدات تكوين المستعمرات (CFU). تختلف التأثيرات حسب السلالات ومن شخص لآخر."
+   ],
+   "k": 0,
+   "photo": null
+  },
+  "formats": [
+   {
+    "size": 60,
+    "price": 254,
+    "barcode": "733739029300",
+    "photo": null
+   },
+   {
+    "size": 120,
+    "price": 442,
+    "barcode": "733739029324",
+    "photo": null
+   }
+  ]
+ },
+ {
+  "slug": "acidophilus-4x6",
+  "category": "probiotiques",
+  "brand": "NOW Foods",
+  "name": [
+   "Acidophilus 4x6",
+   "أسيدوفيلوس 4x6"
+  ],
+  "desc": [
+   "4 milliards d’UFC et 6 souches par capsule",
+   "4 مليارات وحدة (CFU) و6 سلالات في كل كبسولة"
+  ],
+  "unit": "caps",
+  "serving": 1,
+  "photos": [],
+  "available": false,
+  "is_new": false,
+  "data": {
+   "c": [
+    [
+     "Cultures totales (UFC)",
+     "إجمالي المزارع (CFU)",
+     "4 Mrd"
+    ],
+    [
+     "Souches",
+     "السلالات",
+     "6"
+    ]
+   ],
+   "w": [
+    "Demandez un avis médical en cas d’immunité affaiblie ou de maladie grave.",
+    "استشر طبيبك في حالة ضعف المناعة أو مرض خطير."
+   ],
+   "use": [
+    "1 capsule, 1 à 2 fois par jour, entre les repas ou à jeun.",
+    "كبسولة واحدة، من مرة إلى مرتين يومياً، بين الوجبات أو على معدة فارغة."
+   ],
+   "per": null,
+   "x": [
+    "Les probiotiques sont des micro-organismes vivants. Leur quantité est exprimée en unités formant colonie (UFC). Les effets dépendent des souches et varient d’une personne à l’autre.",
+    "البروبيوتيك كائنات دقيقة حية تُقاس كميتها بوحدات تكوين المستعمرات (CFU). تختلف التأثيرات حسب السلالات ومن شخص لآخر."
+   ],
+   "k": 1,
+   "photo": null
+  },
+  "formats": [
+   {
+    "size": 60,
+    "price": 241,
+    "barcode": "733739029201",
+    "photo": null
+   },
+   {
+    "size": 120,
+    "price": 428,
+    "barcode": "733739029225",
+    "photo": null
+   }
+  ]
+ },
+ {
+  "slug": "gr8-dophilus",
+  "category": "probiotiques",
+  "brand": "NOW Foods",
+  "name": [
+   "Gr8-Dophilus",
+   "غرايت دوفيلوس"
+  ],
+  "desc": [
+   "4 milliards d’UFC, 8 souches et fibres FOS",
+   "4 مليارات وحدة (CFU)، 8 سلالات وألياف FOS"
+  ],
+  "unit": "caps",
+  "serving": 1,
+  "photos": [],
+  "available": false,
+  "is_new": false,
+  "data": {
+   "c": [
+    [
+     "Cultures totales (UFC)",
+     "إجمالي المزارع (CFU)",
+     "4 Mrd"
+    ],
+    [
+     "Souches",
+     "السلالات",
+     "8"
+    ],
+    [
+     "FOS (prébiotique)",
+     "FOS (بريبيوتيك)",
+     "inclus"
+    ]
+   ],
+   "w": [
+    "Demandez un avis médical en cas d’immunité affaiblie ou de maladie grave.",
+    "استشر طبيبك في حالة ضعف المناعة أو مرض خطير."
+   ],
+   "use": [
+    "1 capsule, 1 à 3 fois par jour, entre les repas ou à jeun.",
+    "كبسولة واحدة، من مرة إلى 3 مرات يومياً، بين الوجبات أو على معدة فارغة."
+   ],
+   "per": null,
+   "x": [
+    "Les probiotiques sont des micro-organismes vivants. Leur quantité est exprimée en unités formant colonie (UFC). Les effets dépendent des souches et varient d’une personne à l’autre.",
+    "البروبيوتيك كائنات دقيقة حية تُقاس كميتها بوحدات تكوين المستعمرات (CFU). تختلف التأثيرات حسب السلالات ومن شخص لآخر."
+   ],
+   "k": 0,
+   "photo": null
+  },
+  "formats": [
+   {
+    "size": 60,
+    "price": 241,
+    "barcode": "733739029126",
+    "photo": null
+   },
+   {
+    "size": 120,
+    "price": 455,
+    "barcode": "733739029102",
+    "photo": null
+   }
+  ]
+ },
+ {
+  "slug": "clinical-gi",
+  "category": "probiotiques",
+  "brand": "NOW Foods",
+  "name": [
+   "Clinical GI Probiotic",
+   "كلينيكال جي آي بروبيوتيك"
+  ],
+  "desc": [
+   "20 milliards d’UFC pour 2 capsules, 9 souches dont HN019",
+   "20 مليار وحدة (CFU) في كبسولتين، 9 سلالات منها HN019"
+  ],
+  "unit": "caps",
+  "serving": 2,
+  "photos": [],
+  "available": false,
+  "is_new": false,
+  "data": {
+   "c": [
+    [
+     "Cultures totales (UFC)",
+     "إجمالي المزارع (CFU)",
+     "20 Mrd"
+    ],
+    [
+     "Mélange de probiotiques",
+     "مزيج البروبيوتيك",
+     "141 mg"
+    ],
+    [
+     "Souches",
+     "السلالات",
+     "9"
+    ]
+   ],
+   "w": [
+    "Demandez un avis médical en cas d’immunité affaiblie ou de maladie grave.",
+    "استشر طبيبك في حالة ضعف المناعة أو مرض خطير."
+   ],
+   "use": [
+    "1 à 2 capsules, 1 à 2 fois par jour.",
+    "من كبسولة إلى كبسولتين، من مرة إلى مرتين يومياً."
+   ],
+   "per": null,
+   "x": [
+    "Les probiotiques sont des micro-organismes vivants. Leur quantité est exprimée en unités formant colonie (UFC). Les effets dépendent des souches et varient d’une personne à l’autre.",
+    "البروبيوتيك كائنات دقيقة حية تُقاس كميتها بوحدات تكوين المستعمرات (CFU). تختلف التأثيرات حسب السلالات ومن شخص لآخر."
+   ],
+   "k": 0,
+   "photo": null
+  },
+  "formats": [
+   {
+    "size": 60,
+    "price": 428,
+    "barcode": "733739029195",
+    "photo": null
+   }
+  ]
+ },
+ {
+  "slug": "probiotic-defense",
+  "category": "probiotiques",
+  "brand": "NOW Foods",
+  "name": [
+   "Probiotic Defense",
+   "بروبيوتيك ديفنس"
+  ],
+  "desc": [
+   "1 milliard d’organismes dans une base d’aliments complets",
+   "مليار كائن نافع في قاعدة من الأغذية الكاملة"
+  ],
+  "unit": "caps",
+  "serving": 1,
+  "photos": [],
+  "available": false,
+  "is_new": false,
+  "data": {
+   "c": [
+    [
+     "Probiotiques",
+     "بروبيوتيك",
+     "1 Mrd"
+    ]
+   ],
+   "w": [
+    "Demandez un avis médical en cas d’immunité affaiblie ou de maladie grave.",
+    "استشر طبيبك في حالة ضعف المناعة أو مرض خطير."
+   ],
+   "use": [
+    "Commencer par 1 capsule par jour, puis augmenter peu à peu jusqu’à 3 par jour, à jeun avec de l’eau.",
+    "ابدأ بكبسولة واحدة يومياً ثم زد تدريجياً إلى 3 يومياً، على معدة فارغة مع الماء."
+   ],
+   "per": null,
+   "x": [
+    "Les probiotiques sont des micro-organismes vivants. Leur quantité est exprimée en unités formant colonie (UFC). Les effets dépendent des souches et varient d’une personne à l’autre.",
+    "البروبيوتيك كائنات دقيقة حية تُقاس كميتها بوحدات تكوين المستعمرات (CFU). تختلف التأثيرات حسب السلالات ومن شخص لآخر."
+   ],
+   "k": 0,
+   "photo": null
+  },
+  "formats": [
+   {
+    "size": 90,
+    "price": 442,
+    "barcode": "733739029188",
+    "photo": null
+   }
+  ]
+ },
+ {
+  "slug": "oralbiotic",
+  "category": "probiotiques",
+  "brand": "NOW Foods",
+  "name": [
+   "OralBiotic pastilles",
+   "أورال بيوتيك أقراص استحلاب"
+  ],
+  "desc": [
+   "Probiotique en pastilles à sucer",
+   "بروبيوتيك في أقراص استحلاب"
+  ],
+  "unit": "loz",
+  "serving": 2,
+  "photos": [],
+  "available": false,
+  "is_new": false,
+  "data": {
+   "c": [],
+   "w": [
+    "Demandez un avis médical en cas d’immunité affaiblie ou de maladie grave.",
+    "استشر طبيبك في حالة ضعف المناعة أو مرض خطير."
+   ],
+   "use": [
+    "Adulte : 2 pastilles, 1 à 4 fois par jour. Laisser fondre lentement dans la bouche.",
+    "للبالغين: قرصان، من مرة إلى 4 مرات يومياً. يُترك ليذوب ببطء في الفم."
+   ],
+   "per": null,
+   "x": [
+    "Les probiotiques sont des micro-organismes vivants. Leur quantité est exprimée en unités formant colonie (UFC). Les effets dépendent des souches et varient d’une personne à l’autre.",
+    "البروبيوتيك كائنات دقيقة حية تُقاس كميتها بوحدات تكوين المستعمرات (CFU). تختلف التأثيرات حسب السلالات ومن شخص لآخر."
+   ],
+   "k": 0,
+   "photo": null
+  },
+  "formats": [
+   {
+    "size": 60,
+    "price": 348,
+    "barcode": "733739029218",
+    "photo": null
+   }
+  ]
+ },
+ {
+  "slug": "lactobif-30",
+  "category": "probiotiques",
+  "brand": "California Gold Nutrition",
+  "name": [
+   "LactoBif 30 probiotiques",
+   "لاكتوبيف 30 بروبيوتيك"
+  ],
+  "desc": [
+   "30 milliards d’UFC par capsule, 8 souches",
+   "30 مليار وحدة (CFU) في كل كبسولة، 8 سلالات"
+  ],
+  "unit": "caps",
+  "serving": 1,
+  "photos": [],
+  "available": false,
+  "is_new": false,
+  "data": {
+   "c": [
+    [
+     "Cultures totales (UFC)",
+     "إجمالي المزارع (CFU)",
+     "30 Mrd"
+    ]
+   ],
+   "w": [
+    "Demandez un avis médical en cas d’immunité affaiblie ou de maladie grave.",
+    "استشر طبيبك في حالة ضعف المناعة أو مرض خطير."
+   ],
+   "use": null,
+   "per": null,
+   "x": [
+    "Les probiotiques sont des micro-organismes vivants. Leur quantité est exprimée en unités formant colonie (UFC). Les effets dépendent des souches et varient d’une personne à l’autre.",
+    "البروبيوتيك كائنات دقيقة حية تُقاس كميتها بوحدات تكوين المستعمرات (CFU). تختلف التأثيرات حسب السلالات ومن شخص لآخر."
+   ],
+   "k": 0,
+   "photo": null
+  },
+  "formats": [
+   {
+    "size": 60,
+    "price": 346,
+    "barcode": "898220009657",
+    "photo": null
+   },
+   {
+    "size": 120,
+    "price": 536,
+    "barcode": "898220025237",
+    "photo": null
+   }
+  ]
+ },
+ {
+  "slug": "lactobif-65",
+  "category": "probiotiques",
+  "brand": "California Gold Nutrition",
+  "name": [
+   "LactoBif 65 probiotiques",
+   "لاكتوبيف 65 بروبيوتيك"
+  ],
+  "desc": [
+   "65 milliards d’UFC par capsule, 20 souches",
+   "65 مليار وحدة (CFU) في كل كبسولة، 20 سلالات"
+  ],
+  "unit": "caps",
+  "serving": 1,
+  "photos": [],
+  "available": false,
+  "is_new": false,
+  "data": {
+   "c": [
+    [
+     "Cultures totales (UFC)",
+     "إجمالي المزارع (CFU)",
+     "65 Mrd"
+    ]
+   ],
+   "w": [
+    "Demandez un avis médical en cas d’immunité affaiblie ou de maladie grave.",
+    "استشر طبيبك في حالة ضعف المناعة أو مرض خطير."
+   ],
+   "use": null,
+   "per": null,
+   "x": [
+    "Les probiotiques sont des micro-organismes vivants. Leur quantité est exprimée en unités formant colonie (UFC). Les effets dépendent des souches et varient d’une personne à l’autre.",
+    "البروبيوتيك كائنات دقيقة حية تُقاس كميتها بوحدات تكوين المستعمرات (CFU). تختلف التأثيرات حسب السلالات ومن شخص لآخر."
+   ],
+   "k": 0,
+   "photo": null
+  },
+  "formats": [
+   {
+    "size": 30,
+    "price": 345,
+    "barcode": "898220019045",
+    "photo": null
+   },
+   {
+    "size": 90,
+    "price": 813,
+    "barcode": null,
+    "photo": null
+   }
+  ]
+ },
+ {
+  "slug": "lactobif-100",
+  "category": "probiotiques",
+  "brand": "California Gold Nutrition",
+  "name": [
+   "LactoBif 100 probiotiques",
+   "لاكتوبيف 100 بروبيوتيك"
+  ],
+  "desc": [
+   "100 milliards d’UFC par capsule",
+   "100 مليار وحدة (CFU) في كل كبسولة"
+  ],
+  "unit": "caps",
+  "serving": 1,
+  "photos": [],
+  "available": false,
+  "is_new": false,
+  "data": {
+   "c": [
+    [
+     "Cultures totales (UFC)",
+     "إجمالي المزارع (CFU)",
+     "100 Mrd"
+    ]
+   ],
+   "w": [
+    "Demandez un avis médical en cas d’immunité affaiblie ou de maladie grave.",
+    "استشر طبيبك في حالة ضعف المناعة أو مرض خطير."
+   ],
+   "use": null,
+   "per": null,
+   "x": [
+    "Les probiotiques sont des micro-organismes vivants. Leur quantité est exprimée en unités formant colonie (UFC). Les effets dépendent des souches et varient d’une personne à l’autre.",
+    "البروبيوتيك كائنات دقيقة حية تُقاس كميتها بوحدات تكوين المستعمرات (CFU). تختلف التأثيرات حسب السلالات ومن شخص لآخر."
+   ],
+   "k": 0,
+   "photo": null
+  },
+  "formats": [
+   {
+    "size": 30,
+    "price": 455,
+    "barcode": "898220010530",
+    "photo": null
+   },
+   {
+    "size": 60,
+    "price": 667,
+    "barcode": null,
+    "photo": null
+   }
+  ]
+ },
+ {
+  "slug": "cranmax-lactobif",
+  "category": "probiotiques",
+  "brand": "California Gold Nutrition",
+  "name": [
+   "CranMax LactoBif 25 milliards",
+   "كران ماكس لاكتوبيف 25 مليار"
+  ],
+  "desc": [
+   "25 milliards d’UFC, 8 souches et 250 mg de canneberge",
+   "25 مليار وحدة (CFU)، 8 سلالات و250 ملغ من التوت البري"
+  ],
+  "unit": "caps",
+  "serving": 1,
+  "photos": [],
+  "available": false,
+  "is_new": false,
+  "data": {
+   "c": [
+    [
+     "Cultures totales (UFC)",
+     "إجمالي المزارع (CFU)",
+     "25 Mrd"
+    ],
+    [
+     "Concentré de canneberge",
+     "مركز التوت البري",
+     "250 mg"
+    ],
+    [
+     "Souches",
+     "السلالات",
+     "8"
+    ]
+   ],
+   "w": [
+    "Demandez un avis médical en cas d’immunité affaiblie ou de maladie grave.",
+    "استشر طبيبك في حالة ضعف المناعة أو مرض خطير."
+   ],
+   "use": [
+    "1 capsule par jour, avec ou sans repas.",
+    "كبسولة واحدة يومياً، مع الطعام أو بدونه."
+   ],
+   "per": null,
+   "x": [
+    "Les probiotiques sont des micro-organismes vivants. Leur quantité est exprimée en unités formant colonie (UFC). Les effets dépendent des souches et varient d’une personne à l’autre.",
+    "البروبيوتيك كائنات دقيقة حية تُقاس كميتها بوحدات تكوين المستعمرات (CFU). تختلف التأثيرات حسب السلالات ومن شخص لآخر."
+   ],
+   "k": 0,
+   "photo": null
+  },
+  "formats": [
+   {
+    "size": 30,
+    "price": 194,
+    "barcode": "898220013340",
+    "photo": null
+   },
+   {
+    "size": 90,
+    "price": 480,
+    "barcode": "898220100057",
+    "photo": null
+   }
+  ]
+ },
+ {
+  "slug": "cgn-10-souches",
+  "category": "probiotiques",
+  "brand": "California Gold Nutrition",
+  "name": [
+   "Probiotiques 10 souches",
+   "بروبيوتيك 10 سلالات"
+  ],
+  "desc": [
+   "10 souches, 25 milliards d’UFC",
+   "10 سلالات، 25 مليار وحدة (CFU)"
+  ],
+  "unit": "caps",
+  "serving": 1,
+  "photos": [],
+  "available": false,
+  "is_new": false,
+  "data": {
+   "c": [
+    [
+     "Cultures totales (UFC)",
+     "إجمالي المزارع (CFU)",
+     "25 Mrd"
+    ],
+    [
+     "Souches",
+     "السلالات",
+     "10"
+    ]
+   ],
+   "w": [
+    "Demandez un avis médical en cas d’immunité affaiblie ou de maladie grave.",
+    "استشر طبيبك في حالة ضعف المناعة أو مرض خطير."
+   ],
+   "use": null,
+   "per": null,
+   "x": [
+    "Les probiotiques sont des micro-organismes vivants. Leur quantité est exprimée en unités formant colonie (UFC). Les effets dépendent des souches et varient d’une personne à l’autre.",
+    "البروبيوتيك كائنات دقيقة حية تُقاس كميتها بوحدات تكوين المستعمرات (CFU). تختلف التأثيرات حسب السلالات ومن شخص لآخر."
+   ],
+   "k": 0,
+   "photo": null
+  },
+  "formats": [
+   {
+    "size": 60,
+    "price": 239,
+    "barcode": "898220014224",
+    "photo": null
+   },
+   {
+    "size": 180,
+    "price": 649,
+    "barcode": "898220014231",
+    "photo": null
+   }
+  ]
+ },
+ {
+  "slug": "cgn-femme",
+  "category": "probiotiques",
+  "brand": "California Gold Nutrition",
+  "name": [
+   "Probiotiques femme 20 milliards CGN",
+   "بروبيوتيك للنساء 20 مليار CGN"
+  ],
+  "desc": [
+   "20 milliards d’UFC, 3 souches : B. lactis, L. acidophilus, L. rhamnosus",
+   "20 مليار وحدة (CFU)، 3 سلالات: B. lactis وL. acidophilus وL. rhamnosus"
+  ],
+  "unit": "caps",
+  "serving": 1,
+  "photos": [],
+  "available": false,
+  "is_new": false,
+  "data": {
+   "c": [
+    [
+     "Cultures totales (UFC)",
+     "إجمالي المزارع (CFU)",
+     "20 Mrd"
+    ],
+    [
+     "Souches",
+     "السلالات",
+     "3"
+    ]
+   ],
+   "w": [
+    "Demandez un avis médical en cas d’immunité affaiblie ou de maladie grave.",
+    "استشر طبيبك في حالة ضعف المناعة أو مرض خطير."
+   ],
+   "use": null,
+   "per": null,
+   "x": [
+    "Les probiotiques sont des micro-organismes vivants. Leur quantité est exprimée en unités formant colonie (UFC). Les effets dépendent des souches et varient d’une personne à l’autre.",
+    "البروبيوتيك كائنات دقيقة حية تُقاس كميتها بوحدات تكوين المستعمرات (CFU). تختلف التأثيرات حسب السلالات ومن شخص لآخر."
+   ],
+   "k": 0,
+   "photo": null
+  },
+  "formats": [
+   {
+    "size": 60,
+    "price": 334,
+    "barcode": "898220014248",
+    "photo": null
+   }
+  ]
+ },
+ {
+  "slug": "cgn-acidophilus",
+  "category": "probiotiques",
+  "brand": "California Gold Nutrition",
+  "name": [
+   "Acidophilus et Bifidus CGN",
+   "أسيدوفيلوس وبيفيدوس CGN"
+  ],
+  "desc": [
+   "Mélange de deux familles de ferments",
+   "مزيج من نوعين من الخمائر النافعة"
+  ],
+  "unit": "caps",
+  "serving": 0,
+  "photos": [],
+  "available": false,
+  "is_new": false,
+  "data": {
+   "c": [],
+   "w": [
+    "Demandez un avis médical en cas d’immunité affaiblie ou de maladie grave.",
+    "استشر طبيبك في حالة ضعف المناعة أو مرض خطير."
+   ],
+   "use": null,
+   "per": null,
+   "x": [
+    "Les probiotiques sont des micro-organismes vivants. Leur quantité est exprimée en unités formant colonie (UFC). Les effets dépendent des souches et varient d’une personne à l’autre.",
+    "البروبيوتيك كائنات دقيقة حية تُقاس كميتها بوحدات تكوين المستعمرات (CFU). تختلف التأثيرات حسب السلالات ومن شخص لآخر."
+   ],
+   "k": 0,
+   "photo": null
+  },
+  "formats": [
+   {
+    "size": 60,
+    "price": 193,
+    "barcode": null,
+    "photo": null
+   }
+  ]
+ },
+ {
+  "slug": "boulardii",
+  "category": "probiotiques",
+  "brand": "California Gold Nutrition",
+  "name": [
+   "Saccharomyces boulardii",
+   "ساكارومايسس بولاردي"
+  ],
+  "desc": [
+   "Levure probiotique, 10 milliards d’UFC pour 2 capsules",
+   "خميرة بروبيوتيك، 10 مليارات وحدة (CFU) في كبسولتين"
+  ],
+  "unit": "caps",
+  "serving": 2,
+  "photos": [],
+  "available": false,
+  "is_new": false,
+  "data": {
+   "c": [
+    [
+     "Saccharomyces boulardii (UFC)",
+     "Saccharomyces boulardii (CFU)",
+     "10 Mrd"
+    ]
+   ],
+   "w": [
+    "Demandez un avis médical en cas d’immunité affaiblie ou de maladie grave.",
+    "استشر طبيبك في حالة ضعف المناعة أو مرض خطير."
+   ],
+   "use": [
+    "2 capsules par jour, avec ou sans repas.",
+    "كبسولتان يومياً، مع الطعام أو بدونه."
+   ],
+   "per": null,
+   "x": [
+    "Les probiotiques sont des micro-organismes vivants. Leur quantité est exprimée en unités formant colonie (UFC). Les effets dépendent des souches et varient d’une personne à l’autre.",
+    "البروبيوتيك كائنات دقيقة حية تُقاس كميتها بوحدات تكوين المستعمرات (CFU). تختلف التأثيرات حسب السلالات ومن شخص لآخر."
+   ],
+   "k": 0,
+   "photo": null
+  },
+  "formats": [
+   {
+    "size": 60,
+    "price": 222,
+    "barcode": "898220014200",
+    "photo": null
+   }
+  ]
+ },
+ {
+  "slug": "akkermansia-30",
+  "category": "probiotiques",
+  "brand": "California Gold Nutrition",
+  "name": [
+   "Akkermansia 30 milliards",
+   "أكرمانسيا 30 مليار"
+  ],
+  "desc": [
+   "Akkermansia muciniphila pasteurisée, 30 milliards d’unités par capsule",
+   "أكرمانسيا موسينيفيلا مبسترة، 30 مليار وحدة في كل كبسولة"
+  ],
+  "unit": "caps",
+  "serving": 1,
+  "photos": [],
+  "available": false,
+  "is_new": false,
+  "data": {
+   "c": [
+    [
+     "Akkermansia muciniphila pasteurisée",
+     "أكرمانسيا موسينيفيلا مبسترة",
+     "150 mg"
+    ],
+    [
+     "Unités (TFU)",
+     "الوحدات (TFU)",
+     "30 Mrd"
+    ]
+   ],
+   "w": [
+    "Demandez un avis médical en cas d’immunité affaiblie ou de maladie grave.",
+    "استشر طبيبك في حالة ضعف المناعة أو مرض خطير."
+   ],
+   "use": [
+    "1 capsule par jour, avec un repas.",
+    "كبسولة واحدة يومياً، مع الطعام."
+   ],
+   "per": null,
+   "x": [
+    "Les probiotiques sont des micro-organismes vivants. Leur quantité est exprimée en unités formant colonie (UFC). Les effets dépendent des souches et varient d’une personne à l’autre.",
+    "البروبيوتيك كائنات دقيقة حية تُقاس كميتها بوحدات تكوين المستعمرات (CFU). تختلف التأثيرات حسب السلالات ومن شخص لآخر."
+   ],
+   "k": 0,
+   "photo": null
+  },
+  "formats": [
+   {
+    "size": 30,
+    "price": 348,
+    "barcode": "898220024872",
+    "photo": null
+   },
+   {
+    "size": 60,
+    "price": 578,
+    "barcode": "898220100064",
+    "photo": null
+   }
+  ]
+ },
+ {
+  "slug": "gommes-inuline",
+  "category": "probiotiques",
+  "brand": "California Gold Nutrition",
+  "name": [
+   "Gommes probiotiques à l’inuline",
+   "علكات بروبيوتيك مع الإينولين"
+  ],
+  "desc": [
+   "Goût fruits rouges",
+   "بنكهة التوت المشكل"
+  ],
+  "unit": "gum",
+  "serving": 0,
+  "photos": [],
+  "available": false,
+  "is_new": false,
+  "data": {
+   "c": [],
+   "w": [
+    "Demandez un avis médical en cas d’immunité affaiblie ou de maladie grave.",
+    "استشر طبيبك في حالة ضعف المناعة أو مرض خطير."
+   ],
+   "use": null,
+   "per": null,
+   "x": [
+    "Les probiotiques sont des micro-organismes vivants. Leur quantité est exprimée en unités formant colonie (UFC). Les effets dépendent des souches et varient d’une personne à l’autre.",
+    "البروبيوتيك كائنات دقيقة حية تُقاس كميتها بوحدات تكوين المستعمرات (CFU). تختلف التأثيرات حسب السلالات ومن شخص لآخر."
+   ],
+   "k": 0,
+   "photo": null
+  },
+  "formats": [
+   {
+    "size": 90,
+    "price": 248,
+    "barcode": null,
+    "photo": null
+   }
+  ]
+ },
+ {
+  "slug": "florassist-balance",
+  "category": "probiotiques",
+  "brand": "Life Extension",
+  "name": [
+   "FLORASSIST Balance",
+   "فلورا أسيست بالانس"
+  ],
+  "desc": [
+   "15 milliards d’UFC par capsule",
+   "15 مليار وحدة (CFU) في كل كبسولة"
+  ],
+  "unit": "caps",
+  "serving": 1,
+  "photos": [],
+  "available": false,
+  "is_new": false,
+  "data": {
+   "c": [
+    [
+     "Cultures totales (UFC)",
+     "إجمالي المزارع (CFU)",
+     "15 Mrd"
+    ]
+   ],
+   "w": [
+    "Demandez un avis médical en cas d’immunité affaiblie ou de maladie grave.",
+    "استشر طبيبك في حالة ضعف المناعة أو مرض خطير."
+   ],
+   "use": null,
+   "per": null,
+   "x": [
+    "Les probiotiques sont des micro-organismes vivants. Leur quantité est exprimée en unités formant colonie (UFC). Les effets dépendent des souches et varient d’une personne à l’autre.",
+    "البروبيوتيك كائنات دقيقة حية تُقاس كميتها بوحدات تكوين المستعمرات (CFU). تختلف التأثيرات حسب السلالات ومن شخص لآخر."
+   ],
+   "k": 0,
+   "photo": null
+  },
+  "formats": [
+   {
+    "size": 30,
+    "price": 301,
+    "barcode": "737870182535",
+    "photo": null
+   }
+  ]
+ },
+ {
+  "slug": "florassist-gut",
+  "category": "probiotiques",
+  "brand": "Life Extension",
+  "name": [
+   "FLORASSIST Youthful Gut",
+   "فلورا أسيست يوثفول غات"
+  ],
+  "desc": [
+   "3 souches, 9 milliards d’UFC et 50 mg de postbiotique",
+   "3 سلالات، 9 مليارات وحدة و50 ملغ من البوستبيوتيك"
+  ],
+  "unit": "caps",
+  "serving": 1,
+  "photos": [],
+  "available": false,
+  "is_new": false,
+  "data": {
+   "c": [
+    [
+     "Cultures totales (UFC)",
+     "إجمالي المزارع (CFU)",
+     "9 Mrd"
+    ],
+    [
+     "Postbiotique",
+     "بوستبيوتيك",
+     "50 mg"
+    ]
+   ],
+   "w": [
+    "Demandez un avis médical en cas d’immunité affaiblie ou de maladie grave.",
+    "استشر طبيبك في حالة ضعف المناعة أو مرض خطير."
+   ],
+   "use": null,
+   "per": null,
+   "x": [
+    "Les probiotiques sont des micro-organismes vivants. Leur quantité est exprimée en unités formant colonie (UFC). Les effets dépendent des souches et varient d’une personne à l’autre.",
+    "البروبيوتيك كائنات دقيقة حية تُقاس كميتها بوحدات تكوين المستعمرات (CFU). تختلف التأثيرات حسب السلالات ومن شخص لآخر."
+   ],
+   "k": 0,
+   "photo": null
+  },
+  "formats": [
+   {
+    "size": 30,
+    "price": 301,
+    "barcode": "737870253938",
+    "photo": null
+   }
+  ]
+ },
+ {
+  "slug": "florassist-mood",
+  "category": "probiotiques",
+  "brand": "Life Extension",
+  "name": [
+   "FLORASSIST Mood Improve",
+   "فلورا أسيست مود إمبروف"
+  ],
+  "desc": [
+   "3 milliards d’UFC par capsule et extrait de safran",
+   "3 مليارات وحدة (CFU) في كل كبسولة ومستخلص الزعفران"
+  ],
+  "unit": "caps",
+  "serving": 1,
+  "photos": [],
+  "available": false,
+  "is_new": false,
+  "data": {
+   "c": [
+    [
+     "Cultures totales (UFC)",
+     "إجمالي المزارع (CFU)",
+     "3 Mrd"
+    ],
+    [
+     "Mélange de probiotiques",
+     "مزيج البروبيوتيك",
+     "357 mg"
+    ],
+    [
+     "Extrait de safran",
+     "مستخلص الزعفران",
+     "inclus"
+    ]
+   ],
+   "w": [
+    "Demandez un avis médical en cas d’immunité affaiblie ou de maladie grave.",
+    "استشر طبيبك في حالة ضعف المناعة أو مرض خطير."
+   ],
+   "use": [
+    "Suivez l’étiquette. Portion : 1 capsule.",
+    "اتبع الملصق. الحصة: كبسولة واحدة."
+   ],
+   "per": null,
+   "x": [
+    "Les probiotiques sont des micro-organismes vivants. Leur quantité est exprimée en unités formant colonie (UFC). Les effets dépendent des souches et varient d’une personne à l’autre.",
+    "البروبيوتيك كائنات دقيقة حية تُقاس كميتها بوحدات تكوين المستعمرات (CFU). تختلف التأثيرات حسب السلالات ومن شخص لآخر."
+   ],
+   "k": 0,
+   "photo": null
+  },
+  "formats": [
+   {
+    "size": 30,
+    "price": 311,
+    "barcode": "737870225034",
+    "photo": null
+   }
+  ]
+ },
+ {
+  "slug": "florassist-femme",
+  "category": "probiotiques",
+  "brand": "Life Extension",
+  "name": [
+   "FLORASSIST Women’s Health",
+   "فلورا أسيست للنساء"
+  ],
+  "desc": [
+   "Probiotique oral pour femme",
+   "بروبيوتيك فموي للنساء"
+  ],
+  "unit": "caps",
+  "serving": 1,
+  "photos": [],
+  "available": false,
+  "is_new": false,
+  "data": {
+   "c": [
+    [
+     "L. plantarum",
+     "L. plantarum",
+     "P17630"
+    ],
+    [
+     "L. helveticus",
+     "L. helveticus",
+     "LAFTI L10"
+    ]
+   ],
+   "w": [
+    "Demandez un avis médical en cas d’immunité affaiblie ou de maladie grave.",
+    "استشر طبيبك في حالة ضعف المناعة أو مرض خطير."
+   ],
+   "use": [
+    "1 capsule par jour.",
+    "كبسولة واحدة يومياً."
+   ],
+   "per": null,
+   "x": [
+    "Les probiotiques sont des micro-organismes vivants. Leur quantité est exprimée en unités formant colonie (UFC). Les effets dépendent des souches et varient d’une personne à l’autre.",
+    "البروبيوتيك كائنات دقيقة حية تُقاس كميتها بوحدات تكوين المستعمرات (CFU). تختلف التأثيرات حسب السلالات ومن شخص لآخر."
+   ],
+   "k": 0,
+   "photo": null
+  },
+  "formats": [
+   {
+    "size": 30,
+    "price": 321,
+    "barcode": "737870250531",
+    "photo": null
+   }
+  ]
+ },
+ {
+  "slug": "florassist-gi",
+  "category": "probiotiques",
+  "brand": "Life Extension",
+  "name": [
+   "FLORASSIST GI Phage",
+   "فلورا أسيست جي آي"
+  ],
+  "desc": [
+   "Probiotiques, postbiotique et 4 bactériophages",
+   "بروبيوتيك وبوستبيوتيك و4 عاثيات"
+  ],
+  "unit": "caps",
+  "serving": 1,
+  "photos": [],
+  "available": false,
+  "is_new": false,
+  "data": {
+   "c": [
+    [
+     "L. paracasei et L. rhamnosus (UFC)",
+     "L. paracasei وL. rhamnosus (CFU)",
+     "1 Mrd"
+    ],
+    [
+     "Postbiotique B. longum ES1",
+     "بوستبيوتيك B. longum ES1",
+     "50 mg"
+    ],
+    [
+     "Mélange TetraPhage",
+     "مزيج TetraPhage",
+     "15 mg"
+    ]
+   ],
+   "w": [
+    "Demandez un avis médical en cas d’immunité affaiblie ou de maladie grave.",
+    "استشر طبيبك في حالة ضعف المناعة أو مرض خطير."
+   ],
+   "use": null,
+   "per": null,
+   "x": [
+    "Les probiotiques sont des micro-organismes vivants. Leur quantité est exprimée en unités formant colonie (UFC). Les effets dépendent des souches et varient d’une personne à l’autre.",
+    "البروبيوتيك كائنات دقيقة حية تُقاس كميتها بوحدات تكوين المستعمرات (CFU). تختلف التأثيرات حسب السلالات ومن شخص لآخر."
+   ],
+   "k": 0,
+   "photo": null
+  },
+  "formats": [
+   {
+    "size": 30,
+    "price": 382,
+    "barcode": "737870212539",
+    "photo": null
+   }
+  ]
+ },
+ {
+  "slug": "florassist-heart",
+  "category": "probiotiques",
+  "brand": "Life Extension",
+  "name": [
+   "FLORASSIST Heart Health",
+   "فلورا أسيست هارت"
+  ],
+  "desc": [
+   "L. reuteri NCIMB 30242, 2,5 milliards d’UFC par capsule",
+   "L. reuteri NCIMB 30242، ‏2.5 مليار وحدة في كل كبسولة"
+  ],
+  "unit": "caps",
+  "serving": 1,
+  "photos": [],
+  "available": false,
+  "is_new": false,
+  "data": {
+   "c": [
+    [
+     "L. reuteri (UFC)",
+     "L. reuteri (CFU)",
+     "2,5 Mrd"
+    ]
+   ],
+   "w": [
+    "Demandez un avis médical en cas d’immunité affaiblie ou de maladie grave.",
+    "استشر طبيبك في حالة ضعف المناعة أو مرض خطير."
+   ],
+   "use": null,
+   "per": null,
+   "x": [
+    "Les probiotiques sont des micro-organismes vivants. Leur quantité est exprimée en unités formant colonie (UFC). Les effets dépendent des souches et varient d’une personne à l’autre.",
+    "البروبيوتيك كائنات دقيقة حية تُقاس كميتها بوحدات تكوين المستعمرات (CFU). تختلف التأثيرات حسب السلالات ومن شخص لآخر."
+   ],
+   "k": 0,
+   "photo": null
+  },
+  "formats": [
+   {
+    "size": 60,
+    "price": 321,
+    "barcode": "737870182160",
+    "photo": null
+   }
+  ]
+ },
+ {
+  "slug": "florassist-nasal",
+  "category": "probiotiques",
+  "brand": "Life Extension",
+  "name": [
+   "FLORASSIST Immune et Nasal",
+   "فلورا أسيست إميون ونازال"
+  ],
+  "desc": [
+   "EpiCor 500 mg et L. rhamnosus CRL-1505",
+   "EpiCor ‏500 ملغ وL. rhamnosus CRL-1505"
+  ],
+  "unit": "caps",
+  "serving": 1,
+  "photos": [],
+  "available": false,
+  "is_new": false,
+  "data": {
+   "c": [
+    [
+     "EpiCor",
+     "EpiCor",
+     "500 mg"
+    ],
+    [
+     "L. rhamnosus CRL-1505",
+     "L. rhamnosus CRL-1505",
+     "50 mg"
+    ]
+   ],
+   "w": [
+    "Demandez un avis médical en cas d’immunité affaiblie ou de maladie grave.",
+    "استشر طبيبك في حالة ضعف المناعة أو مرض خطير."
+   ],
+   "use": [
+    "1 capsule par jour.",
+    "كبسولة واحدة يومياً."
+   ],
+   "per": null,
+   "x": [
+    "Les probiotiques sont des micro-organismes vivants. Leur quantité est exprimée en unités formant colonie (UFC). Les effets dépendent des souches et varient d’une personne à l’autre.",
+    "البروبيوتيك كائنات دقيقة حية تُقاس كميتها بوحدات تكوين المستعمرات (CFU). تختلف التأثيرات حسب السلالات ومن شخص لآخر."
+   ],
+   "k": 0,
+   "photo": null
+  },
+  "formats": [
+   {
+    "size": 30,
+    "price": 241,
+    "barcode": "737870220831",
+    "photo": null
+   }
+  ]
+ },
+ {
+  "slug": "florassist-liver",
+  "category": "probiotiques",
+  "brand": "Life Extension",
+  "name": [
+   "FLORASSIST Liver Restore",
+   "فلورا أسيست ليفر ريستور"
+  ],
+  "desc": [
+   "Prébiotique et probiotique, portion de 2 capsules",
+   "بريبيوتيك وبروبيوتيك، الحصة كبسولتان"
+  ],
+  "unit": "caps",
+  "serving": 2,
+  "photos": [],
+  "available": false,
+  "is_new": false,
+  "data": {
+   "c": [],
+   "w": [
+    "Demandez un avis médical en cas d’immunité affaiblie ou de maladie grave.",
+    "استشر طبيبك في حالة ضعف المناعة أو مرض خطير."
+   ],
+   "use": [
+    "2 capsules par jour.",
+    "كبسولتان يومياً."
+   ],
+   "per": null,
+   "x": [
+    "Les probiotiques sont des micro-organismes vivants. Leur quantité est exprimée en unités formant colonie (UFC). Les effets dépendent des souches et varient d’une personne à l’autre.",
+    "البروبيوتيك كائنات دقيقة حية تُقاس كميتها بوحدات تكوين المستعمرات (CFU). تختلف التأثيرات حسب السلالات ومن شخص لآخر."
+   ],
+   "k": 0,
+   "photo": null
+  },
+  "formats": [
+   {
+    "size": 60,
+    "price": 211,
+    "barcode": "737870240266",
+    "photo": null
+   }
+  ]
+ },
+ {
+  "slug": "d3-400",
+  "category": "vitamines",
+  "brand": "NOW Foods",
+  "name": [
+   "Vitamine D3 400 UI",
+   "فيتامين D3 ‏400 وحدة"
+  ],
+  "desc": [
+   "400 UI (10 mcg) de vitamine D3 par capsule molle",
+   "400 وحدة دولية (10 مكغ) من فيتامين D3 في كل كبسولة"
+  ],
+  "unit": "soft",
+  "serving": 1,
+  "photos": [],
+  "available": false,
+  "is_new": false,
+  "data": {
+   "c": [
+    [
+     "Vitamine D3",
+     "فيتامين D3",
+     "10 mcg"
+    ]
+   ],
+   "w": [
+    "La vitamine D s’accumule dans le corps. Au-delà de 4000 UI par jour, un suivi médical est nécessaire. La vitamine K2 est déconseillée avec les anticoagulants sans avis médical.",
+    "يتراكم فيتامين D في الجسم. تتطلب الجرعات التي تتجاوز 4000 وحدة يومياً متابعة طبية. لا يُنصح بفيتامين K2 مع مضادات التخثر دون استشارة الطبيب."
+   ],
+   "use": null,
+   "per": null,
+   "x": [
+    "La vitamine D est produite par la peau au soleil et reste rare dans l’alimentation. Elle aide l’organisme à absorber le calcium et participe au maintien des os et des muscles.",
+    "ينتج الجلد فيتامين D عند التعرض للشمس، وهو نادر في الغذاء. يساعد الجسم على امتصاص الكالسيوم ويساهم في الحفاظ على العظام والعضلات."
+   ],
+   "k": 0,
+   "photo": null
+  },
+  "formats": [
+   {
+    "size": 180,
+    "price": 107,
+    "barcode": "733739003645",
+    "photo": null
+   }
+  ]
+ },
+ {
+  "slug": "d3-1000",
+  "category": "vitamines",
+  "brand": "NOW Foods",
+  "name": [
+   "Vitamine D3 1000 UI",
+   "فيتامين D3 ‏1000 وحدة"
+  ],
+  "desc": [
+   "1000 UI (25 mcg) de vitamine D3 par capsule molle",
+   "1000 وحدة دولية (25 مكغ) من فيتامين D3 في كل كبسولة"
+  ],
+  "unit": "soft",
+  "serving": 1,
+  "photos": [],
+  "available": false,
+  "is_new": false,
+  "data": {
+   "c": [
+    [
+     "Vitamine D3",
+     "فيتامين D3",
+     "25 mcg"
+    ]
+   ],
+   "w": [
+    "La vitamine D s’accumule dans le corps. Au-delà de 4000 UI par jour, un suivi médical est nécessaire. La vitamine K2 est déconseillée avec les anticoagulants sans avis médical.",
+    "يتراكم فيتامين D في الجسم. تتطلب الجرعات التي تتجاوز 4000 وحدة يومياً متابعة طبية. لا يُنصح بفيتامين K2 مع مضادات التخثر دون استشارة الطبيب."
+   ],
+   "use": null,
+   "per": null,
+   "x": [
+    "La vitamine D est produite par la peau au soleil et reste rare dans l’alimentation. Elle aide l’organisme à absorber le calcium et participe au maintien des os et des muscles.",
+    "ينتج الجلد فيتامين D عند التعرض للشمس، وهو نادر في الغذاء. يساعد الجسم على امتصاص الكالسيوم ويساهم في الحفاظ على العظام والعضلات."
+   ],
+   "k": 0,
+   "photo": null
+  },
+  "formats": [
+   {
+    "size": 180,
+    "price": 120,
+    "barcode": "733739003652",
+    "photo": null
+   },
+   {
+    "size": 360,
+    "price": 227,
+    "barcode": "733739003751",
+    "photo": null
+   }
+  ]
+ },
+ {
+  "slug": "d3-2000",
+  "category": "vitamines",
+  "brand": "NOW Foods",
+  "name": [
+   "Vitamine D3 2000 UI",
+   "فيتامين D3 ‏2000 وحدة"
+  ],
+  "desc": [
+   "2000 UI (50 mcg) de vitamine D3 par capsule molle",
+   "2000 وحدة دولية (50 مكغ) من فيتامين D3 في كل كبسولة"
+  ],
+  "unit": "soft",
+  "serving": 1,
+  "photos": [],
+  "available": false,
+  "is_new": false,
+  "data": {
+   "c": [
+    [
+     "Vitamine D3",
+     "فيتامين D3",
+     "50 mcg"
+    ]
+   ],
+   "w": [
+    "La vitamine D s’accumule dans le corps. Au-delà de 4000 UI par jour, un suivi médical est nécessaire. La vitamine K2 est déconseillée avec les anticoagulants sans avis médical.",
+    "يتراكم فيتامين D في الجسم. تتطلب الجرعات التي تتجاوز 4000 وحدة يومياً متابعة طبية. لا يُنصح بفيتامين K2 مع مضادات التخثر دون استشارة الطبيب."
+   ],
+   "use": null,
+   "per": null,
+   "x": [
+    "La vitamine D est produite par la peau au soleil et reste rare dans l’alimentation. Elle aide l’organisme à absorber le calcium et participe au maintien des os et des muscles.",
+    "ينتج الجلد فيتامين D عند التعرض للشمس، وهو نادر في الغذاء. يساعد الجسم على امتصاص الكالسيوم ويساهم في الحفاظ على العظام والعضلات."
+   ],
+   "k": 0,
+   "photo": null
+  },
+  "formats": [
+   {
+    "size": 30,
+    "price": 67,
+    "barcode": "733739003553",
+    "photo": null
+   },
+   {
+    "size": 120,
+    "price": 120,
+    "barcode": "733739003676",
+    "photo": null
+   },
+   {
+    "size": 180,
+    "price": 174,
+    "barcode": "733739703675",
+    "photo": null
+   },
+   {
+    "size": 240,
+    "price": 227,
+    "barcode": "733739003775",
+    "photo": null
+   }
+  ]
+ },
+ {
+  "slug": "d3-2500",
+  "category": "vitamines",
+  "brand": "NOW Foods",
+  "name": [
+   "Vitamine D3 2500 UI",
+   "فيتامين D3 ‏2500 وحدة"
+  ],
+  "desc": [
+   "2500 UI (62,5 mcg) de vitamine D3 par capsule molle",
+   "2500 وحدة دولية (62,5 مكغ) من فيتامين D3 في كل كبسولة"
+  ],
+  "unit": "soft",
+  "serving": 1,
+  "photos": [],
+  "available": false,
+  "is_new": false,
+  "data": {
+   "c": [
+    [
+     "Vitamine D3",
+     "فيتامين D3",
+     "62,5 mcg"
+    ]
+   ],
+   "w": [
+    "La vitamine D s’accumule dans le corps. Au-delà de 4000 UI par jour, un suivi médical est nécessaire. La vitamine K2 est déconseillée avec les anticoagulants sans avis médical.",
+    "يتراكم فيتامين D في الجسم. تتطلب الجرعات التي تتجاوز 4000 وحدة يومياً متابعة طبية. لا يُنصح بفيتامين K2 مع مضادات التخثر دون استشارة الطبيب."
+   ],
+   "use": null,
+   "per": null,
+   "x": [
+    "La vitamine D est produite par la peau au soleil et reste rare dans l’alimentation. Elle aide l’organisme à absorber le calcium et participe au maintien des os et des muscles.",
+    "ينتج الجلد فيتامين D عند التعرض للشمس، وهو نادر في الغذاء. يساعد الجسم على امتصاص الكالسيوم ويساهم في الحفاظ على العظام والعضلات."
+   ],
+   "k": 0,
+   "photo": null
+  },
+  "formats": [
+   {
+    "size": 180,
+    "price": 214,
+    "barcode": "733739003560",
+    "photo": null
+   }
+  ]
+ },
+ {
+  "slug": "d3-5000",
+  "category": "vitamines",
+  "brand": "NOW Foods",
+  "name": [
+   "Vitamine D3 5000 UI",
+   "فيتامين D3 ‏5000 وحدة"
+  ],
+  "desc": [
+   "5000 UI (125 mcg) de vitamine D3 par capsule molle",
+   "5000 وحدة دولية (125 مكغ) من فيتامين D3 في كل كبسولة"
+  ],
+  "unit": "soft",
+  "serving": 1,
+  "photos": [],
+  "available": false,
+  "is_new": false,
+  "data": {
+   "c": [
+    [
+     "Vitamine D3",
+     "فيتامين D3",
+     "125 mcg"
+    ]
+   ],
+   "w": [
+    "La vitamine D s’accumule dans le corps. Au-delà de 4000 UI par jour, un suivi médical est nécessaire. La vitamine K2 est déconseillée avec les anticoagulants sans avis médical.",
+    "يتراكم فيتامين D في الجسم. تتطلب الجرعات التي تتجاوز 4000 وحدة يومياً متابعة طبية. لا يُنصح بفيتامين K2 مع مضادات التخثر دون استشارة الطبيب."
+   ],
+   "use": null,
+   "per": null,
+   "x": [
+    "La vitamine D est produite par la peau au soleil et reste rare dans l’alimentation. Elle aide l’organisme à absorber le calcium et participe au maintien des os et des muscles.",
+    "ينتج الجلد فيتامين D عند التعرض للشمس، وهو نادر في الغذاء. يساعد الجسم على امتصاص الكالسيوم ويساهم في الحفاظ على العظام والعضلات."
+   ],
+   "k": 0,
+   "photo": null
+  },
+  "formats": [
+   {
+    "size": 30,
+    "price": 80,
+    "barcode": "733739003744",
+    "photo": null
+   },
+   {
+    "size": 120,
+    "price": 174,
+    "barcode": "733739003720",
+    "photo": null
+   },
+   {
+    "size": 180,
+    "price": 241,
+    "barcode": "733739703729",
+    "photo": null
+   },
+   {
+    "size": 240,
+    "price": 308,
+    "barcode": "733739003737",
+    "photo": null
+   }
+  ]
+ },
+ {
+  "slug": "d3-k2",
+  "category": "vitamines",
+  "brand": "NOW Foods",
+  "name": [
+   "Vitamine D3 et K2",
+   "فيتامين D3 وK2"
+  ],
+  "desc": [
+   "1000 UI de D3 et 45 mcg de K2 par capsule",
+   "1000 وحدة من D3 و45 مكغ من K2 في كل كبسولة"
+  ],
+  "unit": "caps",
+  "serving": 1,
+  "photos": [],
+  "available": false,
+  "is_new": true,
+  "data": {
+   "c": [
+    [
+     "Vitamine D3",
+     "فيتامين D3",
+     "25 mcg"
+    ],
+    [
+     "Vitamine K2 (MK-4)",
+     "فيتامين K2 (MK-4)",
+     "45 mcg"
+    ]
+   ],
+   "w": [
+    "La vitamine D s’accumule dans le corps. Au-delà de 4000 UI par jour, un suivi médical est nécessaire. La vitamine K2 est déconseillée avec les anticoagulants sans avis médical.",
+    "يتراكم فيتامين D في الجسم. تتطلب الجرعات التي تتجاوز 4000 وحدة يومياً متابعة طبية. لا يُنصح بفيتامين K2 مع مضادات التخثر دون استشارة الطبيب."
+   ],
+   "use": null,
+   "per": null,
+   "x": [
+    "La vitamine D est produite par la peau au soleil et reste rare dans l’alimentation. Elle aide l’organisme à absorber le calcium et participe au maintien des os et des muscles.",
+    "ينتج الجلد فيتامين D عند التعرض للشمس، وهو نادر في الغذاء. يساعد الجسم على امتصاص الكالسيوم ويساهم في الحفاظ على العظام والعضلات."
+   ],
+   "k": 0,
+   "photo": null
+  },
+  "formats": [
+   {
+    "size": 120,
+    "price": 201,
+    "barcode": "733739003690",
+    "photo": null
+   },
+   {
+    "size": 180,
+    "price": 268,
+    "barcode": "733739703699",
+    "photo": null
+   },
+   {
+    "size": 240,
+    "price": 375,
+    "barcode": "733739003928",
+    "photo": null
+   }
+  ]
+ },
+ {
+  "slug": "d3-k2-croquer",
+  "category": "vitamines",
+  "brand": "NOW Foods",
+  "name": [
+   "D3 et K2 à croquer",
+   "D3 وK2 للمضغ"
+  ],
+  "desc": [
+   "5000 UI de D3 et 90 mcg de K2 par comprimé à croquer",
+   "5000 وحدة من D3 و90 مكغ من K2 في كل قرص للمضغ"
+  ],
+  "unit": "tabs",
+  "serving": 1,
+  "photos": [],
+  "available": false,
+  "is_new": false,
+  "data": {
+   "c": [
+    [
+     "Vitamine D3",
+     "فيتامين D3",
+     "125 mcg"
+    ],
+    [
+     "Vitamine K2 (MK-7)",
+     "فيتامين K2 (MK-7)",
+     "90 mcg"
+    ]
+   ],
+   "w": [
+    "La vitamine D s’accumule dans le corps. Au-delà de 4000 UI par jour, un suivi médical est nécessaire. La vitamine K2 est déconseillée avec les anticoagulants sans avis médical.",
+    "يتراكم فيتامين D في الجسم. تتطلب الجرعات التي تتجاوز 4000 وحدة يومياً متابعة طبية. لا يُنصح بفيتامين K2 مع مضادات التخثر دون استشارة الطبيب."
+   ],
+   "use": null,
+   "per": null,
+   "x": [
+    "La vitamine D est produite par la peau au soleil et reste rare dans l’alimentation. Elle aide l’organisme à absorber le calcium et participe au maintien des os et des muscles.",
+    "ينتج الجلد فيتامين D عند التعرض للشمس، وهو نادر في الغذاء. يساعد الجسم على امتصاص الكالسيوم ويساهم في الحفاظ على العظام والعضلات."
+   ],
+   "k": 0,
+   "photo": null
+  },
+  "formats": [
+   {
+    "size": 90,
+    "price": 402,
+    "barcode": "733739003898",
+    "photo": null
+   }
+  ]
+ },
+ {
+  "slug": "c-1000-comprimes",
+  "category": "vitamines",
+  "brand": "NOW Foods",
+  "name": [
+   "Vitamine C 1000 comprimés",
+   "فيتامين C ‏1000 أقراص"
+  ],
+  "desc": [
+   "1000 mg de vitamine C par comprimé",
+   "1000 ملغ من فيتامين C في كل قرص"
+  ],
+  "unit": "tabs",
+  "serving": 1,
+  "photos": [],
+  "available": false,
+  "is_new": false,
+  "data": {
+   "c": [
+    [
+     "Vitamine C",
+     "فيتامين C",
+     "1000 mg"
+    ]
+   ],
+   "w": [
+    "De fortes doses peuvent provoquer des troubles digestifs. Demandez un avis médical en cas de calculs rénaux ou d’excès de fer.",
+    "قد تسبب الجرعات العالية اضطرابات هضمية. استشر طبيبك في حالة حصى الكلى أو زيادة الحديد."
+   ],
+   "use": null,
+   "per": null,
+   "x": [
+    "La vitamine C est nécessaire à la fabrication du collagène et au fonctionnement normal du système immunitaire. L’organisme ne la stocke pas longtemps.",
+    "فيتامين C ضروري لإنتاج الكولاجين ولعمل جهاز المناعة بشكل طبيعي، ولا يخزنه الجسم لفترة طويلة."
+   ],
+   "k": 0,
+   "photo": null
+  },
+  "formats": [
+   {
+    "size": 100,
+    "price": 201,
+    "barcode": "733739006851",
+    "photo": null
+   },
+   {
+    "size": 250,
+    "price": 428,
+    "barcode": "733739006875",
+    "photo": null
+   }
+  ]
+ },
+ {
+  "slug": "c-1000-prolongee",
+  "category": "vitamines",
+  "brand": "NOW Foods",
+  "name": [
+   "Vitamine C 1000 libération prolongée",
+   "فيتامين C ‏1000 ممتد المفعول"
+  ],
+  "desc": [
+   "1000 mg, libération progressive, avec cynorrhodon",
+   "1000 ملغ بإطلاق تدريجي، مع ثمر الورد"
+  ],
+  "unit": "tabs",
+  "serving": 1,
+  "photos": [],
+  "available": false,
+  "is_new": false,
+  "data": {
+   "c": [
+    [
+     "Vitamine C",
+     "فيتامين C",
+     "1000 mg"
+    ],
+    [
+     "Cynorrhodon",
+     "ثمر الورد",
+     "inclus"
+    ]
+   ],
+   "w": [
+    "De fortes doses peuvent provoquer des troubles digestifs. Demandez un avis médical en cas de calculs rénaux ou d’excès de fer.",
+    "قد تسبب الجرعات العالية اضطرابات هضمية. استشر طبيبك في حالة حصى الكلى أو زيادة الحديد."
+   ],
+   "use": null,
+   "per": null,
+   "x": [
+    "La vitamine C est nécessaire à la fabrication du collagène et au fonctionnement normal du système immunitaire. L’organisme ne la stocke pas longtemps.",
+    "فيتامين C ضروري لإنتاج الكولاجين ولعمل جهاز المناعة بشكل طبيعي، ولا يخزنه الجسم لفترة طويلة."
+   ],
+   "k": 0,
+   "photo": null
+  },
+  "formats": [
+   {
+    "size": 60,
+    "price": 134,
+    "barcode": "733739006790",
+    "photo": null
+   },
+   {
+    "size": 100,
+    "price": 201,
+    "barcode": "733739006806",
+    "photo": null
+   },
+   {
+    "size": 250,
+    "price": 428,
+    "barcode": "733739006820",
+    "photo": null
+   }
+  ]
+ },
+ {
+  "slug": "c-1000-capsules",
+  "category": "vitamines",
+  "brand": "NOW Foods",
+  "name": [
+   "Vitamine C 1000 capsules",
+   "فيتامين C ‏1000 كبسولات"
+  ],
+  "desc": [
+   "1000 mg de vitamine C, capsules végétales",
+   "1000 ملغ من فيتامين C، كبسولات نباتية"
+  ],
+  "unit": "caps",
+  "serving": 0,
+  "photos": [],
+  "available": false,
+  "is_new": false,
+  "data": {
+   "c": [
+    [
+     "Vitamine C",
+     "فيتامين C",
+     "1000 mg"
+    ]
+   ],
+   "w": [
+    "De fortes doses peuvent provoquer des troubles digestifs. Demandez un avis médical en cas de calculs rénaux ou d’excès de fer.",
+    "قد تسبب الجرعات العالية اضطرابات هضمية. استشر طبيبك في حالة حصى الكلى أو زيادة الحديد."
+   ],
+   "use": null,
+   "per": null,
+   "x": [
+    "La vitamine C est nécessaire à la fabrication du collagène et au fonctionnement normal du système immunitaire. L’organisme ne la stocke pas longtemps.",
+    "فيتامين C ضروري لإنتاج الكولاجين ولعمل جهاز المناعة بشكل طبيعي، ولا يخزنه الجسم لفترة طويلة."
+   ],
+   "k": 0,
+   "photo": null
+  },
+  "formats": [
+   {
+    "size": 30,
+    "price": 94,
+    "barcode": null,
+    "photo": null
+   },
+   {
+    "size": 100,
+    "price": 201,
+    "barcode": null,
+    "photo": null
+   },
+   {
+    "size": 250,
+    "price": 428,
+    "barcode": null,
+    "photo": null
+   },
+   {
+    "size": 500,
+    "price": 803,
+    "barcode": null,
+    "photo": null
+   }
+  ]
+ },
+ {
+  "slug": "c-1000-complexe",
+  "category": "vitamines",
+  "brand": "NOW Foods",
+  "name": [
+   "Vitamine C 1000 complexe tamponné",
+   "فيتامين C ‏1000 مركّب مخفف الحموضة"
+  ],
+  "desc": [
+   "Forme tamponnée, moins acide pour l’estomac",
+   "تركيبة أقل حموضة للمعدة"
+  ],
+  "unit": "tabs",
+  "serving": 1,
+  "photos": [],
+  "available": false,
+  "is_new": false,
+  "data": {
+   "c": [
+    [
+     "Vitamine C",
+     "فيتامين C",
+     "1000 mg"
+    ]
+   ],
+   "w": [
+    "De fortes doses peuvent provoquer des troubles digestifs. Demandez un avis médical en cas de calculs rénaux ou d’excès de fer.",
+    "قد تسبب الجرعات العالية اضطرابات هضمية. استشر طبيبك في حالة حصى الكلى أو زيادة الحديد."
+   ],
+   "use": null,
+   "per": null,
+   "x": [
+    "La vitamine C est nécessaire à la fabrication du collagène et au fonctionnement normal du système immunitaire. L’organisme ne la stocke pas longtemps.",
+    "فيتامين C ضروري لإنتاج الكولاجين ولعمل جهاز المناعة بشكل طبيعي، ولا يخزنه الجسم لفترة طويلة."
+   ],
+   "k": 0,
+   "photo": null
+  },
+  "formats": [
+   {
+    "size": 90,
+    "price": 268,
+    "barcode": "733739007001",
+    "photo": null
+   },
+   {
+    "size": 180,
+    "price": 482,
+    "barcode": "733739007025",
+    "photo": null
+   }
+  ]
+ },
+ {
+  "slug": "c-500-comprimes",
+  "category": "vitamines",
+  "brand": "NOW Foods",
+  "name": [
+   "Vitamine C 500 comprimés",
+   "فيتامين C ‏500 أقراص"
+  ],
+  "desc": [
+   "500 mg de vitamine C par comprimé",
+   "500 ملغ من فيتامين C في كل قرص"
+  ],
+  "unit": "tabs",
+  "serving": 1,
+  "photos": [],
+  "available": false,
+  "is_new": false,
+  "data": {
+   "c": [
+    [
+     "Vitamine C",
+     "فيتامين C",
+     "500 mg"
+    ]
+   ],
+   "w": [
+    "De fortes doses peuvent provoquer des troubles digestifs. Demandez un avis médical en cas de calculs rénaux ou d’excès de fer.",
+    "قد تسبب الجرعات العالية اضطرابات هضمية. استشر طبيبك في حالة حصى الكلى أو زيادة الحديد."
+   ],
+   "use": null,
+   "per": null,
+   "x": [
+    "La vitamine C est nécessaire à la fabrication du collagène et au fonctionnement normal du système immunitaire. L’organisme ne la stocke pas longtemps.",
+    "فيتامين C ضروري لإنتاج الكولاجين ولعمل جهاز المناعة بشكل طبيعي، ولا يخزنه الجسم لفترة طويلة."
+   ],
+   "k": 0,
+   "photo": null
+  },
+  "formats": [
+   {
+    "size": 100,
+    "price": 120,
+    "barcode": "733739006707",
+    "photo": null
+   },
+   {
+    "size": 250,
+    "price": 254,
+    "barcode": "733739006721",
+    "photo": null
+   }
+  ]
+ },
+ {
+  "slug": "c-500-ascorbate",
+  "category": "vitamines",
+  "brand": "NOW Foods",
+  "name": [
+   "Vitamine C 500 ascorbate de calcium",
+   "فيتامين C ‏500 أسكوربات الكالسيوم"
+  ],
+  "desc": [
+   "Forme non acide liée au calcium",
+   "شكل غير حمضي مرتبط بالكالسيوم"
+  ],
+  "unit": "caps",
+  "serving": 1,
+  "photos": [],
+  "available": false,
+  "is_new": false,
+  "data": {
+   "c": [
+    [
+     "Vitamine C",
+     "فيتامين C",
+     "500 mg"
+    ]
+   ],
+   "w": [
+    "De fortes doses peuvent provoquer des troubles digestifs. Demandez un avis médical en cas de calculs rénaux ou d’excès de fer.",
+    "قد تسبب الجرعات العالية اضطرابات هضمية. استشر طبيبك في حالة حصى الكلى أو زيادة الحديد."
+   ],
+   "use": null,
+   "per": null,
+   "x": [
+    "La vitamine C est nécessaire à la fabrication du collagène et au fonctionnement normal du système immunitaire. L’organisme ne la stocke pas longtemps.",
+    "فيتامين C ضروري لإنتاج الكولاجين ولعمل جهاز المناعة بشكل طبيعي، ولا يخزنه الجسم لفترة طويلة."
+   ],
+   "k": 0,
+   "photo": null
+  },
+  "formats": [
+   {
+    "size": 100,
+    "price": 161,
+    "barcode": "733739006769",
+    "photo": null
+   },
+   {
+    "size": 250,
+    "price": 335,
+    "barcode": "733739006776",
+    "photo": null
+   }
+  ]
+ },
+ {
+  "slug": "c-500-orange",
+  "category": "vitamines",
+  "brand": "NOW Foods",
+  "name": [
+   "Vitamine C 500 à croquer orange",
+   "فيتامين C ‏500 للمضغ بالبرتقال"
+  ],
+  "desc": [
+   "Comprimés à croquer goût orange",
+   "أقراص للمضغ بنكهة البرتقال"
+  ],
+  "unit": "tabs",
+  "serving": 0,
+  "photos": [],
+  "available": false,
+  "is_new": false,
+  "data": {
+   "c": [
+    [
+     "Vitamine C",
+     "فيتامين C",
+     "500 mg"
+    ]
+   ],
+   "w": [
+    "De fortes doses peuvent provoquer des troubles digestifs. Demandez un avis médical en cas de calculs rénaux ou d’excès de fer.",
+    "قد تسبب الجرعات العالية اضطرابات هضمية. استشر طبيبك في حالة حصى الكلى أو زيادة الحديد."
+   ],
+   "use": null,
+   "per": null,
+   "x": [
+    "La vitamine C est nécessaire à la fabrication du collagène et au fonctionnement normal du système immunitaire. L’organisme ne la stocke pas longtemps.",
+    "فيتامين C ضروري لإنتاج الكولاجين ولعمل جهاز المناعة بشكل طبيعي، ولا يخزنه الجسم لفترة طويلة."
+   ],
+   "k": 0,
+   "photo": null
+  },
+  "formats": [
+   {
+    "size": 100,
+    "price": 227,
+    "barcode": null,
+    "photo": null
+   }
+  ]
+ },
+ {
+  "slug": "c-1000-zinc",
+  "category": "vitamines",
+  "brand": "NOW Foods",
+  "name": [
+   "Vitamine C 1000 et zinc",
+   "فيتامين C ‏1000 وزنك"
+  ],
+  "desc": [
+   "1000 mg de vitamine C et 15 mg de zinc bisglycinate",
+   "1000 ملغ من فيتامين C و15 ملغ من الزنك"
+  ],
+  "unit": "caps",
+  "serving": 1,
+  "photos": [],
+  "available": false,
+  "is_new": true,
+  "data": {
+   "c": [
+    [
+     "Vitamine C",
+     "فيتامين C",
+     "1000 mg"
+    ],
+    [
+     "Zinc (bisglycinate)",
+     "زنك (بيسغليسينات)",
+     "15 mg"
+    ]
+   ],
+   "w": [
+    "De fortes doses peuvent provoquer des troubles digestifs. Demandez un avis médical en cas de calculs rénaux ou d’excès de fer.",
+    "قد تسبب الجرعات العالية اضطرابات هضمية. استشر طبيبك في حالة حصى الكلى أو زيادة الحديد."
+   ],
+   "use": null,
+   "per": null,
+   "x": [
+    "La vitamine C est nécessaire à la fabrication du collagène et au fonctionnement normal du système immunitaire. L’organisme ne la stocke pas longtemps.",
+    "فيتامين C ضروري لإنتاج الكولاجين ولعمل جهاز المناعة بشكل طبيعي، ولا يخزنه الجسم لفترة طويلة."
+   ],
+   "k": 0,
+   "photo": null
+  },
+  "formats": [
+   {
+    "size": 90,
+    "price": 214,
+    "barcode": "733739006943",
+    "photo": null
+   },
+   {
+    "size": 180,
+    "price": 375,
+    "barcode": "733739006950",
+    "photo": null
+   }
+  ]
+ },
+ {
+  "slug": "zinc-picolinate",
+  "category": "mineraux",
+  "brand": "NOW Foods",
+  "name": [
+   "Zinc picolinate 50 mg",
+   "زنك بيكولينات 50 ملغ"
+  ],
+  "desc": [
+   "50 mg de zinc par capsule",
+   "50 ملغ من الزنك في كل كبسولة"
+  ],
+  "unit": "caps",
+  "serving": 1,
+  "photos": [],
+  "available": false,
+  "is_new": true,
+  "data": {
+   "c": [
+    [
+     "Zinc (picolinate)",
+     "زنك (بيكولينات)",
+     "50 mg"
+    ]
+   ],
+   "w": [
+    "Ne pas prendre plus de 25 à 40 mg de zinc par jour sur la durée sans avis médical. Peut gêner l’absorption du cuivre et de certains antibiotiques.",
+    "لا تتجاوز 25 إلى 40 ملغ من الزنك يومياً لفترة طويلة دون استشارة الطبيب. قد يعيق امتصاص النحاس وبعض المضادات الحيوية."
+   ],
+   "use": null,
+   "per": null,
+   "x": [
+    "Le zinc est un minéral essentiel. Il participe au système immunitaire, à la peau et au fonctionnement de nombreuses enzymes.",
+    "الزنك معدن أساسي يساهم في عمل جهاز المناعة وصحة الجلد ونشاط العديد من الإنزيمات."
+   ],
+   "k": 0,
+   "photo": null
+  },
+  "formats": [
+   {
+    "size": 30,
+    "price": 80,
+    "barcode": "733739015495",
+    "photo": null
+   },
+   {
+    "size": 60,
+    "price": 134,
+    "barcode": "733739015501",
+    "photo": null
+   },
+   {
+    "size": 120,
+    "price": 241,
+    "barcode": "733739015525",
+    "photo": null
+   }
+  ]
+ },
+ {
+  "slug": "zinc-glycinate",
+  "category": "mineraux",
+  "brand": "NOW Foods",
+  "name": [
+   "Zinc glycinate",
+   "زنك غليسينات"
+  ],
+  "desc": [
+   "Zinc lié à la glycine, en capsules molles",
+   "زنك مرتبط بالغليسين في كبسولات هلامية"
+  ],
+  "unit": "soft",
+  "serving": 1,
+  "photos": [],
+  "available": false,
+  "is_new": false,
+  "data": {
+   "c": [],
+   "w": [
+    "Ne pas prendre plus de 25 à 40 mg de zinc par jour sur la durée sans avis médical. Peut gêner l’absorption du cuivre et de certains antibiotiques.",
+    "لا تتجاوز 25 إلى 40 ملغ من الزنك يومياً لفترة طويلة دون استشارة الطبيب. قد يعيق امتصاص النحاس وبعض المضادات الحيوية."
+   ],
+   "use": null,
+   "per": null,
+   "x": [
+    "Le zinc est un minéral essentiel. Il participe au système immunitaire, à la peau et au fonctionnement de nombreuses enzymes.",
+    "الزنك معدن أساسي يساهم في عمل جهاز المناعة وصحة الجلد ونشاط العديد من الإنزيمات."
+   ],
+   "k": 0,
+   "photo": null
+  },
+  "formats": [
+   {
+    "size": 120,
+    "price": 241,
+    "barcode": "733739015549",
+    "photo": null
+   }
+  ]
+ },
+ {
+  "slug": "zinc-50",
+  "category": "mineraux",
+  "brand": "NOW Foods",
+  "name": [
+   "Zinc 50 mg comprimés",
+   "زنك 50 ملغ أقراص"
+  ],
+  "desc": [
+   "50 mg de zinc par comprimé",
+   "50 ملغ من الزنك في كل قرص"
+  ],
+  "unit": "tabs",
+  "serving": 1,
+  "photos": [],
+  "available": false,
+  "is_new": false,
+  "data": {
+   "c": [
+    [
+     "Zinc",
+     "زنك",
+     "50 mg"
+    ]
+   ],
+   "w": [
+    "Ne pas prendre plus de 25 à 40 mg de zinc par jour sur la durée sans avis médical. Peut gêner l’absorption du cuivre et de certains antibiotiques.",
+    "لا تتجاوز 25 إلى 40 ملغ من الزنك يومياً لفترة طويلة دون استشارة الطبيب. قد يعيق امتصاص النحاس وبعض المضادات الحيوية."
+   ],
+   "use": null,
+   "per": null,
+   "x": [
+    "Le zinc est un minéral essentiel. Il participe au système immunitaire, à la peau et au fonctionnement de nombreuses enzymes.",
+    "الزنك معدن أساسي يساهم في عمل جهاز المناعة وصحة الجلد ونشاط العديد من الإنزيمات."
+   ],
+   "k": 0,
+   "photo": null
+  },
+  "formats": [
+   {
+    "size": 100,
+    "price": 120,
+    "barcode": "733739015204",
+    "photo": null
+   },
+   {
+    "size": 250,
+    "price": 241,
+    "barcode": "733739015228",
+    "photo": null
+   }
+  ]
+ },
+ {
+  "slug": "zinc-optizinc",
+  "category": "mineraux",
+  "brand": "NOW Foods",
+  "name": [
+   "L-OptiZinc 30 mg",
+   "إل-أوبتي زنك 30 ملغ"
+  ],
+  "desc": [
+   "30 mg de zinc, capsules végétales",
+   "30 ملغ من الزنك، كبسولات نباتية"
+  ],
+  "unit": "caps",
+  "serving": 0,
+  "photos": [],
+  "available": false,
+  "is_new": false,
+  "data": {
+   "c": [
+    [
+     "Zinc",
+     "زنك",
+     "30 mg"
+    ]
+   ],
+   "w": [
+    "Ne pas prendre plus de 25 à 40 mg de zinc par jour sur la durée sans avis médical. Peut gêner l’absorption du cuivre et de certains antibiotiques.",
+    "لا تتجاوز 25 إلى 40 ملغ من الزنك يومياً لفترة طويلة دون استشارة الطبيب. قد يعيق امتصاص النحاس وبعض المضادات الحيوية."
+   ],
+   "use": null,
+   "per": null,
+   "x": [
+    "Le zinc est un minéral essentiel. Il participe au système immunitaire, à la peau et au fonctionnement de nombreuses enzymes.",
+    "الزنك معدن أساسي يساهم في عمل جهاز المناعة وصحة الجلد ونشاط العديد من الإنزيمات."
+   ],
+   "k": 0,
+   "photo": null
+  },
+  "formats": [
+   {
+    "size": 100,
+    "price": 187,
+    "barcode": null,
+    "photo": null
+   }
+  ]
+ },
+ {
+  "slug": "fer-complexe",
+  "category": "mineraux",
+  "brand": "NOW Foods",
+  "name": [
+   "Fer complexe 27 mg",
+   "مركّب الحديد 27 ملغ"
+  ],
+  "desc": [
+   "27 mg de fer bisglycinate par capsule",
+   "27 ملغ من الحديد في كل كبسولة"
+  ],
+  "unit": "caps",
+  "serving": 1,
+  "photos": [],
+  "available": false,
+  "is_new": true,
+  "data": {
+   "c": [
+    [
+     "Fer (bisglycinate)",
+     "حديد (بيسغليسينات)",
+     "27 mg"
+    ]
+   ],
+   "w": [
+    "Prendre du fer seulement en cas de besoin confirmé par un médecin. Un surdosage est très dangereux pour les enfants : garder hors de leur portée.",
+    "لا تتناول الحديد إلا إذا أكد الطبيب حاجتك إليه. الجرعة الزائدة خطيرة جداً على الأطفال: يُحفظ بعيداً عن متناولهم."
+   ],
+   "use": null,
+   "per": null,
+   "x": [
+    "Le fer entre dans la composition de l’hémoglobine, qui transporte l’oxygène dans le sang.",
+    "يدخل الحديد في تركيب الهيموغلوبين الذي ينقل الأكسجين في الدم."
+   ],
+   "k": 0,
+   "photo": null
+  },
+  "formats": [
+   {
+    "size": 100,
+    "price": 201,
+    "barcode": "733739014412",
+    "photo": null
+   }
+  ]
+ },
+ {
+  "slug": "omega-3",
+  "category": "omega",
+  "brand": "NOW Foods",
+  "name": [
+   "Oméga-3",
+   "أوميغا-3"
+  ],
+  "desc": [
+   "Huile de poisson distillée, portion de 2 capsules molles",
+   "زيت سمك مقطّر، الحصة كبسولتان هلاميتان"
+  ],
+  "unit": "soft",
+  "serving": 2,
+  "photos": [],
+  "available": false,
+  "is_new": false,
+  "data": {
+   "c": [
+    [
+     "EPA",
+     "EPA",
+     "360 mg"
+    ],
+    [
+     "DHA",
+     "DHA",
+     "240 mg"
+    ]
+   ],
+   "w": [
+    "Contient du poisson. Demandez un avis médical si vous prenez un anticoagulant ou avant une opération.",
+    "يحتوي على السمك. استشر طبيبك إذا كنت تتناول مضادات التخثر أو قبل إجراء عملية جراحية."
+   ],
+   "use": null,
+   "per": null,
+   "x": [
+    "L’EPA et le DHA sont des acides gras oméga-3 présents dans les poissons gras. Le DHA est un composant du cerveau et de la rétine.",
+    "EPA وDHA حمضان دهنيان من أوميغا-3 موجودان في الأسماك الدهنية. ويدخل DHA في تكوين الدماغ وشبكية العين."
+   ],
+   "k": 0,
+   "photo": null
+  },
+  "formats": [
+   {
+    "size": 30,
+    "price": 80,
+    "barcode": "733739016492",
+    "photo": null
+   },
+   {
+    "size": 100,
+    "price": 174,
+    "barcode": "733739016508",
+    "photo": null
+   },
+   {
+    "size": 200,
+    "price": 321,
+    "barcode": "733739016522",
+    "photo": null
+   },
+   {
+    "size": 500,
+    "price": 669,
+    "barcode": "733739016539",
+    "photo": null
+   }
+  ]
+ },
+ {
+  "slug": "omega-3-poisson",
+  "category": "omega",
+  "brand": "NOW Foods",
+  "name": [
+   "Oméga-3 gélatine de poisson",
+   "أوميغا-3 بجيلاتين السمك"
+  ],
+  "desc": [
+   "Capsules en gélatine de poisson, sans gélatine bovine",
+   "كبسولات بجيلاتين السمك، بدون جيلاتين بقري"
+  ],
+  "unit": "soft",
+  "serving": 2,
+  "photos": [],
+  "available": false,
+  "is_new": false,
+  "data": {
+   "c": [
+    [
+     "Huile de poisson",
+     "زيت السمك",
+     "2000 mg"
+    ],
+    [
+     "EPA",
+     "EPA",
+     "360 mg"
+    ],
+    [
+     "DHA",
+     "DHA",
+     "240 mg"
+    ]
+   ],
+   "w": [
+    "Contient du poisson. Demandez un avis médical si vous prenez un anticoagulant ou avant une opération.",
+    "يحتوي على السمك. استشر طبيبك إذا كنت تتناول مضادات التخثر أو قبل إجراء عملية جراحية."
+   ],
+   "use": null,
+   "per": null,
+   "x": [
+    "L’EPA et le DHA sont des acides gras oméga-3 présents dans les poissons gras. Le DHA est un composant du cerveau et de la rétine.",
+    "EPA وDHA حمضان دهنيان من أوميغا-3 موجودان في الأسماك الدهنية. ويدخل DHA في تكوين الدماغ وشبكية العين."
+   ],
+   "k": 0,
+   "photo": null
+  },
+  "formats": [
+   {
+    "size": 200,
+    "price": 348,
+    "barcode": "733739016485",
+    "photo": null
+   }
+  ]
+ },
+ {
+  "slug": "omega-3-mini",
+  "category": "omega",
+  "brand": "NOW Foods",
+  "name": [
+   "Oméga-3 mini capsules",
+   "أوميغا-3 كبسولات صغيرة"
+  ],
+  "desc": [
+   "Petites capsules faciles à avaler",
+   "كبسولات صغيرة سهلة البلع"
+  ],
+  "unit": "soft",
+  "serving": 2,
+  "photos": [],
+  "available": false,
+  "is_new": false,
+  "data": {
+   "c": [
+    [
+     "EPA",
+     "EPA",
+     "360 mg"
+    ],
+    [
+     "DHA",
+     "DHA",
+     "240 mg"
+    ]
+   ],
+   "w": [
+    "Contient du poisson. Demandez un avis médical si vous prenez un anticoagulant ou avant une opération.",
+    "يحتوي على السمك. استشر طبيبك إذا كنت تتناول مضادات التخثر أو قبل إجراء عملية جراحية."
+   ],
+   "use": null,
+   "per": null,
+   "x": [
+    "L’EPA et le DHA sont des acides gras oméga-3 présents dans les poissons gras. Le DHA est un composant du cerveau et de la rétine.",
+    "EPA وDHA حمضان دهنيان من أوميغا-3 موجودان في الأسماك الدهنية. ويدخل DHA في تكوين الدماغ وشبكية العين."
+   ],
+   "k": 0,
+   "photo": null
+  },
+  "formats": [
+   {
+    "size": 180,
+    "price": 294,
+    "barcode": "733739016850",
+    "photo": null
+   }
+  ]
+ },
+ {
+  "slug": "omega-3-enrobe",
+  "category": "omega",
+  "brand": "NOW Foods",
+  "name": [
+   "Oméga-3 gastro-résistant",
+   "أوميغا-3 مقاوم لحموضة المعدة"
+  ],
+  "desc": [
+   "Enrobage qui se dissout dans l’intestin",
+   "غلاف يذوب في الأمعاء"
+  ],
+  "unit": "soft",
+  "serving": 0,
+  "photos": [],
+  "available": false,
+  "is_new": false,
+  "data": {
+   "c": [],
+   "w": [
+    "Contient du poisson. Demandez un avis médical si vous prenez un anticoagulant ou avant une opération.",
+    "يحتوي على السمك. استشر طبيبك إذا كنت تتناول مضادات التخثر أو قبل إجراء عملية جراحية."
+   ],
+   "use": null,
+   "per": null,
+   "x": [
+    "L’EPA et le DHA sont des acides gras oméga-3 présents dans les poissons gras. Le DHA est un composant du cerveau et de la rétine.",
+    "EPA وDHA حمضان دهنيان من أوميغا-3 موجودان في الأسماك الدهنية. ويدخل DHA في تكوين الدماغ وشبكية العين."
+   ],
+   "k": 0,
+   "photo": null
+  },
+  "formats": [
+   {
+    "size": 90,
+    "price": 214,
+    "barcode": null,
+    "photo": null
+   },
+   {
+    "size": 180,
+    "price": 402,
+    "barcode": "733739016577",
+    "photo": null
+   }
+  ]
+ },
+ {
+  "slug": "omega-ultra",
+  "category": "omega",
+  "brand": "NOW Foods",
+  "name": [
+   "Ultra Oméga-3",
+   "ألترا أوميغا-3"
+  ],
+  "desc": [
+   "500 mg d’EPA et 250 mg de DHA par capsule (gélatine bovine)",
+   "500 ملغ EPA و250 ملغ DHA في كل كبسولة (جيلاتين بقري)"
+  ],
+  "unit": "soft",
+  "serving": 1,
+  "photos": [],
+  "available": false,
+  "is_new": false,
+  "data": {
+   "c": [
+    [
+     "EPA",
+     "EPA",
+     "500 mg"
+    ],
+    [
+     "DHA",
+     "DHA",
+     "250 mg"
+    ]
+   ],
+   "w": [
+    "Contient du poisson. Demandez un avis médical si vous prenez un anticoagulant ou avant une opération.",
+    "يحتوي على السمك. استشر طبيبك إذا كنت تتناول مضادات التخثر أو قبل إجراء عملية جراحية."
+   ],
+   "use": null,
+   "per": null,
+   "x": [
+    "L’EPA et le DHA sont des acides gras oméga-3 présents dans les poissons gras. Le DHA est un composant du cerveau et de la rétine.",
+    "EPA وDHA حمضان دهنيان من أوميغا-3 موجودان في الأسماك الدهنية. ويدخل DHA في تكوين الدماغ وشبكية العين."
+   ],
+   "k": 0,
+   "photo": null
+  },
+  "formats": [
+   {
+    "size": 90,
+    "price": 375,
+    "barcode": "733739016614",
+    "photo": null
+   },
+   {
+    "size": 180,
+    "price": 710,
+    "barcode": "733739016621",
+    "photo": null
+   }
+  ]
+ },
+ {
+  "slug": "omega-ultra-poisson",
+  "category": "omega",
+  "brand": "NOW Foods",
+  "name": [
+   "Ultra Oméga-3 gélatine de poisson",
+   "ألترا أوميغا-3 بجيلاتين السمك"
+  ],
+  "desc": [
+   "500 mg d’EPA et 250 mg de DHA, gélatine de poisson",
+   "500 ملغ EPA و250 ملغ DHA، بجيلاتين السمك"
+  ],
+  "unit": "soft",
+  "serving": 1,
+  "photos": [],
+  "available": false,
+  "is_new": false,
+  "data": {
+   "c": [
+    [
+     "EPA",
+     "EPA",
+     "500 mg"
+    ],
+    [
+     "DHA",
+     "DHA",
+     "250 mg"
+    ]
+   ],
+   "w": [
+    "Contient du poisson. Demandez un avis médical si vous prenez un anticoagulant ou avant une opération.",
+    "يحتوي على السمك. استشر طبيبك إذا كنت تتناول مضادات التخثر أو قبل إجراء عملية جراحية."
+   ],
+   "use": null,
+   "per": null,
+   "x": [
+    "L’EPA et le DHA sont des acides gras oméga-3 présents dans les poissons gras. Le DHA est un composant du cerveau et de la rétine.",
+    "EPA وDHA حمضان دهنيان من أوميغا-3 موجودان في الأسماك الدهنية. ويدخل DHA في تكوين الدماغ وشبكية العين."
+   ],
+   "k": 0,
+   "photo": null
+  },
+  "formats": [
+   {
+    "size": 180,
+    "price": 803,
+    "barcode": "733739016652",
+    "photo": null
+   }
+  ]
+ },
+ {
+  "slug": "omega-ultra-d3",
+  "category": "omega",
+  "brand": "NOW Foods",
+  "name": [
+   "Ultra Oméga-3 et D3",
+   "ألترا أوميغا-3 وD3"
+  ],
+  "desc": [
+   "600 mg d’EPA, 300 mg de DHA et 1000 UI de D3, gélatine de poisson",
+   "600 ملغ EPA و300 ملغ DHA و1000 وحدة D3، بجيلاتين السمك"
+  ],
+  "unit": "soft",
+  "serving": 1,
+  "photos": [],
+  "available": false,
+  "is_new": true,
+  "data": {
+   "c": [
+    [
+     "EPA",
+     "EPA",
+     "600 mg"
+    ],
+    [
+     "DHA",
+     "DHA",
+     "300 mg"
+    ],
+    [
+     "Vitamine D3",
+     "فيتامين D3",
+     "1000 UI"
+    ]
+   ],
+   "w": [
+    "Contient du poisson. Demandez un avis médical si vous prenez un anticoagulant ou avant une opération.",
+    "يحتوي على السمك. استشر طبيبك إذا كنت تتناول مضادات التخثر أو قبل إجراء عملية جراحية."
+   ],
+   "use": null,
+   "per": null,
+   "x": [
+    "L’EPA et le DHA sont des acides gras oméga-3 présents dans les poissons gras. Le DHA est un composant du cerveau et de la rétine.",
+    "EPA وDHA حمضان دهنيان من أوميغا-3 موجودان في الأسماك الدهنية. ويدخل DHA في تكوين الدماغ وشبكية العين."
+   ],
+   "k": 0,
+   "photo": null
+  },
+  "formats": [
+   {
+    "size": 90,
+    "price": 442,
+    "barcode": "733739016638",
+    "photo": null
+   },
+   {
+    "size": 180,
+    "price": 803,
+    "barcode": "733739016645",
+    "photo": null
+   }
+  ]
+ },
+ {
+  "slug": "omega-dha-500",
+  "category": "omega",
+  "brand": "NOW Foods",
+  "name": [
+   "DHA 500 double concentration",
+   "DHA 500 تركيز مضاعف"
+  ],
+  "desc": [
+   "Huile de poisson riche en DHA",
+   "زيت سمك غني بـDHA"
+  ],
+  "unit": "soft",
+  "serving": 0,
+  "photos": [],
+  "available": false,
+  "is_new": false,
+  "data": {
+   "c": [
+    [
+     "DHA",
+     "DHA",
+     "500 mg"
+    ]
+   ],
+   "w": [
+    "Contient du poisson. Demandez un avis médical si vous prenez un anticoagulant ou avant une opération.",
+    "يحتوي على السمك. استشر طبيبك إذا كنت تتناول مضادات التخثر أو قبل إجراء عملية جراحية."
+   ],
+   "use": null,
+   "per": null,
+   "x": [
+    "L’EPA et le DHA sont des acides gras oméga-3 présents dans les poissons gras. Le DHA est un composant du cerveau et de la rétine.",
+    "EPA وDHA حمضان دهنيان من أوميغا-3 موجودان في الأسماك الدهنية. ويدخل DHA في تكوين الدماغ وشبكية العين."
+   ],
+   "k": 0,
+   "photo": null
+  },
+  "formats": [
+   {
+    "size": 90,
+    "price": 455,
+    "barcode": null,
+    "photo": null
+   },
+   {
+    "size": 180,
+    "price": 857,
+    "barcode": null,
+    "photo": null
+   }
+  ]
+ },
+ {
+  "slug": "omega-3-cgn",
+  "category": "omega",
+  "brand": "California Gold Nutrition",
+  "name": [
+   "Oméga-3 Premium",
+   "أوميغا-3 بريميوم"
+  ],
+  "desc": [
+   "180 mg d’EPA et 120 mg de DHA par capsule, gélatine de poisson",
+   "180 ملغ EPA و120 ملغ DHA في كل كبسولة، بجيلاتين السمك"
+  ],
+  "unit": "soft",
+  "serving": 2,
+  "photos": [],
+  "available": false,
+  "is_new": false,
+  "data": {
+   "c": [
+    [
+     "EPA (par capsule)",
+     "EPA (لكل كبسولة)",
+     "180 mg"
+    ],
+    [
+     "DHA (par capsule)",
+     "DHA (لكل كبسولة)",
+     "120 mg"
+    ]
+   ],
+   "w": [
+    "Contient du poisson. Demandez un avis médical si vous prenez un anticoagulant ou avant une opération.",
+    "يحتوي على السمك. استشر طبيبك إذا كنت تتناول مضادات التخثر أو قبل إجراء عملية جراحية."
+   ],
+   "use": null,
+   "per": null,
+   "x": [
+    "L’EPA et le DHA sont des acides gras oméga-3 présents dans les poissons gras. Le DHA est un composant du cerveau et de la rétine.",
+    "EPA وDHA حمضان دهنيان من أوميغا-3 موجودان في الأسماك الدهنية. ويدخل DHA في تكوين الدماغ وشبكية العين."
+   ],
+   "k": 0,
+   "photo": null
+  },
+  "formats": [
+   {
+    "size": 100,
+    "price": 163,
+    "barcode": null,
+    "photo": null
+   },
+   {
+    "size": 240,
+    "price": 355,
+    "barcode": "898220013302",
+    "photo": null
+   }
+  ]
+ },
+ {
+  "slug": "collagene-peptides",
+  "category": "collagene",
+  "brand": "NOW Foods",
+  "name": [
+   "Peptides de collagène en poudre",
+   "ببتيدات الكولاجين مسحوق"
+  ],
+  "desc": [
+   "Portion de 11 g, environ 21 portions",
+   "الحصة 11 غ، حوالي 21 حصة"
+  ],
+  "unit": "g",
+  "serving": 10.8095,
+  "photos": [],
+  "available": false,
+  "is_new": false,
+  "data": {
+   "c": [
+    [
+     "Peptides de collagène",
+     "ببتيدات الكولاجين",
+     "poudre"
+    ]
+   ],
+   "w": [
+    "D’origine animale : vérifiez la source (poisson, bœuf ou poulet) sur l’étiquette. Déconseillé en cas d’allergie à cette source.",
+    "من مصدر حيواني: تحقق من المصدر (سمك أو بقر أو دجاج) على الملصق. لا يُنصح به في حالة الحساسية من هذا المصدر."
+   ],
+   "use": null,
+   "per": null,
+   "x": [
+    "Le collagène est la principale protéine de la peau, des tendons et du cartilage. Les études sur les compléments sont encore limitées et les résultats varient.",
+    "الكولاجين هو البروتين الرئيسي في الجلد والأوتار والغضاريف. لا تزال الدراسات حول المكمّلات محدودة والنتائج متفاوتة."
+   ],
+   "k": 0,
+   "photo": null
+  },
+  "formats": [
+   {
+    "size": 227,
+    "price": 321,
+    "barcode": "733739030863",
+    "photo": null
+   }
+  ]
+ },
+ {
+  "slug": "collagene-multi",
+  "category": "collagene",
+  "brand": "NOW Foods",
+  "name": [
+   "Multi-collagène types I, II et III",
+   "كولاجين متعدد الأنواع I وII وIII"
+  ],
+  "desc": [
+   "Protéines de collagène de trois types, en poudre",
+   "بروتينات الكولاجين من ثلاثة أنواع، مسحوق"
+  ],
+  "unit": "g",
+  "serving": 0,
+  "photos": [],
+  "available": false,
+  "is_new": false,
+  "data": {
+   "c": [
+    [
+     "Types de collagène",
+     "أنواع الكولاجين",
+     "I, II, III"
+    ]
+   ],
+   "w": [
+    "D’origine animale : vérifiez la source (poisson, bœuf ou poulet) sur l’étiquette. Déconseillé en cas d’allergie à cette source.",
+    "من مصدر حيواني: تحقق من المصدر (سمك أو بقر أو دجاج) على الملصق. لا يُنصح به في حالة الحساسية من هذا المصدر."
+   ],
+   "use": null,
+   "per": null,
+   "x": [
+    "Le collagène est la principale protéine de la peau, des tendons et du cartilage. Les études sur les compléments sont encore limitées et les résultats varient.",
+    "الكولاجين هو البروتين الرئيسي في الجلد والأوتار والغضاريف. لا تزال الدراسات حول المكمّلات محدودة والنتائج متفاوتة."
+   ],
+   "k": 0,
+   "photo": null
+  },
+  "formats": [
+   {
+    "size": 454,
+    "price": 535,
+    "barcode": null,
+    "photo": null
+   }
+  ]
+ },
+ {
+  "slug": "collagene-uc2",
+  "category": "collagene",
+  "brand": "NOW Foods",
+  "name": [
+   "Collagène UC-II type II",
+   "كولاجين UC-II النوع الثاني"
+  ],
+  "desc": [
+   "40 mg d’UC-II par capsule, issu de cartilage de poulet",
+   "40 ملغ من UC-II في كل كبسولة، من غضروف الدجاج"
+  ],
+  "unit": "caps",
+  "serving": 1,
+  "photos": [],
+  "available": false,
+  "is_new": false,
+  "data": {
+   "c": [
+    [
+     "UC-II",
+     "UC-II",
+     "40 mg"
+    ]
+   ],
+   "w": [
+    "D’origine animale : vérifiez la source (poisson, bœuf ou poulet) sur l’étiquette. Déconseillé en cas d’allergie à cette source.",
+    "من مصدر حيواني: تحقق من المصدر (سمك أو بقر أو دجاج) على الملصق. لا يُنصح به في حالة الحساسية من هذا المصدر."
+   ],
+   "use": [
+    "1 capsule par jour.",
+    "كبسولة واحدة يومياً."
+   ],
+   "per": null,
+   "x": [
+    "Le collagène est la principale protéine de la peau, des tendons et du cartilage. Les études sur les compléments sont encore limitées et les résultats varient.",
+    "الكولاجين هو البروتين الرئيسي في الجلد والأوتار والغضاريف. لا تزال الدراسات حول المكمّلات محدودة والنتائج متفاوتة."
+   ],
+   "k": 0,
+   "photo": null
+  },
+  "formats": [
+   {
+    "size": 60,
+    "price": 469,
+    "barcode": "733739031341",
+    "photo": null
+   },
+   {
+    "size": 120,
+    "price": 870,
+    "barcode": "733739031365",
+    "photo": null
+   }
+  ]
+ },
+ {
+  "slug": "collagene-uc2-avance",
+  "category": "collagene",
+  "brand": "NOW Foods",
+  "name": [
+   "UC-II Advanced",
+   "UC-II أدفانسد"
+  ],
+  "desc": [
+   "UC-II avec acide hyaluronique, bore et vitamine D3",
+   "UC-II مع حمض الهيالورونيك والبورون وفيتامين D3"
+  ],
+  "unit": "caps",
+  "serving": 1,
+  "photos": [],
+  "available": false,
+  "is_new": false,
+  "data": {
+   "c": [
+    [
+     "UC-II",
+     "UC-II",
+     "40 mg"
+    ],
+    [
+     "Vitamine D3",
+     "فيتامين D3",
+     "25 mcg"
+    ],
+    [
+     "Calcium",
+     "كالسيوم",
+     "15 mg"
+    ]
+   ],
+   "w": [
+    "D’origine animale : vérifiez la source (poisson, bœuf ou poulet) sur l’étiquette. Déconseillé en cas d’allergie à cette source.",
+    "من مصدر حيواني: تحقق من المصدر (سمك أو بقر أو دجاج) على الملصق. لا يُنصح به في حالة الحساسية من هذا المصدر."
+   ],
+   "use": null,
+   "per": null,
+   "x": [
+    "Le collagène est la principale protéine de la peau, des tendons et du cartilage. Les études sur les compléments sont encore limitées et les résultats varient.",
+    "الكولاجين هو البروتين الرئيسي في الجلد والأوتار والغضاريف. لا تزال الدراسات حول المكمّلات محدودة والنتائج متفاوتة."
+   ],
+   "k": 0,
+   "photo": null
+  },
+  "formats": [
+   {
+    "size": 60,
+    "price": 535,
+    "barcode": "733739031372",
+    "photo": null
+   }
+  ]
+ },
+ {
+  "slug": "collagene-biocell",
+  "category": "collagene",
+  "brand": "NOW Foods",
+  "name": [
+   "BioCell Collagen type II",
+   "بيوسيل كولاجين النوع الثاني"
+  ],
+  "desc": [
+   "Collagène hydrolysé, chondroïtine et acide hyaluronique",
+   "كولاجين متحلل مع كوندرويتين وحمض الهيالورونيك"
+  ],
+  "unit": "caps",
+  "serving": 2,
+  "photos": [],
+  "available": false,
+  "is_new": false,
+  "data": {
+   "c": [
+    [
+     "BioCell Collagen",
+     "بيوسيل كولاجين",
+     "1000 mg"
+    ],
+    [
+     "Collagène de type II",
+     "كولاجين النوع الثاني",
+     "570 mg"
+    ],
+    [
+     "Chondroïtine",
+     "كوندرويتين",
+     "190 mg"
+    ],
+    [
+     "Acide hyaluronique",
+     "حمض الهيالورونيك",
+     "95 mg"
+    ]
+   ],
+   "w": [
+    "D’origine animale : vérifiez la source (poisson, bœuf ou poulet) sur l’étiquette. Déconseillé en cas d’allergie à cette source.",
+    "من مصدر حيواني: تحقق من المصدر (سمك أو بقر أو دجاج) على الملصق. لا يُنصح به في حالة الحساسية من هذا المصدر."
+   ],
+   "use": null,
+   "per": null,
+   "x": [
+    "Le collagène est la principale protéine de la peau, des tendons et du cartilage. Les études sur les compléments sont encore limitées et les résultats varient.",
+    "الكولاجين هو البروتين الرئيسي في الجلد والأوتار والغضاريف. لا تزال الدراسات حول المكمّلات محدودة والنتائج متفاوتة."
+   ],
+   "k": 0,
+   "photo": null
+  },
+  "formats": [
+   {
+    "size": 120,
+    "price": 589,
+    "barcode": "733739030085",
+    "photo": null
+   }
+  ]
+ },
+ {
+  "slug": "collagene-marin",
+  "category": "collagene",
+  "brand": "California Gold Nutrition",
+  "name": [
+   "CollagenUP collagène marin",
+   "كولاجين أب بحري"
+  ],
+  "desc": [
+   "Collagène de poisson, acide hyaluronique et vitamine C, goût neutre",
+   "كولاجين السمك مع حمض الهيالورونيك وفيتامين C، بدون نكهة"
+  ],
+  "unit": "g",
+  "serving": 5,
+  "photos": [],
+  "available": false,
+  "is_new": true,
+  "data": {
+   "c": [
+    [
+     "Collagène marin hydrolysé",
+     "كولاجين بحري متحلل",
+     "inclus"
+    ],
+    [
+     "Acide hyaluronique",
+     "حمض الهيالورونيك",
+     "inclus"
+    ],
+    [
+     "Vitamine C",
+     "فيتامين C",
+     "incluse"
+    ]
+   ],
+   "w": [
+    "D’origine animale : vérifiez la source (poisson, bœuf ou poulet) sur l’étiquette. Déconseillé en cas d’allergie à cette source.",
+    "من مصدر حيواني: تحقق من المصدر (سمك أو بقر أو دجاج) على الملصق. لا يُنصح به في حالة الحساسية من هذا المصدر."
+   ],
+   "use": null,
+   "per": null,
+   "x": [
+    "Le collagène est la principale protéine de la peau, des tendons et du cartilage. Les études sur les compléments sont encore limitées et les résultats varient.",
+    "الكولاجين هو البروتين الرئيسي في الجلد والأوتار والغضاريف. لا تزال الدراسات حول المكمّلات محدودة والنتائج متفاوتة."
+   ],
+   "k": 0,
+   "photo": null
+  },
+  "formats": [
+   {
+    "size": 206,
+    "price": 257,
+    "barcode": "898220010332",
+    "photo": null
+   },
+   {
+    "size": 464,
+    "price": 522,
+    "barcode": "898220010325",
+    "photo": null
+   },
+   {
+    "size": 1000,
+    "price": 931,
+    "barcode": "898220021017",
+    "photo": null
+   }
+  ]
+ },
+ {
+  "slug": "multi-homme-comprimes",
+  "category": "multi",
+  "brand": "NOW Foods",
+  "name": [
+   "ADAM multivitamine homme comprimés",
+   "آدم متعدد الفيتامينات للرجال أقراص"
+  ],
+  "desc": [
+   "Vitamines et minéraux avec palmier nain, lycopène et CoQ10",
+   "فيتامينات ومعادن مع البلميط المنشاري والليكوبين وCoQ10"
+  ],
+  "unit": "tabs",
+  "serving": 2,
+  "photos": [],
+  "available": false,
+  "is_new": false,
+  "data": {
+   "c": [],
+   "w": [
+    "Ne pas cumuler avec d’autres vitamines ou minéraux sans vérifier les doses. Peut contenir du fer ou de la vitamine A : avis médical en cas de grossesse.",
+    "لا تجمعه مع فيتامينات أو معادن أخرى دون التحقق من الجرعات. قد يحتوي على الحديد أو فيتامين A: استشيري الطبيب أثناء الحمل."
+   ],
+   "use": null,
+   "per": null,
+   "x": [
+    "Une multivitamine réunit plusieurs vitamines et minéraux pour compléter l’alimentation quand elle n’est pas assez variée.",
+    "يجمع المتعدد الفيتامينات عدة فيتامينات ومعادن لتكملة الغذاء عندما لا يكون متنوعاً بما يكفي."
+   ],
+   "k": 0,
+   "photo": null
+  },
+  "formats": [
+   {
+    "size": 60,
+    "price": 375,
+    "barcode": "733739038753",
+    "photo": null
+   },
+   {
+    "size": 120,
+    "price": 723,
+    "barcode": "733739038760",
+    "photo": null
+   }
+  ]
+ },
+ {
+  "slug": "multi-homme-softgels",
+  "category": "multi",
+  "brand": "NOW Foods",
+  "name": [
+   "ADAM multivitamine homme softgels",
+   "آدم متعدد الفيتامينات للرجال هلامية"
+  ],
+  "desc": [
+   "Vitamines et minéraux en capsules molles",
+   "فيتامينات ومعادن في كبسولات هلامية"
+  ],
+  "unit": "soft",
+  "serving": 2,
+  "photos": [],
+  "available": false,
+  "is_new": false,
+  "data": {
+   "c": [
+    [
+     "Sélénium",
+     "السيلينيوم",
+     "200 mcg"
+    ],
+    [
+     "Magnésium",
+     "مغنيسيوم",
+     "25 mg"
+    ]
+   ],
+   "w": [
+    "Ne pas cumuler avec d’autres vitamines ou minéraux sans vérifier les doses. Peut contenir du fer ou de la vitamine A : avis médical en cas de grossesse.",
+    "لا تجمعه مع فيتامينات أو معادن أخرى دون التحقق من الجرعات. قد يحتوي على الحديد أو فيتامين A: استشيري الطبيب أثناء الحمل."
+   ],
+   "use": null,
+   "per": null,
+   "x": [
+    "Une multivitamine réunit plusieurs vitamines et minéraux pour compléter l’alimentation quand elle n’est pas assez variée.",
+    "يجمع المتعدد الفيتامينات عدة فيتامينات ومعادن لتكملة الغذاء عندما لا يكون متنوعاً بما يكفي."
+   ],
+   "k": 0,
+   "photo": null
+  },
+  "formats": [
+   {
+    "size": 90,
+    "price": 535,
+    "barcode": "733739038807",
+    "photo": null
+   },
+   {
+    "size": 180,
+    "price": 937,
+    "barcode": "733739038814",
+    "photo": null
+   }
+  ]
+ },
+ {
+  "slug": "multi-femme-comprimes",
+  "category": "multi",
+  "brand": "NOW Foods",
+  "name": [
+   "EVE multivitamine femme comprimés",
+   "إيف متعدد الفيتامينات للنساء أقراص"
+  ],
+  "desc": [
+   "Avec canneberge, acide alpha-lipoïque, CoQ10 et açaï",
+   "مع التوت البري وحمض ألفا ليبويك وCoQ10 والأساي"
+  ],
+  "unit": "tabs",
+  "serving": 3,
+  "photos": [],
+  "available": false,
+  "is_new": true,
+  "data": {
+   "c": [],
+   "w": [
+    "Ne pas cumuler avec d’autres vitamines ou minéraux sans vérifier les doses. Peut contenir du fer ou de la vitamine A : avis médical en cas de grossesse.",
+    "لا تجمعه مع فيتامينات أو معادن أخرى دون التحقق من الجرعات. قد يحتوي على الحديد أو فيتامين A: استشيري الطبيب أثناء الحمل."
+   ],
+   "use": null,
+   "per": null,
+   "x": [
+    "Une multivitamine réunit plusieurs vitamines et minéraux pour compléter l’alimentation quand elle n’est pas assez variée.",
+    "يجمع المتعدد الفيتامينات عدة فيتامينات ومعادن لتكملة الغذاء عندما لا يكون متنوعاً بما يكفي."
+   ],
+   "k": 0,
+   "photo": null
+  },
+  "formats": [
+   {
+    "size": 90,
+    "price": 469,
+    "barcode": "733739037961",
+    "photo": null
+   },
+   {
+    "size": 180,
+    "price": 803,
+    "barcode": "733739037978",
+    "photo": null
+   }
+  ]
+ },
+ {
+  "slug": "multi-femme-softgels",
+  "category": "multi",
+  "brand": "NOW Foods",
+  "name": [
+   "EVE multivitamine femme softgels",
+   "إيف متعدد الفيتامينات للنساء هلامية"
+  ],
+  "desc": [
+   "Vitamines et minéraux en capsules molles, portion de 3",
+   "فيتامينات ومعادن في كبسولات هلامية، الحصة 3"
+  ],
+  "unit": "soft",
+  "serving": 3,
+  "photos": [],
+  "available": false,
+  "is_new": false,
+  "data": {
+   "c": [],
+   "w": [
+    "Ne pas cumuler avec d’autres vitamines ou minéraux sans vérifier les doses. Peut contenir du fer ou de la vitamine A : avis médical en cas de grossesse.",
+    "لا تجمعه مع فيتامينات أو معادن أخرى دون التحقق من الجرعات. قد يحتوي على الحديد أو فيتامين A: استشيري الطبيب أثناء الحمل."
+   ],
+   "use": null,
+   "per": null,
+   "x": [
+    "Une multivitamine réunit plusieurs vitamines et minéraux pour compléter l’alimentation quand elle n’est pas assez variée.",
+    "يجمع المتعدد الفيتامينات عدة فيتامينات ومعادن لتكملة الغذاء عندما لا يكون متنوعاً بما يكفي."
+   ],
+   "k": 0,
+   "photo": null
+  },
+  "formats": [
+   {
+    "size": 90,
+    "price": 428,
+    "barcode": "733739038029",
+    "photo": null
+   },
+   {
+    "size": 180,
+    "price": 803,
+    "barcode": "733739038036",
+    "photo": null
+   }
+  ]
+ },
+ {
+  "slug": "multi-daily-comprimes",
+  "category": "multi",
+  "brand": "NOW Foods",
+  "name": [
+   "Daily Vits comprimés",
+   "ديلي فيتس أقراص"
+  ],
+  "desc": [
+   "Un comprimé par jour, avec lutéine et lycopène",
+   "قرص واحد يومياً، مع اللوتين والليكوبين"
+  ],
+  "unit": "tabs",
+  "serving": 1,
+  "photos": [],
+  "available": false,
+  "is_new": false,
+  "data": {
+   "c": [],
+   "w": [
+    "Ne pas cumuler avec d’autres vitamines ou minéraux sans vérifier les doses. Peut contenir du fer ou de la vitamine A : avis médical en cas de grossesse.",
+    "لا تجمعه مع فيتامينات أو معادن أخرى دون التحقق من الجرعات. قد يحتوي على الحديد أو فيتامين A: استشيري الطبيب أثناء الحمل."
+   ],
+   "use": [
+    "1 comprimé par jour.",
+    "قرص واحد يومياً."
+   ],
+   "per": null,
+   "x": [
+    "Une multivitamine réunit plusieurs vitamines et minéraux pour compléter l’alimentation quand elle n’est pas assez variée.",
+    "يجمع المتعدد الفيتامينات عدة فيتامينات ومعادن لتكملة الغذاء عندما لا يكون متنوعاً بما يكفي."
+   ],
+   "k": 0,
+   "photo": null
+  },
+  "formats": [
+   {
+    "size": 100,
+    "price": 254,
+    "barcode": "733739037701",
+    "photo": null
+   },
+   {
+    "size": 250,
+    "price": 535,
+    "barcode": "733739037718",
+    "photo": null
+   }
+  ]
+ },
+ {
+  "slug": "multi-daily-capsules",
+  "category": "multi",
+  "brand": "NOW Foods",
+  "name": [
+   "Daily Vits capsules",
+   "ديلي فيتس كبسولات"
+  ],
+  "desc": [
+   "Vitamines et minéraux, capsules végétales",
+   "فيتامينات ومعادن، كبسولات نباتية"
+  ],
+  "unit": "caps",
+  "serving": 1,
+  "photos": [],
+  "available": false,
+  "is_new": false,
+  "data": {
+   "c": [],
+   "w": [
+    "Ne pas cumuler avec d’autres vitamines ou minéraux sans vérifier les doses. Peut contenir du fer ou de la vitamine A : avis médical en cas de grossesse.",
+    "لا تجمعه مع فيتامينات أو معادن أخرى دون التحقق من الجرعات. قد يحتوي على الحديد أو فيتامين A: استشيري الطبيب أثناء الحمل."
+   ],
+   "use": null,
+   "per": null,
+   "x": [
+    "Une multivitamine réunit plusieurs vitamines et minéraux pour compléter l’alimentation quand elle n’est pas assez variée.",
+    "يجمع المتعدد الفيتامينات عدة فيتامينات ومعادن لتكملة الغذاء عندما لا يكون متنوعاً بما يكفي."
+   ],
+   "k": 0,
+   "photo": null
+  },
+  "formats": [
+   {
+    "size": 30,
+    "price": 134,
+    "barcode": "733739037756",
+    "photo": null
+   },
+   {
+    "size": 120,
+    "price": 348,
+    "barcode": "733739037763",
+    "photo": null
+   }
+  ]
+ },
+ {
+  "slug": "multi-two-per-day-capsules",
+  "category": "multi",
+  "brand": "Life Extension",
+  "name": [
+   "Two-Per-Day capsules",
+   "تو بير داي كبسولات"
+  ],
+  "desc": [
+   "Plus de 25 vitamines, minéraux et extraits",
+   "أكثر من 25 فيتاميناً ومعدناً ومستخلصاً"
+  ],
+  "unit": "caps",
+  "serving": 2,
+  "photos": [],
+  "available": false,
+  "is_new": true,
+  "data": {
+   "c": [
+    [
+     "Vitamine D",
+     "فيتامين D",
+     "2000 UI"
+    ]
+   ],
+   "w": [
+    "Ne pas cumuler avec d’autres vitamines ou minéraux sans vérifier les doses. Peut contenir du fer ou de la vitamine A : avis médical en cas de grossesse.",
+    "لا تجمعه مع فيتامينات أو معادن أخرى دون التحقق من الجرعات. قد يحتوي على الحديد أو فيتامين A: استشيري الطبيب أثناء الحمل."
+   ],
+   "use": null,
+   "per": null,
+   "x": [
+    "Une multivitamine réunit plusieurs vitamines et minéraux pour compléter l’alimentation quand elle n’est pas assez variée.",
+    "يجمع المتعدد الفيتامينات عدة فيتامينات ومعادن لتكملة الغذاء عندما لا يكون متنوعاً بما يكفي."
+   ],
+   "k": 0,
+   "photo": null
+  },
+  "formats": [
+   {
+    "size": 60,
+    "price": 143,
+    "barcode": "737870231769",
+    "photo": null
+   },
+   {
+    "size": 120,
+    "price": 256,
+    "barcode": "737870231417",
+    "photo": null
+   }
+  ]
+ },
+ {
+  "slug": "multi-two-per-day-comprimes",
+  "category": "multi",
+  "brand": "Life Extension",
+  "name": [
+   "Two-Per-Day comprimés",
+   "تو بير داي أقراص"
+  ],
+  "desc": [
+   "Plus de 25 vitamines, minéraux et extraits",
+   "أكثر من 25 فيتاميناً ومعدناً ومستخلصاً"
+  ],
+  "unit": "tabs",
+  "serving": 2,
+  "photos": [],
+  "available": false,
+  "is_new": false,
+  "data": {
+   "c": [],
+   "w": [
+    "Ne pas cumuler avec d’autres vitamines ou minéraux sans vérifier les doses. Peut contenir du fer ou de la vitamine A : avis médical en cas de grossesse.",
+    "لا تجمعه مع فيتامينات أو معادن أخرى دون التحقق من الجرعات. قد يحتوي على الحديد أو فيتامين A: استشيري الطبيب أثناء الحمل."
+   ],
+   "use": null,
+   "per": null,
+   "x": [
+    "Une multivitamine réunit plusieurs vitamines et minéraux pour compléter l’alimentation quand elle n’est pas assez variée.",
+    "يجمع المتعدد الفيتامينات عدة فيتامينات ومعادن لتكملة الغذاء عندما لا يكون متنوعاً بما يكفي."
+   ],
+   "k": 0,
+   "photo": null
+  },
+  "formats": [
+   {
+    "size": 60,
+    "price": 133,
+    "barcode": "737870231660",
+    "photo": null
+   },
+   {
+    "size": 120,
+    "price": 246,
+    "barcode": "737870231516",
+    "photo": null
+   }
+  ]
+ }
+]

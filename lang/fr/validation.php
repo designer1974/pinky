@@ -1,0 +1,12 @@
+<?php
+return [
+    'required' => 'Le champ :attribute est obligatoire.', 'required_if_accepted' => 'Le champ :attribute est obligatoire.', 'required_without' => 'Le champ :attribute est obligatoire.',
+    'email' => 'L’adresse e-mail n’est pas valide.', 'unique' => 'Cette valeur existe déjà : :attribute.', 'in' => 'Le choix « :attribute » n’est pas valide.', 'not_in' => 'Le choix « :attribute » n’est pas permis.',
+    'integer' => 'Le champ :attribute doit être un nombre entier.', 'numeric' => 'Le champ :attribute doit être un nombre.', 'boolean' => 'Le champ :attribute n’est pas valide.', 'array' => 'Le champ :attribute n’est pas valide.', 'string' => 'Le champ :attribute n’est pas valide.',
+    'regex' => 'Le format du champ :attribute n’est pas valide.', 'digits' => 'Le champ :attribute doit avoir :digits chiffres.', 'digits_between' => 'Le champ :attribute doit avoir entre :min et :max chiffres.', 'distinct' => 'Le champ :attribute est en double.',
+    'min' => ['string' => 'Le champ :attribute doit avoir au moins :min caractères.', 'numeric' => 'Le champ :attribute doit valoir au moins :min.', 'array' => 'Ajoutez au moins :min élément : :attribute.', 'file' => 'Le fichier est trop petit.'],
+    'max' => ['string' => 'Le champ :attribute ne peut pas dépasser :max caractères.', 'numeric' => 'Le champ :attribute ne peut pas dépasser :max.', 'array' => 'Pas plus de :max éléments : :attribute.', 'file' => 'Le fichier dépasse la taille permise (12 Mo).'],
+    'gte' => ['numeric' => 'Le maximum doit être supérieur ou égal au minimum : :attribute.'],
+    'confirmed' => 'Les deux mots de passe sont différents.', 'file' => 'Le fichier n’est pas valide.', 'mimes' => 'Formats acceptés : :values.', 'uploaded' => 'Le fichier n’a pas pu être envoyé. Il est peut-être trop lourd.',
+    'attributes' => ['name' => 'nom', 'name.0' => 'nom en français', 'name.1' => 'nom en arabe', 'desc.0' => 'description en français', 'desc.1' => 'description en arabe', 'brand' => 'marque', 'category' => 'catégorie', 'formats' => 'formats', 'formats.*.size' => 'contenance', 'formats.*.price' => 'prix', 'formats.*.stock' => 'stock', 'formats.*.barcode' => 'code-barres', 'photos' => 'photos', 'photos.*' => 'photo', 'password' => 'mot de passe', 'role' => 'rôle', 'gratuit' => 'livraison offerte', 'promo_code' => 'code promo', 'promo_taux' => 'remise', 'creneau' => 'heures de livraison', 'whatsapp' => 'WhatsApp', 'zones.*.0' => 'frais de livraison', 'zones.*.1' => 'jours minimum', 'zones.*.2' => 'jours maximum'],
+];

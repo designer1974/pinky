@@ -1,0 +1,1 @@
+@if ($l->hasPages())<div class="pg">@if (! $l->onFirstPage())<a class="b o p" href="{{ $l->previousPageUrl() }}">Précédent</a>@endif<span class="sm">Page {{ $l->currentPage() }} sur {{ $l->lastPage() }}</span>@if ($l->hasMorePages())<a class="b o p" href="{{ $l->nextPageUrl() }}">Suivant</a>@endif</div>@endif

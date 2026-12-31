@@ -1,0 +1,175 @@
+<?php
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use App\Models\Alert;
+use App\Models\Order;
+use App\Models\Setting;
+use App\Models\User;
+use App\Models\Visit;
+use App\Services\Boutique;
+use App\Services\Photos;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\Rule;
+
+class GestionController extends Controller
+{
+    public function tableau(Request $r)
+    {
+        $ok = Order::whereNotIn('status', ['annulee', 'retournee']);
+        $jours = collect(range(13, 0))->map(fn ($i) => today()->subDays($i));
+        $v = (clone $ok)->where('created_at', '>=', today()->subDays(13))->get(['created_at', 'total'])->groupBy(fn ($o) => $o->created_at->toDateString());
+        return view('admin.tableau', [
+            'jour' => (clone $ok)->whereDate('created_at', today())->selectRaw('count(*) n, coalesce(sum(total),0) t')->first(),
+            'encaisser' => (int) Order::whereIn('status', ['confirmee', 'preparee', 'expediee'])->where('paid', false)->sum('total'),
+            'n' => Order::selectRaw('status, count(*) n')->groupBy('status')->pluck('n', 'status'),
+            'ventes' => $jours->map(fn ($d) => ['d' => $d, 't' => (int) ($v[$d->toDateString()] ?? collect())->sum('total'), 'n' => ($v[$d->toDateString()] ?? collect())->count()]),
+            'l' => Order::latest('id')->limit(6)->get(),
+        ]);
+    }
+
+    /** Interrogé toutes les 10 secondes : visiteurs en ligne et nouvelles commandes */
+    public function direct(Request $r)
+    {
+        $u = $r->user();
+        $d = ['nouvelles' => $u->peut('commandes') ? Order::where('status', 'nouvelle')->count() : 0];
+        if ($u->peut('visiteurs')) {
+            $l = Visit::enLigne()->with('product:id,name')->latest('last_seen')->limit(100)->get();
+            $d += ['enligne' => Visit::enLigne()->count(), 'visiteurs' => $l->map(fn ($v) => ['page' => $v->product ? $v->product->name[0] : self::page($v->page), 'appareil' => $v->device, 'langue' => $v->lang === 'ar' ? 'Arabe' : 'Français', 'panier' => $v->cart, 'depuis' => max(1, (int) ceil($v->created_at->diffInMinutes(now())))])];
+        }
+        return response()->json($d);
+    }
+
+    public static function page(string $p): string
+    {
+        return ['accueil' => 'Accueil', 'catalogue' => 'Catalogue', 'commande' => 'Validation de commande', 'livraison' => 'Livraison', 'paiement' => 'Paiement'][$p] ?? ucfirst($p);
+    }
+
+    public function visiteurs()
+    {
+        $dep = today()->subDays(6);
+        return view('admin.visiteurs', [
+            'visites' => Visit::where('created_at', '>=', $dep)->count(),
+            'vues' => DB::table('page_views')->where('created_at', '>=', $dep)->count(),
+            'commandes' => Order::where('created_at', '>=', $dep)->count(),
+            'produits' => DB::table('page_views')->join('products', 'products.id', '=', 'page_views.product_id')->where('page_views.created_at', '>=', $dep)->selectRaw('products.name, count(*) n')->groupBy('products.id', 'products.name')->orderByDesc('n')->limit(12)->get()->map(fn ($x) => [json_decode($x->name)[0], $x->n]),
+            'pages' => DB::table('page_views')->whereNull('product_id')->where('created_at', '>=', $dep)->selectRaw('page, count(*) n')->groupBy('page')->orderByDesc('n')->limit(8)->get()->map(fn ($x) => [self::page($x->page), $x->n]),
+            'appareils' => Visit::where('created_at', '>=', $dep)->selectRaw('device, count(*) n')->groupBy('device')->orderByDesc('n')->pluck('n', 'device'),
+        ]);
+    }
+
+    public function alertes()
+    {
+        return view('admin.alertes', ['l' => Alert::with('product.formats')->orderByRaw('notified_at is not null')->latest('id')->paginate(40)]);
+    }
+
+    public function alerteFaite(Alert $alert)
+    {
+        $alert->update(['notified_at' => $alert->notified_at ? null : now()]);
+        return back()->with('ok', 'Alerte mise à jour.');
+    }
+
+    public function site()
+    {
+        return view('admin.site', ['schema' => config('boutique.schema'), 'c' => Setting::lire('contenu')]);
+    }
+
+    public function siteEnregistrer(Request $r, string $section)
+    {
+        [$titre, $champs, $listes] = config("boutique.schema.$section") ?? abort(404);
+        $regle = function (string $k, array $def) {
+            return match ($def[1]) {
+                'texte' => ["$k" => 'required|array:0,1', "$k.0" => 'required|string|max:160', "$k.1" => 'required|string|max:160'],
+                'long' => ["$k" => 'required|array:0,1', "$k.0" => 'required|string|max:900', "$k.1" => 'required|string|max:900'],
+                'case' => [$k => 'boolean'],
+                'icone' => [$k => 'required|in:cash,truck,ok,leaf,card,bank,bell'],
+                'cle' => [$k => ['required', 'regex:/^[a-z0-9-]{2,40}$/', 'not_in:new']],
+                'lien' => [$k => ['required', 'max:300', 'regex:~^(#[a-z0-9-]+|/[^/].*|https://.+)$~']],
+                'image' => [$k => ['nullable', 'regex:~^/(photos|img)/[a-z0-9.-]+$~']],
+            };
+        };
+        $regles = [];
+        foreach ($champs as $k => $def) {
+            $regles += $regle($k, $def);
+        }
+        foreach ($listes as $lk => [$t, $item]) {
+            $regles[$lk] = 'nullable|array|max:20';
+            foreach ($item as $k => $def) {
+                $regles += $regle("$lk.*.$k", $def);
+                if ($def[1] === 'image') {
+                    $regles["{$lk}_fichier.*"] = 'nullable|file|max:12288|mimes:jpg,jpeg,png,webp';
+                }
+            }
+        }
+        $d = Boutique::propre($r->validate($regles, [], ['0' => 'français', '1' => 'arabe']));
+        $c = Setting::lire('contenu');
+        foreach ($champs as $k => $def) {
+            $c[$section][$k] = $def[1] === 'case' ? $r->boolean($k) : array_values($d[$k]);
+        }
+        foreach ($listes as $lk => [$t, $item]) {
+            $c[$section][$lk] = [];
+            foreach ($d[$lk] ?? [] as $i => $x) {
+                $l = [];
+                foreach ($item as $k => $def) {
+                    $l[$k] = match ($def[1]) {
+                        'case' => (bool) ($x[$k] ?? false), 'texte', 'long' => array_values($x[$k]), default => $x[$k] ?? ''
+                    };
+                    if ($def[1] === 'image' && ($f = $r->file("{$lk}_fichier.$i"))) {
+                        $l[$k] = Photos::enregistrer($f, 'diapo');
+                    }
+                }
+                $c[$section][$lk][] = $l;
+            }
+        }
+        Setting::ecrire('contenu', $c);
+        return redirect()->to(route('admin.site').'#s-'.$section)->with('ok', "$titre : enregistré.");
+    }
+
+    public function equipe()
+    {
+        return view('admin.equipe', ['l' => User::orderBy('name')->get(), 'roles' => config('boutique.roles')]);
+    }
+
+    public function equipeEnregistrer(Request $r, ?User $user = null)
+    {
+        $u = $user?->exists ? $user : new User;
+        $d = $r->validate(['name' => 'required|string|max:100', 'email' => ['required', 'email', 'max:160', Rule::unique('users')->ignore($u->id)], 'role' => ['required', Rule::in(array_keys(config('boutique.roles')))], 'password' => ($u->exists ? 'nullable' : 'required').'|string|min:12|max:200']);
+        $actif = $u->exists ? $r->boolean('active') : true;
+        if ($u->is(Auth::user()) && ($d['role'] !== 'admin' || ! $actif)) {
+            return back()->withErrors(['role' => 'Vous ne pouvez pas retirer votre propre accès.']);
+        }
+        $u->fill(['name' => $d['name'], 'email' => $d['email'], 'role' => $d['role'], 'active' => $actif]);
+        if ($d['password'] ?? null) {
+            $u->password = $d['password'];
+        }
+        $u->save();
+        return redirect()->route('admin.equipe')->with('ok', "Compte de $u->name enregistré.");
+    }
+
+    public function reglages()
+    {
+        return view('admin.reglages', ['g' => Setting::lire('reglages')]);
+    }
+
+    public function reglagesEnregistrer(Request $r)
+    {
+        $r->merge(['whatsapp' => preg_replace('/\D/', '', (string) $r->whatsapp)]);
+        $d = $r->validate([
+            'societe' => 'nullable|string|max:160', 'adresse' => 'nullable|string|max:255', 'telephone' => 'nullable|string|max:30', 'email' => 'nullable|email|max:160', 'whatsapp' => 'nullable|digits_between:9,15',
+            'ice' => 'nullable|string|max:20', 'if' => 'nullable|string|max:20', 'rc' => 'nullable|string|max:40', 'tva' => 'nullable|numeric|min:0|max:50', 'banque' => 'nullable|string|max:80', 'rib' => 'nullable|string|max:40',
+            'gratuit' => 'required|integer|min:0|max:100000', 'promo_code' => 'nullable|required_if_accepted:promo_active|string|max:40', 'promo_taux' => 'required|integer|min:0|max:90', 'creneau' => 'required|string|max:40',
+            'zones' => 'required|array:a,b,c,d', 'zones.*' => 'array:0,1,2', 'zones.*.0' => 'required|integer|min:0|max:1000', 'zones.*.1' => 'required|integer|min:1|max:30', 'zones.*.2' => 'required|integer|min:1|max:30|gte:zones.*.1',
+        ]);
+        $d = array_map(fn ($v) => $v ?? '', $d);
+        foreach ($d['zones'] as $k => $z) {
+            $d['zones'][$k] = array_map('intval', array_values($z));
+        }
+        foreach (['promo_active', 'virement', 'impression_auto'] as $k) {
+            $d[$k] = $r->boolean($k);
+        }
+        Setting::ecrire('reglages', array_replace(Setting::lire('reglages'), Boutique::propre($d)));
+        return back()->with('ok', 'Réglages enregistrés.');
+    }
+}
