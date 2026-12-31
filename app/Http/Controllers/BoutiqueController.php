@@ -2,6 +2,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Alert;
+use App\Models\Customer;
 use App\Models\Order;
 use App\Models\Product;
 use App\Models\Setting;
@@ -38,21 +39,31 @@ class BoutiqueController extends Controller
         return response()->json(['url' => route($o->pay_method === 'cmi' ? 'payer' : 'commande', $o->token)]);
     }
 
+    /** Langue choisie dans l'en-tête, sans changer celle de la commande */
+    private function langue(Order $o): Order
+    {
+        if (in_array(request('l'), ['fr', 'ar'], true)) {
+            $o->lang = request('l');
+        }
+        return $o;
+    }
+
     public function commande(string $token)
     {
-        $o = Order::with('items', 'events')->where('token', $token)->firstOrFail();
-        return response()->view('commande', ['o' => $o, 'c' => Setting::lire('contenu'), 'g' => Setting::lire('reglages')])->header('X-Robots-Tag', 'noindex')->header('Referrer-Policy', 'no-referrer');
+        $o = $this->langue(Order::with('items', 'events')->where('token', $token)->firstOrFail());
+        $connu = ! $o->customer_id && Customer::where('phone', Customer::tel($o->phone))->when($o->email, fn ($q) => $q->orWhere('email', strtolower($o->email)))->exists();
+        return response()->view('commande', ['o' => $o, 'connu' => $connu, 'c' => Setting::lire('contenu'), 'g' => Setting::lire('reglages')])->header('X-Robots-Tag', 'noindex')->header('Referrer-Policy', 'no-referrer');
     }
 
     public function etat(string $token)
     {
-        $o = Order::where('token', $token)->firstOrFail();
+        $o = $this->langue(Order::where('token', $token)->firstOrFail());
         return response()->json(['statut' => $o->status, 'texte' => $o->statut(), 'maj' => $o->updated_at->timestamp]);
     }
 
     public function facture(string $token)
     {
-        $o = Order::with('items')->where('token', $token)->firstOrFail();
+        $o = $this->langue(Order::with('items')->where('token', $token)->firstOrFail());
         $n = ($o->invoice_number ? 'facture-'.$o->invoice_number : 'commande-'.$o->number).'.pdf';
         return response(Documents::facture($o), 200, ['Content-Type' => 'application/pdf', 'Content-Disposition' => "attachment; filename=\"$n\"", 'X-Robots-Tag' => 'noindex']);
     }

@@ -17,6 +17,7 @@ Route::post('/visite', [B::class, 'visite'])->middleware('throttle:600,1,visite'
 Route::get('/suivi', [B::class, 'suivi'])->name('suivi');
 Route::post('/suivi', [B::class, 'chercher'])->middleware('throttle:15,5,suivi')->name('suivi.chercher');
 Route::get('/commande/{token}', [B::class, 'commande'])->name('commande');
+Route::post('/commande/{token}/compte', [Compte::class, 'activer'])->middleware('throttle:15,10,inscription')->name('commande.compte');
 Route::get('/commande/{token}/etat', [B::class, 'etat'])->middleware('throttle:240,1,etat')->name('commande.etat');
 Route::get('/commande/{token}/facture.pdf', [B::class, 'facture'])->middleware('throttle:30,1,pdf')->name('commande.facture');
 

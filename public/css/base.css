@@ -16,5 +16,5 @@ input,select{width:100%;min-height:48px;border:1px solid #a9bcaa;border-radius:8
 .mut{color:var(--mut)}.sm{font-size:14px}svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-.mdp{position:relative;display:block}.mdp input{padding-inline-end:52px}.oeil{position:absolute;inset-inline-end:2px;top:2px;width:44px;height:44px;border:0;background:none;color:var(--mut);display:grid;place-items:center;border-radius:8px}.oeil:hover{color:var(--g)}
+.mdp{position:relative;display:block;direction:ltr}.mdp input{padding-inline-end:52px}.oeil{position:absolute;inset-inline-end:2px;top:2px;width:44px;height:44px;border:0;background:none;color:var(--mut);display:grid;place-items:center;border-radius:8px}.oeil:hover{color:var(--g)}
 input[type=password]::-ms-reveal{display:none}

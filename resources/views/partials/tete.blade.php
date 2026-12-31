@@ -1,0 +1,2 @@
+@php $n2 = App\Models\Setting::lire('contenu')['entete']['nom']; $ar2 = ($langue ?? 'fr') === 'ar'; @endphp
+<div class="top"><div class="w"><a class="logo" href="/"><svg class="i"><use href="#leaf"/></svg><span data-ar="{{ $n2[1] }}" data-fr="{{ $n2[0] }}">{{ $n2[$ar2 ? 1 : 0] }}</span></a><span class="dr"><button id="lg" type="button" lang="{{ $ar2 ? 'fr' : 'ar' }}">{{ $ar2 ? 'FR' : 'عربي' }}</button><a class="uc" href="{{ route('compte') }}" aria-label="Mon compte / حسابي"><svg class="i"><use href="#user"/></svg></a></span></div></div>

@@ -2,7 +2,7 @@
 @extends('partials.page', ['titre' => $t[0]])
 @section('tete')<link rel="stylesheet" href="{{ asset('css/commande.css') }}">@endsection
 @section('corps')
-<div class="top"><div class="w"><a class="logo" href="/"><svg class="i"><use href="#leaf"/></svg>{{ config('app.name') }}</a></div></div>
+@include('partials.tete')
 <main class="w pg pt2"><h1 data-ar="{{ $t[1] }}">{{ $t[0] }}</h1><p class="mut" data-ar="{{ $t[3] }}">{{ $t[2] }}</p><a class="b" style="margin-top:22px" href="{{ request()->is('admin*') ? '/admin' : '/' }}" data-ar="{{ request()->is('admin*') ? 'الإدارة' : 'العودة إلى المتجر' }}">{{ request()->is('admin*') ? 'Aller à l’administration' : 'Retour à la boutique' }}</a></main>
 @include('partials.langue-js')
 @endsection

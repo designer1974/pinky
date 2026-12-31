@@ -87,6 +87,25 @@ class CompteController extends Controller
         return $this->ouvrir($r, Customer::create(['name' => $d['name'], 'phone' => $d['phone'], 'email' => $d['email'] ?? null, 'password' => $d['password'], 'lang' => $d['langue'] ?? 'fr', 'address' => $o?->address, 'city' => $o?->city]), true);
     }
 
+    /** Compte créé depuis la commande : le client ne choisit que son mot de passe */
+    public function activer(Request $r, string $token)
+    {
+        $o = Order::where('token', $token)->whereNull('customer_id')->firstOrFail();
+        $retour = redirect()->to(route('commande', array_filter([$token, 'l' => in_array($r->query('l'), ['fr', 'ar'], true) ? $r->query('l') : null])).'#compte');
+        $v = validator($r->only('password'), ['password' => 'required|string|min:8|max:200'], self::MSG);
+        if ($v->fails()) {
+            return $retour->withErrors($v);
+        }
+        $tel = Customer::tel($o->phone);
+        $mail = strtolower((string) $o->email) ?: null;
+        if (Customer::where('phone', $tel)->when($mail, fn ($q) => $q->orWhere('email', $mail))->exists()) {
+            return $retour;
+        }
+        $r->merge(['commande' => $token]);
+        $this->ouvrir($r, Customer::create(['name' => $o->name, 'phone' => $tel, 'email' => $mail, 'password' => $r->password, 'lang' => $o->lang, 'address' => $o->address, 'city' => $o->city]), true);
+        return $retour->with('ok', 'Votre compte est activé. Cette commande y est déjà.|تم تفعيل حسابك وأضيف إليه هذا الطلب.');
+    }
+
     public function sortir(Request $r)
     {
         Auth::guard('client')->logout();

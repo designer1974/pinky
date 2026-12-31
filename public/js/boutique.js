@@ -118,7 +118,7 @@ function add(id,c,q){const l=S.cart.find(l=>l.id===id&&l.c===c);l?l.q+=q:S.cart.
 
 /* ===== ÉVÉNEMENTS ===== */
 document.addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b)return;const d=b.dataset;
- if(d.l){ar=d.l==='ar';S.lang=d.l;lang()}
+ if(d.l){const m=ancre();ar=d.l==='ar';S.lang=d.l;lang();m()}
  else if('c'in d){cat=d.c;$('q').value='';$('brand').value='';cats();grid();if($('home').hidden)location.hash='catalogue';else $('catalogue').scrollIntoView()}
  else if(d.fmt){const[i,c]=d.fmt.split(':');sel[i]=+c;grid();if(!$('prod').hidden)prod(by(location.hash.slice(9)));document.querySelector(`main:not([hidden]) [data-fmt="${d.fmt}"]`)?.focus({preventScroll:true})}
  else if(d.add){const[i,c,q]=d.add.split(':');add(i,+c,+(q||1));if(!('stay'in d)){$('cart-d').showModal();$('cb2').scrollTop=0}}

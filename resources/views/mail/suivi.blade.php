@@ -7,4 +7,5 @@
 @foreach ($o->items as $x)<p style="margin:0;padding:8px 0;border-bottom:1px solid #d8e4d3">{{ $x->qty }} × {{ $x->name[$i] }}, {{ $x->format[$i] }}</p>@endforeach
 <p style="margin:16px 0 20px;font-weight:bold">{{ $o->l('Total', 'المجموع') }} : {{ $o->total }} {{ $o->l('DH', 'درهم') }}</p>
 <a href="{{ route('commande', $o->token) }}" style="display:inline-block;background:#0b7d3c;color:#fff;text-decoration:none;font-weight:bold;padding:13px 22px;border-radius:8px">{{ $o->l('Suivre ma commande', 'تتبع طلبي') }}</a>
+@if ($o->status === 'nouvelle' && ! $o->customer_id)<p style="margin:22px 0 8px;font-weight:bold">{{ $o->l('Votre compte est presque prêt', 'حسابك شبه جاهز') }}</p><p style="margin:0">{{ $o->l('Vos coordonnées sont déjà enregistrées. Il ne manque qu’un mot de passe.', 'معلوماتك مسجلة. بقي فقط اختيار كلمة المرور.') }} <a href="{{ route('commande', $o->token) }}#compte" style="color:#0b7d3c;font-weight:bold">{{ $o->l('Activer mon compte', 'تفعيل حسابي') }}</a></p>@endif
 @endsection

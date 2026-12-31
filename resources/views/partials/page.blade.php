@@ -14,6 +14,7 @@
 </head>
 <body>
 @include('partials.icones')
+<script src="{{ asset('js/ancre.js') }}?v={{ filemtime(public_path('js/ancre.js')) }}"></script>
 @yield('corps')
 <script src="{{ asset('js/oeil.js') }}?v={{ filemtime(public_path('js/oeil.js')) }}" defer></script>
 </body>

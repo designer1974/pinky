@@ -9,7 +9,7 @@
 @extends('partials.page', ['titre' => $o->number.' · '.$c['entete']['nom'][$i], 'langue' => $o->lang])
 @section('tete')<meta name="robots" content="noindex"><link rel="stylesheet" href="{{ asset('css/commande.css') }}?v={{ filemtime(public_path('css/commande.css')) }}">@endsection
 @section('corps')
-<div class="top"><div class="w"><a class="logo" href="/"><svg class="i"><use href="#leaf"/></svg>{{ $c['entete']['nom'][$i] }}</a><a class="lk" style="display:inline-flex;align-items:center" href="/#catalogue">{{ $L('Retour à la boutique', 'العودة إلى المتجر') }}</a></div></div>
+@include('partials.tete', ['langue' => $o->lang])
 <main class="w pg">
 @if ($o->status === 'nouvelle')
 <h1>{{ $L("Merci $o->name, votre commande est enregistrée", "شكراً {$o->name}، تم تسجيل طلبك") }}</h1>
@@ -17,13 +17,14 @@
 @else
 <h1>{{ $L('Commande', 'الطلب') }} <bdi>{{ $o->number }}</bdi> : {{ $ar ? $o->statut() : mb_strtolower($o->statut()) }}</h1>
 @endif
-<div class="act"><a class="b" href="{{ route('commande.facture', $o->token) }}">{{ $o->invoice_number ? $L('Télécharger la facture PDF', 'تحميل الفاتورة PDF') : $L('Télécharger le bon en PDF', 'تحميل وصل الطلب PDF') }}</a>
+<div class="act"><a class="b" href="{{ route('commande.facture', [$o->token, 'l' => $o->lang]) }}">{{ $o->invoice_number ? $L('Télécharger la facture PDF', 'تحميل الفاتورة PDF') : $L('Télécharger le bon en PDF', 'تحميل وصل الطلب PDF') }}</a>
 <button class="b o" id="alerte" type="button" hidden><svg class="i"><use href="#bell"/></svg>{{ $L('M’avertir sur cet appareil', 'نبّهني على هذا الجهاز') }}</button>
 @if ($g['whatsapp'])<a class="b o" target="_blank" rel="noopener" href="https://wa.me/{{ $g['whatsapp'] }}?text={{ rawurlencode($L("Bonjour, à propos de ma commande $o->number : ", "السلام عليكم، بخصوص طلبي $o->number: ")) }}"><svg class="i"><use href="#wa"/></svg>WhatsApp</a>@endif</div>
 @if (! $o->paid && ! $stop && App\Services\Cmi::actif() && $o->pay_method === 'cmi')<div class="cpt"><svg class="i"><use href="#card"/></svg><span>{{ request('carte') ? $L('Le paiement n’est pas encore confirmé. S’il vient d’être accepté, cette page se met à jour toute seule.', 'لم يتأكد الدفع بعد. إذا تم قبوله للتو فستتحدث الصفحة تلقائياً.') : $L('Votre commande attend le paiement par carte.', 'طلبك في انتظار الدفع بالبطاقة.') }} <a href="{{ route('payer', $o->token) }}">{{ $L('Payer maintenant', 'ادفع الآن') }}</a></span></div>@endif
 <p class="sm mut" id="alerte-t" role="status" style="margin:-14px 0 20px" hidden></p>
 
-@if (! $o->customer_id)<p class="cpt np"><svg class="i"><use href="#user"/></svg><span>{{ $L('Retrouvez toutes vos commandes au même endroit.', 'اعثر على جميع طلباتك في مكان واحد.') }} <a href="{{ route('client.inscription', ['commande' => $o->token]) }}">{{ $L('Créer mon compte', 'إنشاء حساب') }}</a></span></p>@endif
+@if (session('ok'))@php $m = explode('|', session('ok')); @endphp<p class="ok-m" role="status">{{ $m[$i] ?? $m[0] }}</p>@endif
+
 <section class="bx"><h2>{{ $L('Suivi de la livraison', 'تتبع التوصيل') }}</h2>
 @if ($stop)<p class="stop">{{ $L('Commande', 'الطلب') }} {{ $ar ? $o->statut() : mb_strtolower($o->statut()) }} · {{ $date($o->updated_at) }}</p>
 @else<ol class="et" style="list-style:none">@foreach ($etapes as $e)
@@ -44,16 +45,28 @@
 @if ($o->discount)<div><span>{{ $L('Remise', 'الخصم') }}</span><span><bdi>−</bdi> {{ $dh($o->discount) }}</span></div>@endif
 <div><span>{{ $L('Livraison', 'التوصيل') }}</span><span>{{ $o->shipping ? $dh($o->shipping) : $L('Offerte', 'مجاني') }}</span></div><div class="T"><span>{{ $L('Total', 'المجموع') }}</span><span>{{ $dh($o->total) }}</span></div></div>
 @if ($o->pay_method === 'cod' && ! $o->paid && ! $stop)<div class="cd"><span>{{ $L('À payer au livreur', 'المبلغ المستحق عند الاستلام') }}</span><span>{{ $dh($o->total) }}</span></div>@endif</section>
+@if (! $o->customer_id && ! auth('client')->check())<section class="bx np" id="compte"><h2 style="margin-bottom:6px">{{ $L('Votre compte est presque prêt', 'حسابك شبه جاهز') }}</h2>
+@if ($connu)<p>{{ $L('Vous avez déjà un compte avec ce téléphone ou cet e-mail.', 'لديك حساب بهذا الهاتف أو البريد.') }} <a class="lk" href="{{ route('client.connexion', ['commande' => $o->token]) }}">{{ $L('Ajouter cette commande à mon compte', 'إضافة هذا الطلب إلى حسابي') }}</a></p>
+@else<p class="mut">{{ $L('Vos coordonnées sont déjà enregistrées. Choisissez seulement un mot de passe pour retrouver vos commandes.', 'معلوماتك مسجلة. اختر فقط كلمة مرور للعودة إلى طلباتك.') }}</p>
+@if ($errors->has('password'))@php $m = explode('|', $errors->first('password')); @endphp<p class="er" role="alert" style="margin-top:8px">{{ $m[$i] ?? $m[0] }}</p>@endif
+<form class="mp" method="post" action="{{ route('commande.compte', [$o->token, 'l' => $o->lang]) }}">@csrf<div><label for="mp" class="sm">{{ $L('Mot de passe (8 caractères minimum)', 'كلمة المرور (8 أحرف على الأقل)') }}</label><input id="mp" name="password" type="password" dir="ltr" minlength="8" autocomplete="new-password" required></div><button class="b">{{ $L('Activer mon compte', 'تفعيل حسابي') }}</button></form>
+<p class="sm mut">{{ $L('C’est facultatif : votre commande est déjà enregistrée.', 'هذا اختياري: طلبك مسجل بالفعل.') }}</p>@endif</section>@endif
+<script type="application/json" id="cd">{!! json_encode(['maj' => $o->updated_at->timestamp, 'url' => route('commande.etat', [$o->token, 'l' => $o->lang]), 'fini' => $stop || $o->status === 'livree', 'T' => ['on' => $L('C’est activé. Laissez cette page ouverte, même en arrière-plan, pour être averti.', 'تم التفعيل. اترك هذه الصفحة مفتوحة ولو في الخلفية ليصلك التنبيه.'), 'non' => $L('Les notifications sont bloquées dans votre navigateur. Cette page se met quand même à jour toute seule.', 'الإشعارات محظورة في متصفحك. هذه الصفحة تتحدث تلقائياً على أي حال.'), 'titre' => $L("Commande $o->number", "الطلب $o->number")]], JSON_HEX_TAG | JSON_UNESCAPED_UNICODE) !!}</script>
 </main>
 <script>
-{const maj={{ $o->updated_at->timestamp }},url={{ Js::from(route('commande.etat', $o->token)) }},fini={{ $stop || $o->status === "livree" ? "true" : "false" }},b=document.getElementById('alerte'),m=document.getElementById('alerte-t');
-const T={{ Js::from(['on' => $L('C’est activé. Laissez cette page ouverte, même en arrière-plan, pour être averti.', 'تم التفعيل. اترك هذه الصفحة مفتوحة ولو في الخلفية ليصلك التنبيه.'), 'non' => $L('Les notifications sont bloquées dans votre navigateur. Cette page se met quand même à jour toute seule.', 'الإشعارات محظورة في متصفحك. هذه الصفحة تتحدث تلقائياً على أي حال.'), 'titre' => $L("Commande $o->number", "الطلب $o->number")]) }};
+/* Changement de langue sur place : position et saisie conservées */
+let boucle;const demarre=()=>{clearInterval(boucle);const c=JSON.parse(document.getElementById('cd').textContent),b=document.getElementById('alerte'),m=document.getElementById('alerte-t'),T=c.T;
 const dit=t=>{m.textContent=t;m.hidden=false;b.hidden=true};
-if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
-if(!fini&&'Notification' in window&&'serviceWorker' in navigator){if(Notification.permission==='granted')dit(T.on);else if(Notification.permission==='default')b.hidden=false}
+if(!c.fini&&'Notification' in window&&'serviceWorker' in navigator){if(Notification.permission==='granted')dit(T.on);else if(Notification.permission==='default')b.hidden=false}
 b.onclick=async()=>dit(await Notification.requestPermission()==='granted'?T.on:T.non);
-if(!fini)setInterval(async()=>{try{const d=await(await fetch(url)).json();if(d.maj===maj)return;
- if('Notification' in window&&Notification.permission==='granted'){const r=await navigator.serviceWorker.getRegistration();await r?.showNotification(T.titre,{body:d.texte,icon:'/icones/192.png',tag:url,data:{url:location.href}})}
- location.reload()}catch(e){}},30000)}
+document.getElementById('lg').onclick=async e=>{const l=document.documentElement.lang==='ar'?'fr':'ar',h=document.documentElement,u=new URL(location.href);u.searchParams.set('l',l);u.hash='';e.currentTarget.disabled=true;
+ try{const m=ancre();const d=new DOMParser().parseFromString(await(await fetch(u)).text(),'text/html'),v={};document.querySelectorAll('main input:not([type=hidden])').forEach(i=>v[i.id]=i.value);
+ document.querySelector('.top').replaceWith(d.querySelector('.top'));document.querySelector('main').replaceWith(d.querySelector('main'));h.lang=l;h.dir=l==='ar'?'rtl':'ltr';document.title=d.title;history.replaceState(null,'',u);
+ for(const k in v){const i=document.getElementById(k);if(i)i.value=v[k]}try{const s=JSON.parse(localStorage.getItem('warqa')||'{}');s.lang=l;localStorage.setItem('warqa',JSON.stringify(s))}catch(x){}
+ self.oeil?.();demarre();m()}catch(x){location.href=u}};
+if(!c.fini)boucle=setInterval(async()=>{try{const d=await(await fetch(c.url)).json();if(d.maj===c.maj)return;
+ if('Notification' in window&&Notification.permission==='granted'){const r=await navigator.serviceWorker.getRegistration();await r?.showNotification(T.titre,{body:d.texte,icon:'/icones/192.png',tag:c.url,data:{url:location.href}})}
+ if(!document.getElementById('mp')?.value)location.reload()}catch(e){}},30000)};
+if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});demarre();
 </script>
 @endsection
