@@ -58,7 +58,7 @@
 <div class="bx"><h2 data-ar="طريقة الدفع">Mode de paiement</h2><fieldset class="py">@foreach ($paiements as $m)
 <label><input type="radio" name="pay" id="p-{{ $m }}" value="{{ $m }}" @checked($loop->first)><svg class="i"><use href="#{{ ['cod' => 'cash', 'cmi' => 'card', 'vir' => 'bank'][$m] }}"/></svg><span><b data-ar="{{ config("boutique.paiements.$m")[1] }}">{{ config("boutique.paiements.$m")[0] }}</b>@if ($m === 'cod')<span class="sm mut" data-ar="نقداً لعامل التوصيل، بدون رسوم إضافية">En espèces au livreur, sans supplément</span>@elseif ($m === 'vir')<span class="sm mut" data-ar="تجد رقم الحساب في صفحة تأكيد الطلب">Le RIB s’affiche sur la confirmation de commande</span>@endif</span></label>@endforeach
 </fieldset></div></div>
-<aside class="bx sum"><h2 data-ar="ملخص الطلب">Votre commande</h2><div id="sumL"></div><div id="sumT" style="margin-top:12px"></div><p class="er" id="e-form" role="alert" style="margin-top:12px"></p><button class="b" id="go" style="width:100%;margin-top:12px"></button></aside></form></div></main>
+<aside class="bx sum"><h2 data-ar="ملخص الطلب">Votre commande</h2><div id="sumL"></div><div id="sumC"></div><div id="sumT" style="margin-top:12px"></div><p class="er" id="e-form" role="alert" style="margin-top:12px"></p><button class="b" id="go" style="width:100%;margin-top:12px"></button></aside></form></div></main>
 
 @include('partials.pied')
 
