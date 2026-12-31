@@ -50,36 +50,6 @@ chown -R www-data:www-data storage bootstrap/cache public/photos; chown root:www
 $PHP artisan optimize -q; chown -R www-data:www-data storage bootstrap/cache
 echo "* * * * * www-data cd $W && $PHP artisan schedule:run >/dev/null 2>&1" > "/etc/cron.d/$N"
 
-echo "== 4/5 nginx"
-if [ ! -f "$NG" ]; then
-  cat > "$NG" <<NGX
-server {
-    listen 80;
-    server_name $D;
-    root $W/public;
-    index index.php;
-    client_max_body_size 64M;
-    location / { try_files \$uri \$uri/ /index.php?\$query_string; }
-    location = /index.php {
-        include fastcgi_params;
-        fastcgi_param SCRIPT_FILENAME \$realpath_root\$fastcgi_script_name;
-        fastcgi_param PHP_VALUE "upload_max_filesize=12M
-post_max_size=64M";
-        fastcgi_pass unix:/run/php/php8.3-fpm.sock;
-    }
-    location ~ \.php\$ { return 404; }
-    location ~ /\.(?!well-known) { deny all; }
-}
-NGX
-  ln -sf "$NG" "/etc/nginx/sites-enabled/$D"
-  if ! nginx -t 2>/tmp/nginx-warqa.log; then rm -f "/etc/nginx/sites-enabled/$D" "$NG"; cat /tmp/nginx-warqa.log; echo "nginx: configurazione tolta, gli altri siti restano attivi"; exit 1; fi
-fi
-systemctl reload nginx; systemctl restart php8.3-fpm
-
-echo "== 5/5 HTTPS"
-if [ ! -d "/etc/letsencrypt/live/$D" ]; then
-  command -v certbot >/dev/null || apt-get install -y -qq certbot python3-certbot-nginx
-  certbot --nginx -d "$D" --non-interactive --agree-tos --register-unsafely-without-email --redirect || echo "Certificato non creato: il dominio punta gia a questo server? Rilancia lo stesso comando piu tardi."
-fi
-echo; echo "Sito: https://$D"
-runuser -u www-data -- $PHP artisan boutique:lien-admin | sed 's/^http/Link per creare il tuo account admin (una sola volta): http/' || true
+echo "== 4/5 nginx e 5/5 HTTPS"
+systemctl restart php8.3-fpm
+bash "$W/vps-nginx.sh" "$D"
