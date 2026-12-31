@@ -74,10 +74,19 @@ class Boutique
         ];
     }
 
+    /** Carte bancaire. En mode test, elle n'apparaît que pour l'équipe connectée : un client ne doit pas croire avoir payé. */
+    public static function carte(): bool
+    {
+        if (YouCanPay::actif()) {
+            return ! YouCanPay::essai() || Auth::guard('web')->check();
+        }
+        return Cmi::actif() && (! Cmi::reglages()['test'] || Auth::guard('web')->check());
+    }
+
     public static function paiements(): array
     {
         $g = Setting::lire('reglages');
-        return array_keys(array_filter(['cod' => true, 'cmi' => Cmi::actif(), 'vir' => $g['virement'] && $g['rib']]));
+        return array_keys(array_filter(['cod' => true, 'cmi' => self::carte(), 'vir' => $g['virement'] && $g['rib']]));
     }
 
     /** Crée la commande. Prix, remise, frais et stock sont recalculés ici : le navigateur n'est jamais cru sur parole. */

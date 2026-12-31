@@ -93,7 +93,7 @@ Rilancia `installa-vps.sh`: ordini, prodotti e clienti restano.
 
 ## Non ancora incluso
 
-- Carta CMI: il collegamento è pronto ma va provato con le chiavi di test date dal CMI dopo il contratto.
+- Carta bancaria: YouCan Pay, da attivare in Réglages con la chiave privata del conto marocchino. In alternativa la passerella CMI della propria banca.
 - Messaggi WhatsApp automatici: serve WhatsApp Business API. Ora il messaggio è pronto e si invia con un clic.
 - Notifiche push con la pagina chiusa. Ora arrivano se la pagina dell'ordine resta aperta.
 - Collegamento diretto con il corriere: il numero di spedizione si scrive a mano.

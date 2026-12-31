@@ -24,7 +24,8 @@ Route::get('/commande/{token}/facture.pdf', [B::class, 'facture'])->middleware('
 /* Carte bancaire (CMI) */
 Route::get('/paiement/{token}', [Paiement::class, 'payer'])->middleware('throttle:30,5,payer')->name('payer');
 Route::post('/paiement/cmi/confirmation', [Paiement::class, 'confirmation'])->name('cmi.confirmation');
-Route::match(['get', 'post'], '/paiement/{token}/retour', [Paiement::class, 'retour'])->name('cmi.retour');
+Route::post('/paiement/youcan/confirmation', [Paiement::class, 'youcan'])->name('youcan.confirmation');
+Route::match(['get', 'post'], '/paiement/{token}/retour', [Paiement::class, 'retour'])->middleware('throttle:30,5,retour')->name('cmi.retour');
 
 /* Espace client */
 Route::prefix('compte')->group(function () {
@@ -109,6 +110,8 @@ Route::prefix('admin')->group(function () {
             Route::get('reglages', [Gestion::class, 'reglages'])->name('reglages');
             Route::post('reglages', [Gestion::class, 'reglagesEnregistrer']);
             Route::post('reglages/courrier', [Gestion::class, 'courrier'])->middleware('throttle:10,5,courrier')->name('courrier');
+            Route::post('reglages/youcan', [Gestion::class, 'youcan'])->middleware('throttle:10,5,youcan')->name('youcan');
+            Route::post('reglages/essai', [Gestion::class, 'essai'])->name('essai');
             Route::post('reglages/cmi', [Gestion::class, 'cmi'])->name('cmi');
         });
     });

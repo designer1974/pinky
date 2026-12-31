@@ -65,7 +65,7 @@ class Cmi
         if (in_array($o->status, ['annulee', 'retournee'], true)) {
             return 'APPROVED'; // commande annulée entre-temps : ne pas encaisser
         }
-        $o->update(['paid' => true, 'pay_method' => 'cmi', 'payment_ref' => substr((string) ($p['TransId'] ?? ''), 0, 60)]);
+        $o->encaisser((string) ($p['TransId'] ?? ''), (bool) self::reglages()['test']);
         return 'ACTION=POSTAUTH';
     }
 }

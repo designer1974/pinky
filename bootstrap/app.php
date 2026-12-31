@@ -10,7 +10,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->redirectUsersTo(fn ($r) => route($r->is('compte*') ? 'compte' : 'admin.tableau'));
         $middleware->web(append: [App\Http\Middleware\SessionValide::class]);
         $middleware->prependToPriorityList(Illuminate\Contracts\Auth\Middleware\AuthenticatesRequests::class, App\Http\Middleware\SessionValide::class);
-        $middleware->validateCsrfTokens(except: ['paiement/cmi/*', 'paiement/*/retour']);
+        $middleware->validateCsrfTokens(except: ['paiement/cmi/*', 'paiement/youcan/*', 'paiement/*/retour']);
         $middleware->trustProxies(at: '127.0.0.1');
     })
     ->withExceptions(function (Exceptions $exceptions): void {})->create();

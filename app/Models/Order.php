@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Mail;
 class Order extends Model
 {
     protected $guarded = [];
-    protected $casts = ['paid' => 'boolean', 'eta_from' => 'date', 'eta_to' => 'date', 'invoiced_at' => 'datetime'];
+    protected $casts = ['paid' => 'boolean', 'payment_test' => 'boolean', 'eta_from' => 'date', 'eta_to' => 'date', 'invoiced_at' => 'datetime'];
 
     public function customer()
     {
@@ -94,6 +94,23 @@ class Order extends Model
     {
         if ($this->email) {
             rescue(fn () => Mail::to($this->email)->queue(new SuiviCommande($this)));
+        }
+    }
+
+    /** Paiement par carte vérifié. Un vrai paiement confirme la commande : facture et étiquettes partent aussitôt. */
+    public function encaisser(string $ref, bool $essai, ?string $pays = null): void
+    {
+        $nouveau = DB::transaction(function () use ($ref, $essai, $pays) {
+            $o = static::lockForUpdate()->findOrFail($this->id);
+            if ($o->paid && ! ($o->payment_test && ! $essai)) {
+                return false;
+            }
+            $o->update(['paid' => true, 'pay_method' => 'cmi', 'payment_ref' => substr($ref, 0, 60), 'payment_test' => $essai, 'payment_country' => preg_match('/^[A-Z]{2}$/', strtoupper((string) $pays)) ? strtoupper($pays) : null]);
+            return true;
+        });
+        $this->refresh();
+        if ($nouveau && ! $essai && $this->status === 'nouvelle') {
+            $this->passer('confirmee');
         }
     }
 

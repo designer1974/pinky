@@ -34,6 +34,7 @@ return [
         'zones' => ['a' => [20, 1, 1], 'b' => [35, 1, 2], 'c' => [45, 2, 3], 'd' => [60, 3, 5]], // frais, jours min, jours max
     ],
 
+    'youcan' => ['actif' => false, 'cle' => ''],
     'cmi' => ['actif' => false, 'test' => true, 'client' => '', 'cle' => ''],
     'courrier' => ['actif' => false, 'adresse' => '', 'nom' => 'Warqa Nature', 'hote' => 'smtp.hostinger.com', 'port' => 465, 'mdp' => ''],
 
@@ -69,7 +70,7 @@ return [
         'livraison' => ['titre' => ['Combien de temps pour votre ville ?', 'كم يستغرق التوصيل إلى مدينتك؟']],
         'paiement' => ['titre' => ['Payez comme vous préférez', 'ادفع بالطريقة التي تناسبك'],
             'cod' => ['Rien à payer aujourd’hui. Vous remettez le montant en espèces au livreur quand vous recevez le colis, sans supplément.', 'لا تدفع شيئاً اليوم. سلّم المبلغ نقداً لعامل التوصيل عند استلام طلبك، بدون رسوم إضافية.'],
-            'cmi' => ['Sur la page sécurisée du CMI, avec une carte marocaine ou étrangère.', 'على صفحة CMI الآمنة، ببطاقة مغربية أو أجنبية.'],
+            'cmi' => ['Visa ou Mastercard, sur une page de paiement sécurisée. Votre carte n’est jamais enregistrée ici.', 'فيزا أو ماستركارد، في صفحة دفع آمنة. لا يتم حفظ بطاقتك هنا أبداً.'],
             'vir' => ['La commande part dès réception du virement.', 'يُرسل الطلب بعد استلام التحويل.']],
         'faq' => ['titre' => ['Questions fréquentes', 'أسئلة شائعة'], 'liste' => [
             ['q' => ['Faut-il créer un compte pour commander ?', 'هل يجب أن أنشئ حساباً لأطلب؟'], 'r' => ['Non. Votre nom, votre téléphone et votre adresse suffisent.', 'لا. الاسم ورقم الهاتف والعنوان تكفي.']],

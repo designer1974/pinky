@@ -11,6 +11,7 @@ use App\Models\Visit;
 use App\Services\Boutique;
 use App\Services\MotDePasse;
 use App\Services\Photos;
+use App\Services\YouCanPay;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -155,7 +156,7 @@ class GestionController extends Controller
 
     public function reglages()
     {
-        return view('admin.reglages', ['g' => Setting::lire('reglages'), 'm' => array_diff_key($m = Setting::lire('courrier'), ['mdp' => 1]) + ['present' => $m['mdp'] !== ''], 'cmi' => array_diff_key($k = Setting::lire('cmi'), ['cle' => 1]) + ['present' => $k['cle'] !== '']]);
+        return view('admin.reglages', ['g' => Setting::lire('reglages'), 'm' => array_diff_key($m = Setting::lire('courrier'), ['mdp' => 1]) + ['present' => $m['mdp'] !== ''], 'yc' => ['actif' => ($y = Setting::lire('youcan'))['actif'], 'present' => $y['cle'] !== '', 'essai' => $y['cle'] !== '' && YouCanPay::essai()], 'cmi' => array_diff_key($k = Setting::lire('cmi'), ['cle' => 1]) + ['present' => $k['cle'] !== '']]);
     }
 
     public function reglagesEnregistrer(Request $r)
@@ -178,6 +179,35 @@ class GestionController extends Controller
         }
         Setting::ecrire('reglages', array_replace(Setting::lire('reglages'), Boutique::propre($d)));
         return back()->with('ok', 'Réglages enregistrés.');
+    }
+
+    public function youcan(Request $r)
+    {
+        $c = Setting::lire('youcan');
+        $d = $r->validate(['cle' => [$c['cle'] ? 'nullable' : 'required', 'string', 'max:200', 'regex:/^pri_[A-Za-z0-9_-]{8,}$/']], ['cle.required' => 'Collez la clé privée YouCan Pay.', 'cle.*' => 'La clé privée commence par « pri_ ».']);
+        $cle = $d['cle'] ?? '';
+        if ($cle !== '') {
+            $ok = rescue(fn () => YouCanPay::cleValide($cle), null);
+            if (! $ok) {
+                return back()->withErrors(['cle' => $ok === null ? 'YouCan Pay ne répond pas. Réessayez dans un instant.' : 'YouCan Pay refuse cette clé. Copiez de nouveau la clé privée.']);
+            }
+        }
+        Setting::ecrire('youcan', ['actif' => $r->boolean('actif'), 'cle' => $cle !== '' ? \Illuminate\Support\Facades\Crypt::encryptString($cle) : $c['cle']]);
+        return redirect()->to(route('admin.reglages').'#youcan')->with('ok', ! $r->boolean('actif') ? 'Carte bancaire désactivée.' : (YouCanPay::essai() ? 'YouCan Pay connecté en mode test : seule l’équipe connectée voit la carte bancaire.' : 'Carte bancaire activée. Les paiements sont réels.'));
+    }
+
+    /** Petite commande d'essai, sans frais de livraison, à payer par carte */
+    public function essai(Request $r)
+    {
+        $d = $r->validate(['montant' => 'required|integer|min:15|max:500'], ['montant.*' => 'Montant entre 15 et 500 DH.']);
+        abort_unless(YouCanPay::actif() || \App\Services\Cmi::actif(), 422);
+        do {
+            $no = 'WN'.random_int(100000, 999999);
+        } while (Order::where('number', $no)->exists());
+        $o = Order::create(['number' => $no, 'token' => \Illuminate\Support\Str::random(40), 'pay_method' => 'cmi', 'name' => 'Test de paiement', 'phone' => '0600000000', 'address' => 'Commande de test', 'city' => 'Casablanca', 'city_ar' => 'الدار البيضاء', 'postal_code' => '20000', 'note' => 'Commande de test, ne pas expédier', 'lang' => 'fr', 'subtotal' => $d['montant'], 'shipping' => 0, 'total' => $d['montant'], 'eta_from' => Boutique::date(1), 'eta_to' => Boutique::date(1)]);
+        $o->items()->create(['name' => ['Produit de test', 'منتج تجريبي'], 'format' => ['1 unité', 'وحدة واحدة'], 'size' => 1, 'price' => $d['montant'], 'qty' => 1]);
+        $o->events()->create(['status' => 'nouvelle', 'created_at' => now()]);
+        return redirect()->route('admin.commande', $o)->with('ok', 'Commande de test créée. Ouvrez ou envoyez le lien de paiement.');
     }
 
     public function cmi(Request $r)
