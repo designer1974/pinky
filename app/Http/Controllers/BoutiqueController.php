@@ -34,7 +34,8 @@ class BoutiqueController extends Controller
         ]);
         $o = Boutique::commander($d);
         $o->prevenir();
-        return response()->json(['url' => route('commande', $o->token)]);
+        $o->customer?->update(['address' => $o->address, 'city' => $o->city, 'lang' => $o->lang]);
+        return response()->json(['url' => route($o->pay_method === 'cmi' ? 'payer' : 'commande', $o->token)]);
     }
 
     public function commande(string $token)

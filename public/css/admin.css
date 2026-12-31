@@ -39,3 +39,4 @@ details.se{border:1px solid var(--line);border-radius:12px;margin-bottom:12px;sc
 table.ta,table.ta tbody,table.ta tr,table.ta td{display:block}table.ta thead{display:none}table.ta tr{border-bottom:1px solid var(--line);padding:12px 0}table.ta tr:last-child{border:0}table.ta td{border:0;padding:3px 0;text-align:start}table.ta td[data-l]{display:flex;justify-content:space-between;gap:12px;align-items:center}table.ta td[data-l]::before{content:attr(data-l);color:var(--mut);font-size:14px}
 .bars{gap:3px}.bars small{font-size:11px}.bars>div:nth-child(even) small{visibility:hidden}.rc{flex-wrap:wrap}.rc input,.rc select{max-width:none;flex:1 1 140px}}
 @media(max-width:760px){.bar{gap:6px}.bar a.lk{display:none!important}.logo{white-space:nowrap}}
+details .lk.sm{min-height:0}.im .ck{color:#fff}

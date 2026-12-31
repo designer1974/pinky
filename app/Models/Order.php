@@ -11,6 +11,11 @@ class Order extends Model
     protected $guarded = [];
     protected $casts = ['paid' => 'boolean', 'eta_from' => 'date', 'eta_to' => 'date', 'invoiced_at' => 'datetime'];
 
+    public function customer()
+    {
+        return $this->belongsTo(Customer::class);
+    }
+
     public function items()
     {
         return $this->hasMany(OrderItem::class);
@@ -71,8 +76,13 @@ class Order extends Model
             }
             $o->save();
             $o->events()->create(['status' => $statut, 'user_id' => $par?->id, 'created_at' => now()]);
-            if ($statut === 'confirmee' && Setting::lire('reglages')['impression_auto']) {
-                $o->printJobs()->create(['created_at' => now()]);
+            if ($statut === 'confirmee') {
+                $g = Setting::lire('reglages');
+                foreach (['etiquettes' => 'impression_auto', 'facture' => 'facture_auto'] as $type => $k) {
+                    if ($g[$k]) {
+                        $o->printJobs()->create(['type' => $type, 'created_at' => now()]);
+                    }
+                }
             }
         });
         $this->refresh();
@@ -85,6 +95,13 @@ class Order extends Model
         if ($this->email) {
             rescue(fn () => Mail::to($this->email)->queue(new SuiviCommande($this)));
         }
+    }
+
+    /** Page de suivi du transporteur, si son adresse est réglée */
+    public function lienTransporteur(): ?string
+    {
+        $t = collect(Setting::lire('reglages')['transporteurs'])->firstWhere('nom', $this->carrier);
+        return $this->tracking_number && ($t['lien'] ?? '') !== '' ? str_replace('{numero}', rawurlencode($this->tracking_number), $t['lien']) : null;
     }
 
     public function telInternational(): string

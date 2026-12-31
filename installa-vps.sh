@@ -42,9 +42,9 @@ ALTER USER '$N'@'localhost' IDENTIFIED BY '$P';
 GRANT ALL ON \`$N\`.* TO '$N'@'localhost';
 SQL
   umask 077; cp .env.example .env
-  sed -i "s/^APP_ENV=.*/APP_ENV=production/; s/^APP_DEBUG=.*/APP_DEBUG=false/; s#^APP_URL=.*#APP_URL=https://$D#; s/^QUEUE_CONNECTION=.*/QUEUE_CONNECTION=sync/; s/^DB_CONNECTION=.*/DB_CONNECTION=mysql/; s/^# DB_CONNECTION=.*//; s/^# DB_HOST=.*/DB_HOST=localhost/; s/^# DB_PORT=.*/DB_PORT=3306/; s/^# DB_DATABASE=.*/DB_DATABASE=$N/; s/^# DB_USERNAME=.*/DB_USERNAME=$N/; s/^# DB_PASSWORD=.*/DB_PASSWORD=$P/" .env
+  sed -i "s/^APP_ENV=.*/APP_ENV=production/; s/^APP_DEBUG=.*/APP_DEBUG=false/; s#^APP_URL=.*#APP_URL=https://$D#; s/^QUEUE_CONNECTION=.*/QUEUE_CONNECTION=database/; s/^DB_CONNECTION=.*/DB_CONNECTION=mysql/; s/^# DB_CONNECTION=.*//; s/^# DB_HOST=.*/DB_HOST=localhost/; s/^# DB_PORT=.*/DB_PORT=3306/; s/^# DB_DATABASE=.*/DB_DATABASE=$N/; s/^# DB_USERNAME=.*/DB_USERNAME=$N/; s/^# DB_PASSWORD=.*/DB_PASSWORD=$P/" .env
   umask 022; $PHP artisan key:generate --force -q; $PHP artisan migrate --seed --force -q
-else $PHP artisan migrate --force -q; fi
+else sed -i 's/^QUEUE_CONNECTION=.*/QUEUE_CONNECTION=database/' .env; rm -f bootstrap/cache/config.php; $PHP artisan migrate --force -q; fi
 mkdir -p storage/app/mpdf public/photos
 chown -R www-data:www-data storage bootstrap/cache public/photos; chown root:www-data .env; chmod 640 .env
 $PHP artisan optimize -q; chown -R www-data:www-data storage bootstrap/cache

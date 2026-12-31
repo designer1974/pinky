@@ -46,12 +46,17 @@ class Documents
         return $m->Output('', 'S');
     }
 
-    /** Deux étiquettes : colis et magasin. A7 = 74 x 105 mm, A6 = 105 x 148 mm */
-    public static function etiquettes(Order $o, string $taille = 'A7'): string
+    /** Deux étiquettes, colis et magasin : A4 adhésif (deux sur la feuille), A6 ou A7 (une par page) */
+    public static function etiquettes(Order $o, string $taille = 'A4'): string
     {
-        $m = self::pdf(['format' => $taille === 'A6' ? [105, 148] : [74, 105], 'margin_left' => 0, 'margin_right' => 0, 'margin_top' => 0, 'margin_bottom' => 0]);
+        $m = self::pdf(['format' => ['A4' => 'A4', 'A6' => [105, 148]][$taille] ?? [74, 105], 'margin_left' => 0, 'margin_right' => 0, 'margin_top' => 0, 'margin_bottom' => 0]);
         $m->SetTitle("Etiquettes $o->number");
-        $m->WriteHTML(view('pdf.etiquettes', ['o' => $o, 'g' => Setting::lire('reglages'), 'nom' => Setting::lire('contenu')['entete']['nom'][0], 'k' => $taille === 'A6' ? 1.41 : 1, 'pdf' => true])->render());
+        $m->WriteHTML(self::etiquettesHtml($o, $taille, true));
         return $m->Output('', 'S');
+    }
+
+    public static function etiquettesHtml(Order $o, string $taille, bool $pdf = false): string
+    {
+        return view($taille === 'A4' ? 'pdf.etiquettes-a4' : 'pdf.etiquettes', ['o' => $o, 'g' => Setting::lire('reglages'), 'nom' => Setting::lire('contenu')['entete']['nom'][0], 'k' => $taille === 'A6' ? 1.41 : 1, 'pdf' => $pdf])->render();
     }
 }

@@ -3,11 +3,13 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Alert;
+use App\Models\Customer;
 use App\Models\Order;
 use App\Models\Setting;
 use App\Models\User;
 use App\Models\Visit;
 use App\Services\Boutique;
+use App\Services\MotDePasse;
 use App\Services\Photos;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -145,12 +147,15 @@ class GestionController extends Controller
             $u->password = $d['password'];
         }
         $u->save();
+        if ($u->is(Auth::user())) {
+            $r->session()->put('empreinte.web', MotDePasse::empreinte($u));
+        }
         return redirect()->route('admin.equipe')->with('ok', "Compte de $u->name enregistré.");
     }
 
     public function reglages()
     {
-        return view('admin.reglages', ['g' => Setting::lire('reglages')]);
+        return view('admin.reglages', ['g' => Setting::lire('reglages'), 'm' => array_diff_key($m = Setting::lire('courrier'), ['mdp' => 1]) + ['present' => $m['mdp'] !== ''], 'cmi' => array_diff_key($k = Setting::lire('cmi'), ['cle' => 1]) + ['present' => $k['cle'] !== '']]);
     }
 
     public function reglagesEnregistrer(Request $r)
@@ -159,17 +164,65 @@ class GestionController extends Controller
         $d = $r->validate([
             'societe' => 'nullable|string|max:160', 'adresse' => 'nullable|string|max:255', 'telephone' => 'nullable|string|max:30', 'email' => 'nullable|email|max:160', 'whatsapp' => 'nullable|digits_between:9,15',
             'ice' => 'nullable|string|max:20', 'if' => 'nullable|string|max:20', 'rc' => 'nullable|string|max:40', 'tva' => 'nullable|numeric|min:0|max:50', 'banque' => 'nullable|string|max:80', 'rib' => 'nullable|string|max:40',
-            'gratuit' => 'required|integer|min:0|max:100000', 'promo_code' => 'nullable|required_if_accepted:promo_active|string|max:40', 'promo_taux' => 'required|integer|min:0|max:90', 'creneau' => 'required|string|max:40',
+            'transporteurs' => 'nullable|array|max:12', 'transporteurs.*.nom' => 'required|string|max:60', 'transporteurs.*.lien' => ['nullable', 'string', 'max:250', 'regex:~^https://[^\s"<>]+$~'],
+            'etiquette' => 'required|in:A4,A6,A7', 'gratuit' => 'required|integer|min:0|max:100000', 'promo_code' => 'nullable|required_if_accepted:promo_active|string|max:40', 'promo_taux' => 'required|integer|min:0|max:90', 'creneau' => 'required|string|max:40',
             'zones' => 'required|array:a,b,c,d', 'zones.*' => 'array:0,1,2', 'zones.*.0' => 'required|integer|min:0|max:1000', 'zones.*.1' => 'required|integer|min:1|max:30', 'zones.*.2' => 'required|integer|min:1|max:30|gte:zones.*.1',
         ]);
+        $d['transporteurs'] = array_values(array_map(fn ($t) => ['nom' => $t['nom'], 'lien' => $t['lien'] ?? ''], $d['transporteurs'] ?? []));
         $d = array_map(fn ($v) => $v ?? '', $d);
         foreach ($d['zones'] as $k => $z) {
             $d['zones'][$k] = array_map('intval', array_values($z));
         }
-        foreach (['promo_active', 'virement', 'impression_auto'] as $k) {
+        foreach (['promo_active', 'virement', 'impression_auto', 'facture_auto'] as $k) {
             $d[$k] = $r->boolean($k);
         }
         Setting::ecrire('reglages', array_replace(Setting::lire('reglages'), Boutique::propre($d)));
         return back()->with('ok', 'Réglages enregistrés.');
+    }
+
+    public function cmi(Request $r)
+    {
+        $c = Setting::lire('cmi');
+        $d = $r->validate(['client' => 'required|string|max:40', 'cle' => ($c['cle'] ? 'nullable' : 'required').'|string|max:200'], ['client.*' => 'Entrez l’identifiant marchand du CMI.', 'cle.*' => 'Entrez la clé du magasin CMI.']);
+        Setting::ecrire('cmi', ['actif' => $r->boolean('actif'), 'test' => $r->boolean('test'), 'client' => trim($d['client']), 'cle' => ($d['cle'] ?? '') !== '' ? \Illuminate\Support\Facades\Crypt::encryptString($d['cle']) : $c['cle']]);
+        return back()->with('ok', $r->boolean('actif') ? 'Paiement par carte activé'.($r->boolean('test') ? ' en mode test.' : '.') : 'Paiement par carte désactivé.');
+    }
+
+    /** Boîte d'envoi : un essai réel est fait avant l'activation */
+    public function courrier(Request $r)
+    {
+        $c = Setting::lire('courrier');
+        $d = $r->validate(['adresse' => 'required|email|max:160', 'nom' => 'required|string|max:80', 'hote' => ['required', 'max:120', 'regex:/^[a-z0-9][a-z0-9.-]+\.[a-z]{2,}$/i'], 'port' => 'required|in:465,587', 'mdp' => ($c['mdp'] ? 'nullable' : 'required').'|string|max:200'], ['mdp.required' => 'Entrez le mot de passe de la boîte e-mail.']);
+        $n = ['adresse' => $d['adresse'], 'nom' => Boutique::propre($d['nom']), 'hote' => $d['hote'], 'port' => (int) $d['port'], 'mdp' => ($d['mdp'] ?? '') !== '' ? \Illuminate\Support\Facades\Crypt::encryptString($d['mdp']) : $c['mdp'], 'actif' => true];
+        if (! $r->boolean('actif')) {
+            Setting::ecrire('courrier', ['actif' => false] + $n);
+            return back()->with('ok', 'Envoi des e-mails désactivé.');
+        }
+        Setting::ecrire('courrier', $n);
+        (new \App\Providers\AppServiceProvider(app()))->boot();
+        \Illuminate\Support\Facades\Mail::purge('smtp');
+        try {
+            \Illuminate\Support\Facades\Mail::raw('La boîte d’envoi de votre boutique fonctionne.', fn ($m) => $m->to($r->user()->email)->subject('Essai : e-mails de la boutique'));
+        } catch (\Throwable $e) {
+            Setting::ecrire('courrier', ['actif' => false] + $n);
+            report($e);
+            return back()->withErrors(['adresse' => 'Connexion refusée par le serveur e-mail. Vérifiez l’adresse, le mot de passe, le serveur et le port. L’envoi reste désactivé.']);
+        }
+        return back()->with('ok', 'E-mails activés. Un message d’essai est parti vers '.$r->user()->email.'.');
+    }
+
+    public function clients(Request $r)
+    {
+        $q = trim((string) $r->q);
+        $l = Customer::withCount('orders')->withSum(['orders as achats' => fn ($x) => $x->whereNotIn('status', ['annulee', 'retournee'])], 'total')
+            ->when($q !== '', fn ($x) => $x->where(fn ($y) => $y->where('name', 'like', "%$q%")->orWhere('phone', 'like', '%'.(Customer::tel($q) ?: $q).'%')->orWhere('email', 'like', "%$q%")))
+            ->latest('id')->paginate(30)->withQueryString();
+        return view('admin.clients', ['l' => $l, 'q' => $q]);
+    }
+
+    /** Lien à envoyer par WhatsApp au client qui a perdu son mot de passe */
+    public function clientLien(Customer $customer)
+    {
+        return back()->with('lien', ['id' => $customer->id, 'url' => MotDePasse::lien($customer, 1440)]);
     }
 }

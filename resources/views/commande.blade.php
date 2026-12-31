@@ -20,14 +20,18 @@
 <div class="act"><a class="b" href="{{ route('commande.facture', $o->token) }}">{{ $o->invoice_number ? $L('Télécharger la facture PDF', 'تحميل الفاتورة PDF') : $L('Télécharger le bon en PDF', 'تحميل وصل الطلب PDF') }}</a>
 <button class="b o" id="alerte" type="button" hidden><svg class="i"><use href="#bell"/></svg>{{ $L('M’avertir sur cet appareil', 'نبّهني على هذا الجهاز') }}</button>
 @if ($g['whatsapp'])<a class="b o" target="_blank" rel="noopener" href="https://wa.me/{{ $g['whatsapp'] }}?text={{ rawurlencode($L("Bonjour, à propos de ma commande $o->number : ", "السلام عليكم، بخصوص طلبي $o->number: ")) }}"><svg class="i"><use href="#wa"/></svg>WhatsApp</a>@endif</div>
+@if (! $o->paid && ! $stop && App\Services\Cmi::actif() && $o->pay_method === 'cmi')<div class="cpt"><svg class="i"><use href="#card"/></svg><span>{{ request('carte') ? $L('Le paiement n’est pas encore confirmé. S’il vient d’être accepté, cette page se met à jour toute seule.', 'لم يتأكد الدفع بعد. إذا تم قبوله للتو فستتحدث الصفحة تلقائياً.') : $L('Votre commande attend le paiement par carte.', 'طلبك في انتظار الدفع بالبطاقة.') }} <a href="{{ route('payer', $o->token) }}">{{ $L('Payer maintenant', 'ادفع الآن') }}</a></span></div>@endif
 <p class="sm mut" id="alerte-t" role="status" style="margin:-14px 0 20px" hidden></p>
 
+@if (! $o->customer_id)<p class="cpt np"><svg class="i"><use href="#user"/></svg><span>{{ $L('Retrouvez toutes vos commandes au même endroit.', 'اعثر على جميع طلباتك في مكان واحد.') }} <a href="{{ route('client.inscription', ['commande' => $o->token]) }}">{{ $L('Créer mon compte', 'إنشاء حساب') }}</a></span></p>@endif
 <section class="bx"><h2>{{ $L('Suivi de la livraison', 'تتبع التوصيل') }}</h2>
 @if ($stop)<p class="stop">{{ $L('Commande', 'الطلب') }} {{ $ar ? $o->statut() : mb_strtolower($o->statut()) }} · {{ $date($o->updated_at) }}</p>
 @else<ol class="et" style="list-style:none">@foreach ($etapes as $e)
 <li @class(['ok' => isset($dates[$e])])><i><svg class="i"><use href="#ok"/></svg></i>{{ config("boutique.statuts.$e")[$i] }}@isset($dates[$e])<small>{{ $date($dates[$e], 'D MMM, HH:mm') }}</small>@endisset</li>@endforeach</ol>
 @if ($o->status !== 'livree')<div class="eta"><svg class="i"><use href="#truck"/></svg><div><b>{{ $L('Livraison prévue', 'التوصيل المتوقع') }} {{ $o->eta_from->eq($o->eta_to) ? $date($o->eta_from) : $L('entre le ', 'بين ').$date($o->eta_from).$L(' et le ', ' و').$date($o->eta_to) }}</b><span class="sm">{{ $L('Entre ', 'ما بين ') }}<bdi>{{ $ar ? preg_replace('/(\d+) h à (\d+) h/', '$1:00 – $2:00', $g['creneau']) : str_replace(' à ', ' et ', $g['creneau']) }}</bdi>. {{ $L('Le livreur appelle avant de passer.', 'يتصل عامل التوصيل قبل المرور.') }}</span></div></div>@endif
-@if ($o->tracking_number)<p style="margin-top:14px">{{ $o->carrier ?: $L('Transporteur', 'شركة الشحن') }} : <b dir="ltr">{{ $o->tracking_number }}</b></p>@endif
+@php $et = $o->events->where('status', 'etape')->reverse(); @endphp
+@if ($et->count())<ul class="tr">@foreach ($et as $e)<li><b><bdi>{{ $ar ? (App\Services\Boutique::ville($e->place)['n'][1] ?? $e->place) : $e->place }}</bdi></b><span>{{ $ar ? config('boutique.etapes')[$e->note] ?? $e->note : $e->note }}</span><small><bdi>{{ $date($e->created_at, 'D MMM, HH:mm') }}</bdi></small></li>@endforeach</ul>@endif
+@if ($o->carrier || $o->tracking_number)<p style="margin-top:14px">{{ $o->carrier ?: $L('Transporteur', 'شركة الشحن') }}@if ($o->tracking_number) : <b dir="ltr">{{ $o->tracking_number }}</b>@endif @if ($o->lienTransporteur()) <a style="color:var(--g);font-weight:600" target="_blank" rel="noopener" href="{{ $o->lienTransporteur() }}">{{ $L('Suivre chez le transporteur', 'التتبع لدى شركة الشحن') }}</a>@endif</p>@endif
 @endif</section>
 
 <section class="fa"><div class="hd"><span class="logo"><svg class="i"><use href="#leaf"/></svg>{{ $c['entete']['nom'][$i] }}</span>

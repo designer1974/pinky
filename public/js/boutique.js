@@ -101,7 +101,7 @@ function lang(){document.documentElement.lang=ar?'ar':'fr';document.documentElem
  const s=$('sort').value||'def';$('sort').innerHTML=[['def','Pertinence','الأهمية'],['up','Prix croissant','السعر من الأقل'],['down','Prix décroissant','السعر من الأعلى'],['name','Nom','الاسم']].map(o=>`<option value="${o[0]}">${L(o[1],o[2])}</option>`).join('');$('sort').value=s;
  $("waLink").href='https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(L('Bonjour, j’ai une question sur vos produits.','السلام عليكم، لدي سؤال حول منتجاتكم.'));const bv=$('brand').value;$('brand').innerHTML=`<option value="">${L('Toutes','الكل')}</option>`+[...new Set(P.map(p=>p.brand))].map(b=>`<option>${b}</option>`).join('');$('brand').value=bv;
  $('fp').innerHTML=P.slice(0,4).map(p=>`<li><a href="#produit-${p.id}">${t(p.n)}</a></li>`).join('');$('v1').innerHTML=$('v2').innerHTML=opts();all('.er').forEach(e=>e.textContent='');all('.bad').forEach(e=>e.classList.remove('bad'));cats();grid();place(!$('cp').value);route(true);save()}
-function cats(){$('cats').innerHTML=CATS.map(c=>`<button data-c="${c[0]}" aria-pressed="${c[0]===cat}">${L(c[1],c[2])}</button>`).join('')+`<a href="#livraison">${L('Livraison','التوصيل')}</a><a href="#paiement">${L('Paiement','الدفع')}</a>`}
+function cats(){$('cats').innerHTML=CATS.map(c=>`<button data-c="${c[0]}" aria-pressed="${c[0]===cat}">${L(c[1],c[2])}</button>`).join('')+`<a href="#livraison">${L('Livraison','التوصيل')}</a><a href="#paiement">${L('Paiement','الدفع')}</a><a href="/compte">${L('Mon compte','حسابي')}</a>`}
 /* ===== DIAPORAMA : message + une diapositive par produit (8 au maximum) ===== */
 let cur=0,auto=!matchMedia('(prefers-reduced-motion:reduce)').matches,wait=0;
 const sl=$('sl'),pos=i=>sl.children[i].offsetLeft-sl.children[0].offsetLeft;
@@ -189,5 +189,7 @@ function vue(p,meme){page=p;if(meme!==true)ping(true)}
 setInterval(ping,20000,false);
 addEventListener('hashchange',()=>route());
 lang();route();
+/* ===== CLIENT CONNECTÉ : coordonnées préremplies ===== */
+if(D.client){const c=D.client;$('nom').value||=c.nom;$('tel').value||=c.tel;$('mail').value||=c.mail||'';$('adr').value||=c.adr||'';if(c.ville&&!S.city)S.city=c.ville;place(true)}
 }
 if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});

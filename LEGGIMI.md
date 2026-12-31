@@ -67,11 +67,22 @@ Cron di www-data: `* * * * * php /var/www/warqa/artisan schedule:run`
 
 Backup ogni giorno: il database (`mysqldump`) e la cartella `public/photos`.
 
-## Stampante etichette
+## Stampa automatica
 
-1. Sul computer del magasin, stampante termica predefinita, carta 74 x 105 mm (A7).
-2. Avvia Chrome con `--kiosk-printing`: stampa senza chiedere conferma.
-3. Apri Admin > Impression e premi Démarrer. Ogni ordine confermato stampa 2 etichette: pacco e magasin.
+1. In Réglages > Impression scegli il formato: A4 adesivo (2 etichette per foglio), A7 o A6 termico.
+2. Sul computer del magazzino imposta la stampante predefinita e avvia Chrome con `--kiosk-printing`: stampa senza chiedere conferma.
+3. Apri Admin > Impression, scegli cosa stampa quel computer (etichette, fatture) e premi Démarrer.
+
+## Account e password
+
+- Clienti: `/compte`. Possono anche ordinare senza account.
+- Password cliente dimenticata: per e-mail, oppure Admin > Clients > Mot de passe oublié e invio con WhatsApp.
+- Password admin dimenticata: per e-mail, oppure sul server `php8.3 artisan boutique:mot-de-passe tua@email`.
+- E-mail e carta CMI si attivano in Réglages.
+
+## Aggiornare
+
+Rilancia `installa-vps.sh`: ordini, prodotti e clienti restano.
 
 ## Prima di aprire al pubblico
 
@@ -82,7 +93,7 @@ Backup ogni giorno: il database (`mysqldump`) e la cartella `public/photos`.
 
 ## Non ancora incluso
 
-- Pagamento con carta CMI: serve il contratto con la banca.
+- Carta CMI: il collegamento è pronto ma va provato con le chiavi di test date dal CMI dopo il contratto.
 - Messaggi WhatsApp automatici: serve WhatsApp Business API. Ora il messaggio è pronto e si invia con un clic.
 - Notifiche push con la pagina chiusa. Ora arrivano se la pagina dell'ordine resta aperta.
 - Collegamento diretto con il corriere: il numero di spedizione si scrive a mano.

@@ -46,7 +46,7 @@
 
 <main id="check" class="co" hidden><div class="w"><h1 style="font-size:clamp(28px,3.4vw,38px)" data-ar="إتمام الطلب">Finaliser la commande</h1>
 <form class="cg" id="form" novalidate><div>
-<div class="bx"><h2 data-ar="عنوان التوصيل">Adresse de livraison</h2><div class="fs">
+<div class="bx"><h2 data-ar="عنوان التوصيل">Adresse de livraison</h2>@if (! $data['client'])<p class="sm" style="margin:-6px 0 14px"><span data-ar="لديك حساب؟">Déjà client ?</span> <a style="color:var(--g);font-weight:600" href="{{ route('client.connexion', ['suite' => 'commande']) }}" data-ar="سجّل الدخول">Connectez-vous</a></p>@endif<div class="fs">
 <div class="f"><label for="nom" data-ar="الاسم الكامل">Nom complet</label><input id="nom" autocomplete="name"><p class="er" id="e-nom"></p></div>
 <div class="f"><label for="tel" data-ar="رقم الهاتف">Téléphone</label><input id="tel" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="06 00 00 00 00"><p class="er" id="e-tel"></p></div>
 <div><label for="v2" data-ar="المدينة">Ville</label><select id="v2" class="ville"></select><p class="er" id="e-v2"></p></div>

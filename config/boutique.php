@@ -3,8 +3,8 @@
 return [
     // Rôle => sections de l'administration autorisées
     'roles' => [
-        'admin' => ['nom' => 'Administrateur', 'texte' => 'Accès complet', 'acces' => ['commandes', 'etiquettes', 'produits', 'alertes', 'visiteurs', 'site', 'equipe', 'reglages']],
-        'commandes' => ['nom' => 'Commandes', 'texte' => 'Commandes, alertes clients et visiteurs', 'acces' => ['commandes', 'etiquettes', 'alertes', 'visiteurs']],
+        'admin' => ['nom' => 'Administrateur', 'texte' => 'Accès complet', 'acces' => ['commandes', 'etiquettes', 'produits', 'clients', 'alertes', 'visiteurs', 'site', 'equipe', 'reglages']],
+        'commandes' => ['nom' => 'Commandes', 'texte' => 'Commandes, clients, alertes et visiteurs', 'acces' => ['commandes', 'etiquettes', 'clients', 'alertes', 'visiteurs']],
         'magasin' => ['nom' => 'Magasin', 'texte' => 'Préparation, étiquettes et expédition', 'acces' => ['commandes', 'etiquettes']],
         'contenu' => ['nom' => 'Contenu', 'texte' => 'Produits, photos et textes du site', 'acces' => ['produits', 'site']],
     ],
@@ -20,6 +20,8 @@ return [
     ],
     'actions' => ['confirmee' => 'Confirmer', 'preparee' => 'Marquer préparée', 'expediee' => 'Marquer expédiée', 'livree' => 'Marquer livrée', 'annulee' => 'Annuler', 'retournee' => 'Marquer retournée'],
     'magasin_statuts' => ['preparee', 'expediee'],
+    // Étapes du colis : français => arabe
+    'etapes' => ['Pris en charge par le transporteur' => 'استلمته شركة الشحن', 'Arrivé au centre de tri' => 'وصل إلى مركز الفرز', 'En route' => 'في الطريق', 'En cours de livraison' => 'خرج للتوصيل', 'Client absent, nouvel essai prévu' => 'الزبون غائب، ستتم إعادة المحاولة'],
     'paiements' => ['cod' => ['Paiement à la livraison', 'الدفع عند الاستلام'], 'cmi' => ['Carte bancaire', 'البطاقة البنكية'], 'vir' => ['Virement bancaire', 'تحويل بنكي']],
     'unites' => ['caps' => ['capsules', 'كبسولة'], 'tabs' => ['comprimés', 'قرصاً'], 'loz' => ['pastilles', 'قرص استحلاب'], 'soft' => ['capsules molles', 'كبسولة هلامية'], 'g' => ['g', 'غ'], 'gum' => ['gommes', 'علكة']],
 
@@ -27,9 +29,13 @@ return [
         'societe' => '', 'adresse' => '', 'telephone' => '', 'email' => '', 'whatsapp' => '',
         'ice' => '', 'if' => '', 'rc' => '', 'tva' => '', 'banque' => '', 'rib' => '',
         'gratuit' => 500, 'promo_code' => 'BIENVENUE10', 'promo_taux' => 10, 'promo_active' => true,
-        'creneau' => '9 h à 19 h', 'cmi' => false, 'virement' => false, 'impression_auto' => true,
+        'creneau' => '9 h à 19 h', 'cmi' => false, 'virement' => false, 'impression_auto' => true, 'facture_auto' => true, 'etiquette' => 'A4',
+        'transporteurs' => [['nom' => 'Amana', 'lien' => ''], ['nom' => 'Livreur de la boutique', 'lien' => '']],
         'zones' => ['a' => [20, 1, 1], 'b' => [35, 1, 2], 'c' => [45, 2, 3], 'd' => [60, 3, 5]], // frais, jours min, jours max
     ],
+
+    'cmi' => ['actif' => false, 'test' => true, 'client' => '', 'cle' => ''],
+    'courrier' => ['actif' => false, 'adresse' => '', 'nom' => 'Warqa Nature', 'hote' => 'smtp.hostinger.com', 'port' => 465, 'mdp' => ''],
 
     // Sections du site, dans l'ordre de la page
     'schema' => [

@@ -1,0 +1,9 @@
+@extends('admin.cadre') @section('t', 'Clients')
+@section('c')
+<div class="hd"><h1>Clients <span class="mut" style="font-size:18px;font-weight:400">{{ $l->total() }}</span></h1></div>
+<form class="rc"><input type="search" name="q" value="{{ $q }}" placeholder="Nom, téléphone ou e-mail" aria-label="Rechercher un client"><button class="b">Chercher</button></form>
+<section class="bx"><table class="ta"><thead><tr><th>Client</th><th>Contact</th><th>Ville</th><th class="n">Commandes</th><th class="n">Achats</th><th></th></tr></thead><tbody>@forelse ($l as $u)<tr><td><b><bdi>{{ $u->name }}</bdi></b><div class="sm mut">Inscrit le {{ $u->created_at->format('d/m/Y') }}</div></td><td>{{ $u->phone }}<div class="sm mut">{{ $u->email }}</div></td><td data-l="Ville">{{ $u->city ?: '–' }}</td><td class="n" data-l="Commandes"><a href="{{ route('admin.commandes', ['q' => $u->phone]) }}">{{ $u->orders_count }}</a></td><td class="n" data-l="Achats">{{ (int) $u->achats }} DH</td><td>
+@if (session('lien.id') === $u->id)<a class="b p" target="_blank" rel="noopener" href="https://wa.me/212{{ substr($u->phone, 1) }}?text={{ rawurlencode(($u->lang === 'ar' ? 'السلام عليكم، اختر كلمة مرور جديدة عبر هذا الرابط (صالح 24 ساعة): ' : 'Bonjour, choisissez votre nouveau mot de passe avec ce lien, valable 24 h : ').session('lien.url')) }}">Envoyer par WhatsApp</a>
+@else<form method="post" action="{{ route('admin.client.lien', $u) }}">@csrf<button class="b o p">Mot de passe oublié</button></form>@endif</td></tr>@empty<tr><td class="mut">Aucun compte client. Les clients peuvent aussi commander sans compte.</td></tr>@endforelse</tbody></table>
+<p class="sm mut" style="margin-top:12px">Avant d’envoyer un lien, vérifiez que la demande vient bien du numéro du client. Le lien part toujours vers le téléphone du compte.</p></section>@include('admin.pages')
+@endsection

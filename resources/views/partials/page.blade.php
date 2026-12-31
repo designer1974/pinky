@@ -15,5 +15,6 @@
 <body>
 @include('partials.icones')
 @yield('corps')
+<script src="{{ asset('js/oeil.js') }}?v={{ filemtime(public_path('js/oeil.js')) }}" defer></script>
 </body>
 </html>

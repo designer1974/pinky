@@ -4,8 +4,8 @@
 @endphp
 @if (! $pdf)<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Etiquettes {{ $o->number }}</title>@endif
 <style>
-@if (! $pdf) @page{size:74mm 105mm;margin:0} html,body{margin:0} .p{height:104.5mm;overflow:hidden;break-after:page} .p:last-child{break-after:auto} @endif
-body{font-family:{{ $pdf ? 'dejavusans' : '"DejaVu Sans",Tahoma,Arial,sans-serif' }};color:#000;font-size:{{ $px(7.5) }}pt;line-height:1.25}
+@if (! $pdf) @page{size:{{ $k > 1 ? '105mm 148mm' : '74mm 105mm' }};margin:0} html,body{margin:0} .p{height:{{ $k > 1 ? 147.5 : 104.5 }}mm;overflow:hidden;break-after:page} .p:last-child{break-after:auto} @endif
+body{font-family:{!! $pdf ? 'dejavusans' : '"DejaVu Sans",Tahoma,Arial,sans-serif' !!};color:#000;font-size:{{ $px(7.5) }}pt;line-height:1.25}
 table{width:100%;border-collapse:collapse}td{padding:0;vertical-align:top}.p{padding:{{ $px(3) }}mm {{ $px(3.5) }}mm;box-sizing:border-box}
 </style>
 @if (! $pdf)</head><body>@endif

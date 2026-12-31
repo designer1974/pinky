@@ -29,14 +29,15 @@ class ConnexionController extends Controller
         }
         RateLimiter::clear($cle);
         $r->session()->regenerate();
+        $r->session()->put('empreinte.web', \App\Services\MotDePasse::empreinte(Auth::user()));
         return redirect()->intended(route('admin.tableau'));
     }
 
     public function sortir(Request $r)
     {
         Auth::logout();
-        $r->session()->invalidate();
-        $r->session()->regenerateToken();
+        $r->session()->forget('empreinte.web');
+        $r->session()->regenerate();
         return redirect()->route('login');
     }
 

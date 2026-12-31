@@ -6,6 +6,7 @@ use App\Models\Order;
 use App\Models\Product;
 use App\Models\Setting;
 use Carbon\CarbonImmutable;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
@@ -68,6 +69,7 @@ class Boutique
             'whatsapp' => $g['whatsapp'],
             'unites' => config('boutique.unites'),
             'diapo_produits' => (bool) Setting::lire('contenu')['diapo']['produits'],
+            'client' => ($u = Auth::guard('client')->user()) ? ['nom' => $u->name, 'tel' => $u->phone, 'mail' => $u->email, 'adr' => $u->address, 'ville' => $u->city] : null,
             'url' => ['commander' => route('commander'), 'alerte' => route('alerte'), 'visite' => route('visite')],
         ];
     }
@@ -75,7 +77,7 @@ class Boutique
     public static function paiements(): array
     {
         $g = Setting::lire('reglages');
-        return array_keys(array_filter(['cod' => true, 'cmi' => false, 'vir' => $g['virement'] && $g['rib']]));
+        return array_keys(array_filter(['cod' => true, 'cmi' => Cmi::actif(), 'vir' => $g['virement'] && $g['rib']]));
     }
 
     /** Crée la commande. Prix, remise, frais et stock sont recalculés ici : le navigateur n'est jamais cru sur parole. */
@@ -105,7 +107,7 @@ class Boutique
                 $no = 'WN'.random_int(100000, 999999);
             } while (Order::where('number', $no)->exists());
             $o = Order::create([
-                'number' => $no, 'token' => Str::random(40), 'pay_method' => $d['paiement'],
+                'customer_id' => Auth::guard('client')->id(), 'number' => $no, 'token' => Str::random(40), 'pay_method' => $d['paiement'],
                 'name' => $d['nom'], 'phone' => preg_replace('/[^\d+]/', '', $d['tel']), 'email' => $d['email'] ?? null, 'address' => $d['adresse'],
                 'city' => $ville['n'][0], 'city_ar' => $ville['n'][1], 'postal_code' => $d['cp'], 'note' => $d['note'] ?? null, 'lang' => $d['langue'],
                 'subtotal' => $sous, 'discount' => $remise, 'shipping' => $port, 'total' => $sous - $remise + $port,
